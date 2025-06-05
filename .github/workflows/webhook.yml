@@ -1,0 +1,39 @@
+name: Discord Notification on Push
+
+on:
+  push:
+
+jobs:
+  discord_notification:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+      
+      - name: Extract metadata
+        id: metadata
+        run: |
+          echo "::set-output name=branch::${{ github.ref_name }}"
+          echo "::set-output name=actor::${{ github.actor }}"
+          echo "::set-output name=commit_url::${{ github.event.head_commit.url }}"
+          echo "::set-output name=timestamp::$(date -u +'%Y-%m-%d %H:%M:%S UTC')"
+          echo "::set-output name=repo_name::${{ github.repository }}"
+      
+      - name: Send Detailed Discord Message
+        uses: sarisia/actions-status-discord@v1
+        with:
+          webhook: https://discord.com/api/webhooks/1380194730331078786/hgwUx7ShBvyBA_Frgwq_UBQervLNrdFmEM4ezQ9lMKmgIwTgFQ4V0ydNreeemZXOyUyg
+          title: 🔥 NOUVEAU COMMIT SUR Zappy 🔥
+          description: "✨ Un commit spectaculaire vient d'être poussé sur le dépôt par **${{ steps.metadata.outputs.actor }}** ✨\n\n📝 Branche: `${{ steps.metadata.outputs.branch }}`\n📊 Commit: [Voir les changements](${{ steps.metadata.outputs.commit_url }})\n🕒 Timestamp: ${{ steps.metadata.outputs.timestamp }}"
+          color: "FF5733"
+          image: "https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExczdxems5M3VoejgxdmQxb3VuNjh2MWRjcGNtM25xazg4Y25vd2wzaSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/lJNoBCvQYp7nq/giphy.gif"
+          thumbnail: "https://cdn.discordapp.com/attachments/1015542314151018577/1148204475588558858/astroepi.png"
+          username: 🤖 Zappy Bot 🤖
+          avatar_url: "https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png"
+          author: true
+          author_icon: "https://github.com/${{ steps.metadata.outputs.actor }}.png"
+          author_name: "${{ steps.metadata.outputs.actor }}"
+          author_url: "https://github.com/${{ steps.metadata.outputs.actor }}"
+          footer: "EPITECH 2025 | Zappy Project 🌈"
+          footer_icon: "https://avatars.githubusercontent.com/u/2642928"
+          noprefix: true
