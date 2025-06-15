@@ -1,3 +1,4 @@
 *.log
 vgcore*
 *.o
+.vscode

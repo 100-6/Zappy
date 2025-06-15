@@ -31,7 +31,8 @@ static void clear_buffer(char *buffer)
     }
 }
 
-static void dispatch_client_command(server_t *server, client_base_t *client, char *buffer)
+static void dispatch_client_command(server_t *server,
+    client_base_t *client, char *buffer)
 {
     char **arg = my_str_to_word_array(buffer, ' ', DELETE_ALL_SPACE);
 

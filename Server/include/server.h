@@ -29,6 +29,13 @@ typedef enum {
     CLIENT_GUI
 } client_type_t;
 
+typedef enum {
+    ORIENTATION_NORTH,
+    ORIENTATION_EAST,
+    ORIENTATION_SOUTH,
+    ORIENTATION_WEST
+} orientation_t;
+
 typedef struct client_base_s {
     int fd;
     int id;
@@ -39,7 +46,7 @@ typedef struct client_base_s {
 typedef struct player_client_s {
     client_base_t base;
     int x, y;
-    int orientation;
+    orientation_t orientation;
     int level;
     int life_units;
     int inventory[7];
@@ -81,5 +88,15 @@ int handle_client_message(server_t *server, int index);
 void print_usage(void);
 
 void handle_gui_command(server_t *server, gui_client_t *client, char **args);
+
+void cmd_msz(server_t *server, gui_client_t *client, char **args);
+void cmd_bct(server_t *server, gui_client_t *client, char **args);
+void cmd_mct(server_t *server, gui_client_t *client, char **args);
+void cmd_tna(server_t *server, gui_client_t *client, char **args);
+void cmd_ppo(server_t *server, gui_client_t *client, char **args);
+void cmd_plv(server_t *server, gui_client_t *client, char **args);
+void cmd_pin(server_t *server, gui_client_t *client, char **args);
+void cmd_sgt(server_t *server, gui_client_t *client, char **args);
+void cmd_sst(server_t *server, gui_client_t *client, char **args);
 
 #endif /* !SERVER_H_ */

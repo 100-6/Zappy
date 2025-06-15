@@ -11,7 +11,6 @@ static void update_pollfds(server_t *server, struct pollfd *pollfds)
 {
     pollfds[0].fd = server->socket_fd;
     pollfds[0].events = POLLIN;
-
     for (int i = 0; i < server->nb_clients; i++) {
         if (server->clients[i] == NULL)
             continue;

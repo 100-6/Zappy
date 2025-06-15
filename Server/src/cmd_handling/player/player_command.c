@@ -6,3 +6,8 @@
 */
 
 #include "server.h"
+
+int serv(void)
+{
+    return 0;
+}

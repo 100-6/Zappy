@@ -15,10 +15,13 @@
     #include <string.h>
     #include <unistd.h>
     #include <stdio.h>
+    #include <time.h>
+    #include <stdbool.h>
 
 char **my_str_to_word_array(char *str, char const separator,
     int handling_space);
 void free_double_char(char **str);
 char *my_strdup(char const *src);
+int get_random(int max);
 
 #endif /* !TOOL_H_ */

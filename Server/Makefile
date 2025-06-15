@@ -7,7 +7,17 @@
 
 CC 		= gcc
 
-CFLAGS 	= -Wall -Wextra -std=c99 -I./include
+CFLAGS 	= -Wall -Wextra -I./include
+
+CMD		=	src/cmd_handling/gui/cmd_msz.c		\
+			src/cmd_handling/gui/cmd_ppo.c		\
+			src/cmd_handling/gui/cmd_tna.c		\
+			src/cmd_handling/gui/gui_command.c	\
+
+TOOL	=	src/tool/my_str_to_word_array.c 	\
+			src/tool/free_double_char.c		 	\
+			src/tool/my_strdup.c			 	\
+			src/tool/get_random.c			 	\
 
 SRC 	= 	main.c 								\
       		src/server.c						\
@@ -15,10 +25,9 @@ SRC 	= 	main.c 								\
 			src/handle_new_connection.c 		\
 			src/parse_arguments.c 				\
 			src/init_server.c 					\
-			src/tool/my_str_to_word_array.c 	\
-			src/tool/free_double_char.c		 	\
-			src/tool/my_strdup.c			 	\
-			src/cmd_handling/gui_command.c		\
+			$(TOOL)								\
+			$(CMD)								\
+
 
 
 OBJ 	= 	$(SRC:.c=.o)

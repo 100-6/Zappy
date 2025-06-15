@@ -6,6 +6,7 @@
 */
 
 #include "server.h"
+#include "tool.h"
 
 static int accept_connection(server_t *server, int *new_fd)
 {
@@ -51,6 +52,8 @@ static void finalize_player_connection(server_t *server, int fd,
     player->base.type = CLIENT_PLAYER;
     strncpy(player->team_name, team_name, MAX_NAME_LEN);
     player->life_units = 1260;
+    player->x = get_random(server->config.width);
+    player->y = get_random(server->config.height);
     player->level = 1;
     server->clients[server->nb_clients] = (client_base_t *) player;
     server->nb_clients++;
