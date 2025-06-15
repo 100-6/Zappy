@@ -1,0 +1,98 @@
+/*
+** EPITECH PROJECT, 2025
+** Server
+** File description:
+** handle_new_connection
+*/
+
+#include "server.h"
+
+static int accept_connection(server_t *server, int *new_fd)
+{
+    struct sockaddr_in cli_addr;
+    socklen_t len = sizeof(cli_addr);
+
+    *new_fd = accept(server->socket_fd, (struct sockaddr *)&cli_addr, &len);
+    if (*new_fd == -1) {
+        perror("accept");
+        return -1;
+    }
+    if (server->nb_clients >= MAX_CLIENTS) {
+        close(*new_fd);
+        fprintf(stderr, "Max clients atteints. Connexion refusée.\n");
+        return -1;
+    }
+    return 0;
+}
+
+static void setup_gui_client(server_t *server, int fd)
+{
+    gui_client_t *gui = calloc(1, sizeof(gui_client_t));
+
+    gui->base.fd = fd;
+    gui->base.pollfd.fd = fd;
+    gui->base.pollfd.events = POLLIN;
+    gui->base.type = CLIENT_GUI;
+    server->clients[server->nb_clients] = (client_base_t *)gui;
+    server->nb_clients++;
+    printf("Client GUI connecté.\n");
+}
+
+static void finalize_player_connection(server_t *server, int fd,
+    const char *team_name, int id)
+{
+    char response[64];
+    player_client_t *player = calloc(1, sizeof(player_client_t));
+
+    player->base.fd = fd;
+    player->base.id = id;
+    player->base.pollfd.fd = fd;
+    player->base.pollfd.events = POLLIN;
+    player->base.type = CLIENT_PLAYER;
+    strncpy(player->team_name, team_name, MAX_NAME_LEN);
+    player->life_units = 1260;
+    player->level = 1;
+    server->clients[server->nb_clients] = (client_base_t *) player;
+    server->nb_clients++;
+    snprintf(response, sizeof(response), "%d\n%d %d\n",
+            server->config.clients_nb, server->config.width,
+            server->config.height);
+    send(fd, response, strlen(response), 0);
+    printf("Client AI connecté dans l'équipe %s.\n", player->team_name);
+}
+
+static bool setup_player_client(server_t *server,
+    int fd, const char *team_name)
+{
+    static int id = 1;
+
+    for (int i = 0; i < server->config.nb_teams; i++) {
+        if (strncmp(team_name, server->config.teams[i],
+                    strlen(server->config.teams[i])) == 0) {
+            finalize_player_connection(server, fd,
+                server->config.teams[i], id++);
+            return true;
+        }
+    }
+    return false;
+}
+
+int handle_new_connection(server_t *server)
+{
+    int new_fd;
+    char buffer[BUFFER_SIZE] = {0};
+
+    if (accept_connection(server, &new_fd) == -1)
+        return -1;
+    send(new_fd, "WELCOME\n", 8, 0);
+    recv(new_fd, buffer, sizeof(buffer) - 1, 0);
+    if (strncmp(buffer, "GRAPHIC", 7) == 0) {
+        setup_gui_client(server, new_fd);
+    } else {
+        if (!setup_player_client(server, new_fd, buffer)) {
+            send(new_fd, "ko\n", 3, 0);
+            close(new_fd);
+        }
+    }
+    return 0;
+}
