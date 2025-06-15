@@ -5,9 +5,15 @@
 ** player_command
 */
 
-#include "server.h"
+#include "player_cmd.h"
 
-int serv(void)
+void handle_player_command(server_t *server, player_client_t *player, char **args)
 {
-    return 0;
+    for (int i = 0; player_commands[i].cmd != NULL; i++) {
+        if (strcmp(args[0], player_commands[i].cmd) == 0) {
+            player_commands[i].handler(server, player, args);
+            return;
+        }
+    }
+    dprintf(player->base.fd, PLAYER_CMD_UNKNOW);
 }

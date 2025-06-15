@@ -9,26 +9,32 @@ CC 		= gcc
 
 CFLAGS 	= -Wall -Wextra -I./include
 
-CMD		=	src/cmd_handling/gui/cmd_msz.c		\
-			src/cmd_handling/gui/cmd_ppo.c		\
-			src/cmd_handling/gui/cmd_tna.c		\
-			src/cmd_handling/gui/gui_command.c	\
+CMD_GUI		=	src/cmd_handling/gui/cmd_msz.c				\
+				src/cmd_handling/gui/cmd_ppo.c				\
+				src/cmd_handling/gui/cmd_tna.c				\
+				src/cmd_handling/gui/gui_command.c		  	\
 
-TOOL	=	src/tool/my_str_to_word_array.c 	\
-			src/tool/free_double_char.c		 	\
-			src/tool/my_strdup.c			 	\
-			src/tool/get_random.c			 	\
+CMD_PLAYER	=	src/cmd_handling/player/cmd_forward.c		\
+				src/cmd_handling/player/cmd_right.c			\
+				src/cmd_handling/player/cmd_left.c			\
+				src/cmd_handling/player/cmd_inventory.c		\
+				src/cmd_handling/player/cmd_connect_nbr.c	\
+				src/cmd_handling/player/player_command.c	\
 
-SRC 	= 	main.c 								\
-      		src/server.c						\
-			src/handle_client_message.c 		\
-			src/handle_new_connection.c 		\
-			src/parse_arguments.c 				\
-			src/init_server.c 					\
-			$(TOOL)								\
-			$(CMD)								\
+TOOL		=	src/tool/my_str_to_word_array.c 			\
+				src/tool/free_double_char.c		 			\
+				src/tool/my_strdup.c			 			\
+				src/tool/get_random.c			 			\
 
-
+SRC 		= 	main.c 										\
+				src/server.c								\
+				src/handle_client_message.c 				\
+				src/handle_new_connection.c 				\
+				src/parse_arguments.c 						\
+				src/init_server.c 							\
+				$(TOOL)										\
+				$(CMD_GUI)									\
+				$(CMD_PLAYER)								\
 
 OBJ 	= 	$(SRC:.c=.o)
 

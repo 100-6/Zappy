@@ -28,8 +28,15 @@ typedef struct gui_command_s {
 
 static const gui_command_t gui_commands[] = {
     { GUI_CMD_MSZ, cmd_msz },
+    // { GUI_CMD_BCT, cmd_bct },
+    // { GUI_CMD_MCT, cmd_mct },
     { GUI_CMD_TNA, cmd_tna },
     { GUI_CMD_PPO, cmd_ppo },
+    // { GUI_CMD_PLV, cmd_plv },
+    // { GUI_CMD_PIN, cmd_pin },
+    // { GUI_CMD_SGT, cmd_sgt },
+    // { GUI_CMD_SST, cmd_sst },
+    // { GUI_CMD_UNKNOW, cmd_unknow },
     { NULL, NULL },
 };
 

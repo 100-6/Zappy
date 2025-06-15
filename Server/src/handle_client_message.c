@@ -7,6 +7,8 @@
 
 #include "server.h"
 #include "tool.h"
+#include "gui_cmd.h"
+#include "player_cmd.h"
 
 static int handle_disconnection(server_t *server, int index)
 {
@@ -36,6 +38,8 @@ static void dispatch_client_command(server_t *server,
 {
     char **arg = my_str_to_word_array(buffer, ' ', DELETE_ALL_SPACE);
 
+    if (arg == NULL)
+        return;
     switch (client->type) {
         case CLIENT_GUI:
             printf("GUI: |%s|\n", buffer);
@@ -43,7 +47,7 @@ static void dispatch_client_command(server_t *server,
             break;
         case CLIENT_PLAYER:
             printf("Player[%d]: |%s|\n", client->id, buffer);
-            // TODO: handle_player_command((player_client_t *)client);
+            handle_player_command(server, (player_client_t *)client, arg);
             break;
     }
     free_double_char(arg);
