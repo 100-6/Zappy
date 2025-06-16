@@ -33,7 +33,7 @@ static const gui_command_t gui_commands[] = {
     { GUI_CMD_TNA, cmd_tna },
     { GUI_CMD_PPO, cmd_ppo },
     // { GUI_CMD_PLV, cmd_plv },
-    // { GUI_CMD_PIN, cmd_pin },
+    { GUI_CMD_PIN, cmd_pin },
     // { GUI_CMD_SGT, cmd_sgt },
     // { GUI_CMD_SST, cmd_sst },
     // { GUI_CMD_UNKNOW, cmd_unknow },
