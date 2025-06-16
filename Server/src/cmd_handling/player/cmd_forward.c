@@ -6,6 +6,7 @@
 */
 
 #include "player_cmd.h"
+#include "gui_protocol.h"
 
 void cmd_forward(server_t *server, player_client_t *player, char **args)
 {
@@ -27,4 +28,5 @@ void cmd_forward(server_t *server, player_client_t *player, char **args)
             break;
     }
     send(player->base.fd, "ok\n", 3, 0);
+    send_gui_player_position(server, player);
 }

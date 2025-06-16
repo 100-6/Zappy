@@ -21,6 +21,18 @@ CMD_PLAYER	=	src/cmd_handling/player/cmd_forward.c		\
 				src/cmd_handling/player/cmd_connect_nbr.c	\
 				src/cmd_handling/player/player_command.c	\
 
+EVENT		=	src/gui_protocol/broadcast_event.c			\
+				src/gui_protocol/connection_event.c			\
+				src/gui_protocol/death_event.c				\
+				src/gui_protocol/drop_event.c 				\
+				src/gui_protocol/expulsion_event.c			\
+				src/gui_protocol/incantation_event.c		\
+				src/gui_protocol/inventory_event.c			\
+				src/gui_protocol/level_event.c				\
+				src/gui_protocol/position_event.c			\
+				src/gui_protocol/take_event.c				\
+
+
 TOOL		=	src/tool/my_str_to_word_array.c 			\
 				src/tool/free_double_char.c		 			\
 				src/tool/my_strdup.c			 			\
@@ -32,9 +44,11 @@ SRC 		= 	main.c 										\
 				src/handle_new_connection.c 				\
 				src/parse_arguments.c 						\
 				src/init_server.c 							\
+				src/gui_protocol.c							\
 				$(TOOL)										\
 				$(CMD_GUI)									\
 				$(CMD_PLAYER)								\
+				$(EVENT)									\
 
 OBJ 	= 	$(SRC:.c=.o)
 
