@@ -6,6 +6,7 @@
 */
 
 #include "server.h"
+#include "gui_protocol.h"
 #include "tool.h"
 
 static int accept_connection(server_t *server, int *new_fd)
@@ -39,12 +40,13 @@ static void setup_gui_client(server_t *server, int fd)
     printf("Client GUI connecté.\n");
 }
 
-static void finalize_player_connection(server_t *server, int fd,
+static player_client_t *create_player(server_t *server, int fd,
     const char *team_name, int id)
 {
-    char response[64];
     player_client_t *player = calloc(1, sizeof(player_client_t));
 
+    if (!player)
+        return NULL;
     player->base.fd = fd;
     player->base.id = id;
     player->base.pollfd.fd = fd;
@@ -55,12 +57,24 @@ static void finalize_player_connection(server_t *server, int fd,
     player->x = get_random(server->config.width);
     player->y = get_random(server->config.height);
     player->level = 1;
-    server->clients[server->nb_clients] = (client_base_t *) player;
+    return player;
+}
+
+static void finalize_player_connection(server_t *server, int fd,
+    const char *team_name, int id)
+{
+    char response[64];
+    player_client_t *player = create_player(server, fd, team_name, id);
+
+    if (!player)
+        return;
+    server->clients[server->nb_clients] = (client_base_t *)player;
     server->nb_clients++;
     snprintf(response, sizeof(response), "%d\n%d %d\n",
-            server->config.clients_nb, server->config.width,
-            server->config.height);
+        server->config.clients_nb, server->config.width,
+        server->config.height);
     send(fd, response, strlen(response), 0);
+    send_gui_player_connection(server, player);
     printf("Client AI connecté dans l'équipe %s.\n", player->team_name);
 }
 

@@ -24,4 +24,4 @@ void cmd_sst(server_t *server, gui_client_t *client, char **args)
     server->config.freq = new_freq;
     snprintf(response, sizeof(response), "sgt %d\n", server->config.freq);
     send(client->base.fd, response, strlen(response), 0);
-    }
+}
