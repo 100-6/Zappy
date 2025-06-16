@@ -32,11 +32,11 @@ void cmd_ppo(server_t *server, gui_client_t *client, char **args)
 {
     int target_id = -1;
 
-    if (!args[1]) {
+    if (!args[1] || args[1][0] != '#') {
         send(client->base.fd, "sbp\n", 4, 0);
         return;
     }
-    target_id = atoi(args[1]);
+    target_id = atoi(args[1] + 1);
     if (!send_player_position(server, client, target_id))
         send(client->base.fd, "sbp\n", 4, 0);
 }
