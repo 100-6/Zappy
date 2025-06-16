@@ -16,6 +16,8 @@ CMD_GUI		=	src/cmd_handling/gui/cmd_msz.c				\
 				src/cmd_handling/gui/cmd_bct.c		  		\
 				src/cmd_handling/gui/cmd_mct.c		  		\
 				src/cmd_handling/gui/cmd_plv.c		  		\
+				src/cmd_handling/gui/cmd_sgt.c		  		\
+				src/cmd_handling/gui/cmd_sst.c		  		\
 				src/cmd_handling/gui/gui_command.c		  	\
 
 CMD_PLAYER	=	src/cmd_handling/player/cmd_forward.c		\
