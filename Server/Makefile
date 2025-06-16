@@ -13,6 +13,9 @@ CMD_GUI		=	src/cmd_handling/gui/cmd_msz.c				\
 				src/cmd_handling/gui/cmd_ppo.c				\
 				src/cmd_handling/gui/cmd_tna.c				\
 				src/cmd_handling/gui/cmd_pin.c		  		\
+				src/cmd_handling/gui/cmd_bct.c		  		\
+				src/cmd_handling/gui/cmd_mct.c		  		\
+				src/cmd_handling/gui/cmd_plv.c		  		\
 				src/cmd_handling/gui/gui_command.c		  	\
 
 CMD_PLAYER	=	src/cmd_handling/player/cmd_forward.c		\
@@ -46,6 +49,7 @@ SRC 		= 	main.c 										\
 				src/parse_arguments.c 						\
 				src/init_server.c 							\
 				src/gui_protocol.c							\
+				src/map.c									\
 				$(TOOL)										\
 				$(CMD_GUI)									\
 				$(CMD_PLAYER)								\

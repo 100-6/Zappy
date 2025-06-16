@@ -18,6 +18,7 @@
     #include <unistd.h>
     #include <fcntl.h>
     #include <errno.h>
+    #include "map.h"
 
     #define MAX_CLIENTS  100
     #define MAX_TEAMS    10
@@ -65,6 +66,7 @@ typedef struct server_config_s {
     int nb_teams;
     int clients_nb;
     int freq;
+    map_t map;
 } server_config_t;
 
 typedef struct server_s {

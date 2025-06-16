@@ -88,6 +88,7 @@ static int parse_options(int argc, char **argv, server_config_t *config)
             return -1;
         opt = getopt(argc, argv, "p:x:y:n:c:f:");
     }
+    init_map(&config->map, config->width, config->height);
     return 0;
 }
 

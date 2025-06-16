@@ -7,10 +7,7 @@
 
 #include "gui_cmd.h"
 
-// void cmd_bct(server_t *server, gui_client_t *client, char **args) {}
-// void cmd_mct(server_t *server, gui_client_t *client, char **args) {}
 // void cmd_plv(server_t *server, gui_client_t *client, char **args) {}
-// void cmd_pin(server_t *server, gui_client_t *client, char **args) {}
 // void cmd_sgt(server_t *server, gui_client_t *client, char **args) {}
 // void cmd_sst(server_t *server, gui_client_t *client, char **args) {}
 
