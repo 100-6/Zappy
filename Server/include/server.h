@@ -99,7 +99,8 @@ void cmd_pin(server_t *server, gui_client_t *client, char **args);
 void cmd_sgt(server_t *server, gui_client_t *client, char **args);
 void cmd_sst(server_t *server, gui_client_t *client, char **args);
 
-void handle_player_command(server_t *server, player_client_t *player, char **args);
+void handle_player_command(server_t *server, player_client_t *player,
+    char **args);
 
 void cmd_forward(server_t *server, player_client_t *player, char **args);
 void cmd_right(server_t *server, player_client_t *player, char **args);

@@ -7,7 +7,8 @@
 
 #include "player_cmd.h"
 
-void handle_player_command(server_t *server, player_client_t *player, char **args)
+void handle_player_command(server_t *server,
+    player_client_t *player, char **args)
 {
     for (int i = 0; player_commands[i].cmd != NULL; i++) {
         if (strcmp(args[0], player_commands[i].cmd) == 0) {

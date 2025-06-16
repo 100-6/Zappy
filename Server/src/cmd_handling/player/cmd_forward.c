@@ -10,10 +10,10 @@
 void cmd_forward(server_t *server, player_client_t *player, char **args)
 {
     (void)args;
-    
     switch (player->orientation) {
         case ORIENTATION_NORTH:
-            player->y = (player->y - 1 + server->config.height) % server->config.height;
+            player->y = (player->y - 1 + server->config.height)
+                % server->config.height;
             break;
         case ORIENTATION_EAST:
             player->x = (player->x + 1) % server->config.width;
@@ -22,7 +22,8 @@ void cmd_forward(server_t *server, player_client_t *player, char **args)
             player->y = (player->y + 1) % server->config.height;
             break;
         case ORIENTATION_WEST:
-            player->x = (player->x - 1 + server->config.width) % server->config.width;
+            player->x = (player->x - 1 + server->config.width)
+                % server->config.width;
             break;
     }
     send(player->base.fd, "ok\n", 3, 0);
