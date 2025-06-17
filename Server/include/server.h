@@ -25,6 +25,8 @@
     #define MAX_NAME_LEN 50
     #define BUFFER_SIZE  1024
 
+typedef struct player_client_s player_client_t;
+
 typedef enum {
     CLIENT_PLAYER,
     CLIENT_GUI
@@ -43,16 +45,6 @@ typedef struct client_base_s {
     struct pollfd pollfd;
     client_type_t type;
 } client_base_t;
-
-typedef struct player_client_s {
-    client_base_t base;
-    int x, y;
-    orientation_t orientation;
-    int level;
-    int life_units;
-    int inventory[7];
-    char team_name[MAX_NAME_LEN];
-} player_client_t;
 
 typedef struct gui_client_s {
     client_base_t base;
@@ -81,6 +73,26 @@ typedef struct server_s {
 //     const char *cmd;
 //     void (*handler)(player_client_t *client, char **args);
 // } player_command_t;
+
+typedef struct queued_action_s {
+    char *command;
+    char **args;
+    int remaining_ticks;
+    void (*handler)(server_t *, player_client_t *, char **);
+    struct queued_action_s *next;
+} queued_action_t;
+
+typedef struct player_client_s {
+    client_base_t base;
+    int x, y;
+    int level;
+    int life_units;
+    int inventory[7];
+    char team_name[MAX_NAME_LEN];
+    orientation_t orientation;
+    queued_action_t *action_queue;
+} player_client_t;
+
 
 int parse_arguments(int argc, char **argv, server_config_t *config);
 int init_server(server_t *server);

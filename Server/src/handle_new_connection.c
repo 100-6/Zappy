@@ -58,6 +58,7 @@ static player_client_t *create_player(server_t *server, int fd,
     player->life_units = 1260;
     player->x = get_random(server->config.width);
     player->y = get_random(server->config.height);
+    player->action_queue = NULL;
     player->level = 1;
     return player;
 }

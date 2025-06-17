@@ -44,13 +44,13 @@ static void dispatch_client_command(server_t *server,
         case CLIENT_GUI:
             printf("GUI: |%s|\n", buffer);
             handle_gui_command(server, (gui_client_t *)client, arg);
+            free_double_char(arg);
             break;
         case CLIENT_PLAYER:
             printf("Player[%d]: |%s|\n", client->id, buffer);
             handle_player_command(server, (player_client_t *)client, arg);
             break;
     }
-    free_double_char(arg);
 }
 
 int handle_client_message(server_t *server, int index)
