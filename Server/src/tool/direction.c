@@ -7,7 +7,8 @@
 
 #include "direction.h"
 
-void calculate_shortest_distance(int *dx, int *dy, int width, int height)
+static void calculate_shortest_distance(int *dx, int *dy,
+    int width, int height)
 {
     if (abs(*dx) > width / 2)
         *dx = *dx > 0 ? *dx - width : *dx + width;
@@ -15,7 +16,7 @@ void calculate_shortest_distance(int *dx, int *dy, int width, int height)
         *dy = *dy > 0 ? *dy - height : *dy + height;
 }
 
-int get_direction_from_delta(int dx, int dy)
+static int get_direction_from_delta(int dx, int dy)
 {
     static const int direction_map[3][3] = {
         {8, 1, 2},
@@ -34,6 +35,76 @@ int get_direction_from_delta(int dx, int dy)
     else if (dy < 0)
         y_index = 0;
     return direction_map[y_index][x_index];
+}
+
+void move_one_step(int *x, int *y, orientation_t orientation,
+    server_t *server)
+{
+    if (orientation == ORIENTATION_NORTH) {
+        *y = *y - 1 + server->config.height;
+        *y = *y % server->config.height;
+    }
+    if (orientation == ORIENTATION_EAST) {
+        *x = *x + 1;
+        *x = *x % server->config.width;
+    }
+    if (orientation == ORIENTATION_SOUTH) {
+        *y = *y + 1;
+        *y = *y % server->config.height;
+    }
+    if (orientation == ORIENTATION_WEST) {
+        *x = *x - 1 + server->config.width;
+        *x = *x % server->config.width;
+    }
+}
+
+void get_coordinates_at_distance_offset(server_t *server,
+    int *x, int *y, int distance)
+{
+    player_client_t *p;
+
+    if (server->clients[0]->type != CLIENT_PLAYER)
+        return;
+    p = (player_client_t *)server->clients[0];
+    for (int i = 0; i < distance; i++)
+        move_one_step(x, y, p->orientation, server);
+}
+
+void move_player_in_direction(player_client_t *player,
+    orientation_t direction, server_t *server)
+{
+    switch (direction) {
+        case ORIENTATION_NORTH:
+            player->y = (player->y - 1 + server->config.height)
+                % server->config.height;
+            break;
+        case ORIENTATION_EAST:
+            player->x = (player->x + 1) % server->config.width;
+            break;
+        case ORIENTATION_SOUTH:
+            player->y = (player->y + 1) % server->config.height;
+            break;
+        case ORIENTATION_WEST:
+            player->x = (player->x - 1 + server->config.width)
+                % server->config.width;
+            break;
+    }
+}
+
+int get_opposite_direction(orientation_t direction)
+{
+    switch (direction) {
+        case ORIENTATION_NORTH:
+            return 5;
+        case ORIENTATION_EAST:
+            return 7;
+        case ORIENTATION_SOUTH:
+            return 1;
+        case ORIENTATION_WEST:
+            return 3;
+        default:
+            return 0;
+    }
 }
 
 int calculate_direction(player_client_t *receiver,

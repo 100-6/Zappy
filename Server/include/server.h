@@ -110,6 +110,10 @@ void cmd_left(server_t *server, player_client_t *player, char **args);
 void cmd_inventory(server_t *server, player_client_t *player, char **args);
 void cmd_connect_nbr(server_t *server, player_client_t *player, char **args);
 void cmd_broadcast(server_t *server, player_client_t *player, char **args);
+void cmd_eject(server_t *server, player_client_t *player, char **args);
+void cmd_take(server_t *server, player_client_t *player, char **args);
+void cmd_set(server_t *server, player_client_t *player, char **args);
+void cmd_look(server_t *server, player_client_t *player, char **args);
 void cmd_unknow(server_t *server, player_client_t *player, char **args);
 
 #endif /* !SERVER_H_ */
