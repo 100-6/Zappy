@@ -34,6 +34,7 @@ static void setup_gui_client(server_t *server, int fd)
     gui->base.fd = fd;
     gui->base.pollfd.fd = fd;
     gui->base.pollfd.events = POLLIN;
+    gui->base.pollfd.revents = 0;
     gui->base.type = CLIENT_GUI;
     server->clients[server->nb_clients] = (client_base_t *)gui;
     server->nb_clients++;
@@ -51,6 +52,7 @@ static player_client_t *create_player(server_t *server, int fd,
     player->base.id = id;
     player->base.pollfd.fd = fd;
     player->base.pollfd.events = POLLIN;
+    player->base.pollfd.revents = 0;
     player->base.type = CLIENT_PLAYER;
     strncpy(player->team_name, team_name, MAX_NAME_LEN);
     player->life_units = 1260;
