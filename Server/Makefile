@@ -26,6 +26,7 @@ CMD_PLAYER	=	src/cmd_handling/player/cmd_forward.c		\
 				src/cmd_handling/player/cmd_inventory.c		\
 				src/cmd_handling/player/cmd_connect_nbr.c	\
 				src/cmd_handling/player/player_command.c	\
+				src/cmd_handling/player/cmd_broadcast.c		\
 
 EVENT		=	src/gui_protocol/broadcast_event.c			\
 				src/gui_protocol/connection_event.c			\
@@ -43,6 +44,7 @@ TOOL		=	src/tool/my_str_to_word_array.c 			\
 				src/tool/free_double_char.c		 			\
 				src/tool/my_strdup.c			 			\
 				src/tool/get_random.c			 			\
+				src/tool/direction.c			 			\
 
 SRC 		= 	main.c 										\
 				src/server.c								\

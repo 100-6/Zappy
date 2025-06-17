@@ -35,6 +35,7 @@ static const player_command_t player_commands[] = {
     { PLAYER_CMD_LEFT, cmd_left },
     { PLAYER_CMD_INVENTORY, cmd_inventory },
     { PLAYER_CMD_CONNECT_NBR, cmd_connect_nbr },
+    { PLAYER_CMD_BROADCAST, cmd_broadcast },
     // { PLAYER_CMD_UNKNOW, cmd_unknow },
     { NULL, NULL },
 };
