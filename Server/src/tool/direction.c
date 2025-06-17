@@ -15,7 +15,7 @@ void calculate_shortest_distance(int *dx, int *dy, int width, int height)
         *dy = *dy > 0 ? *dy - height : *dy + height;
 }
 
-static int get_direction_from_delta(int dx, int dy)
+int get_direction_from_delta(int dx, int dy)
 {
     static const int direction_map[3][3] = {
         {8, 1, 2},
