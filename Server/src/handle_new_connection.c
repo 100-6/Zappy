@@ -42,7 +42,7 @@ static void setup_gui_client(server_t *server, int fd)
 }
 
 static player_client_t *create_player(server_t *server, int fd,
-    const char *team_name, int id)
+    int team_index, int id)
 {
     player_client_t *player = calloc(1, sizeof(player_client_t));
 
@@ -54,7 +54,8 @@ static player_client_t *create_player(server_t *server, int fd,
     player->base.pollfd.events = POLLIN;
     player->base.pollfd.revents = 0;
     player->base.type = CLIENT_PLAYER;
-    strncpy(player->team_name, team_name, MAX_NAME_LEN);
+    strncpy(player->team_name, server->config.teams[team_index], MAX_NAME_LEN);
+    player->team_index = team_index;
     player->life_units = 1260;
     player->x = get_random(server->config.width);
     player->y = get_random(server->config.height);
@@ -63,37 +64,46 @@ static player_client_t *create_player(server_t *server, int fd,
 }
 
 static void finalize_player_connection(server_t *server, int fd,
-    const char *team_name, int id)
+    int team_index, int id)
 {
     char response[64];
-    player_client_t *player = create_player(server, fd, team_name, id);
+    player_client_t *player = create_player(server, fd, team_index, id);
 
     if (!player)
         return;
     server->clients[server->nb_clients] = (client_base_t *)player;
     server->nb_clients++;
+    server->available_slots[team_index]--;
     snprintf(response, sizeof(response), "%d\n%d %d\n",
-        server->config.clients_nb, server->config.width,
+        server->available_slots[team_index], server->config.width,
         server->config.height);
     send(fd, response, strlen(response), 0);
     send_gui_player_connection(server, player);
     printf("Client AI connecté dans l'équipe %s.\n", player->team_name);
 }
 
+static int find_team_index(server_t *server, const char *team_name)
+{
+    for (int i = 0; i < server->config.nb_teams; i++) {
+        if (strncmp(team_name, server->config.teams[i],
+                    strlen(server->config.teams[i])) == 0)
+            return i;
+    }
+    return -1;
+}
+
 static bool setup_player_client(server_t *server,
     int fd, const char *team_name)
 {
     static int id = 1;
+    int team_index = find_team_index(server, team_name);
 
-    for (int i = 0; i < server->config.nb_teams; i++) {
-        if (strncmp(team_name, server->config.teams[i],
-                    strlen(server->config.teams[i])) == 0) {
-            finalize_player_connection(server, fd,
-                server->config.teams[i], id++);
-            return true;
-        }
-    }
-    return false;
+    if (team_index == -1)
+        return false;
+    if (server->available_slots[team_index] <= 0)
+        return false;
+    finalize_player_connection(server, fd, team_index, id++);
+    return true;
 }
 
 int handle_new_connection(server_t *server)

@@ -67,5 +67,7 @@ int init_server(server_t *server)
         return -1;
     }
     server->nb_clients = 0;
+    for (int i = 0; i < server->config.nb_teams; i++)
+        server->available_slots[i] = server->config.clients_nb;
     return 0;
 }

@@ -13,7 +13,12 @@
 static int handle_disconnection(server_t *server, int index)
 {
     client_base_t *client = server->clients[index];
+    player_client_t *player = NULL;
 
+    if (client->type == CLIENT_PLAYER) {
+        player = (player_client_t *)client;
+        server->available_slots[player->team_index]++;
+    }
     printf("Client [%d] déconnecté.\n", client->fd);
     close(client->fd);
     free(client);

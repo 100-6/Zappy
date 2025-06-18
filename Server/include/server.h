@@ -52,6 +52,7 @@ typedef struct player_client_s {
     int life_units;
     int inventory[7];
     char team_name[MAX_NAME_LEN];
+    int team_index;
 } player_client_t;
 
 typedef struct gui_client_s {
@@ -75,12 +76,8 @@ typedef struct server_s {
     int nb_clients;
     client_base_t *clients[MAX_CLIENTS];
     server_config_t config;
+    int available_slots[MAX_TEAMS];
 } server_t;
-
-// typedef struct player_command_s {
-//     const char *cmd;
-//     void (*handler)(player_client_t *client, char **args);
-// } player_command_t;
 
 int parse_arguments(int argc, char **argv, server_config_t *config);
 int init_server(server_t *server);
