@@ -9,6 +9,7 @@ namespace zappy::graphics {
     class InstructionCard;
     class TeamListPanel;
     class DebugInfoPanel;
+    class ResourceLegendPanel;
 }
 
 namespace zappy::graphics {
@@ -27,5 +28,6 @@ namespace zappy::graphics {
         std::unique_ptr<InstructionCard> instruction_card;
         std::unique_ptr<TeamListPanel> team_list_panel;
         std::unique_ptr<DebugInfoPanel> debug_info_panel;
+        std::unique_ptr<ResourceLegendPanel> resource_legend_panel;
     };
 } 

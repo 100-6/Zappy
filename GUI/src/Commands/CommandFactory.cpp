@@ -1,6 +1,7 @@
 #include "Commands/CommandFactory.hpp"
 #include "Commands/Map/MapSizeCommand.hpp"
 #include "Commands/Map/TileContentCommand.hpp"
+#include "Commands/Map/MapContentCommand.hpp"
 #include "Commands/Game/PlayerNewCommand.hpp"
 #include "Commands/Handlers/NameOfTeams.hpp"
 #include "Commands/Game/TimeUnitRequest.hpp"
@@ -12,6 +13,7 @@ namespace zappy::commands {
     CommandFactory::CommandFactory() {
         command_creators_["msz"] = [this](const auto& tokens) { return create_msz_command(tokens); };
         command_creators_["bct"] = [this](const auto& tokens) { return create_bct_command(tokens); };
+        command_creators_["mct"] = [this](const auto& tokens) { return create_mct_command(tokens); };
         command_creators_["pnw"] = [this](const auto& tokens) { return create_pnw_command(tokens); };
         command_creators_["tna"] = [this](const auto& tokens) { return create_tna_command(tokens); };
         command_creators_["sgt"] = [this](const auto& tokens) { return create_sgt_command(tokens); };
@@ -66,6 +68,13 @@ namespace zappy::commands {
             } catch (const std::exception& e) {
                 std::cerr << "Error parsing sgt command: " << e.what() << std::endl;
             }
+        }
+        return nullptr;
+    }
+    
+    std::unique_ptr<interfaces::ICommand> CommandFactory::create_mct_command(const std::vector<std::string>& tokens) {
+        if (tokens.size() >= 1) {
+            return std::make_unique<MapContentCommand>();
         }
         return nullptr;
     }

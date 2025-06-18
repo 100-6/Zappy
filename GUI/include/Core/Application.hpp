@@ -4,6 +4,7 @@
 #include "Network/NetworkModule.hpp"
 #include "Commands/CommandModule.hpp"
 #include <memory>
+#include <chrono>
 
 namespace zappy::core {
     class Application {
@@ -17,6 +18,7 @@ namespace zappy::core {
         
     private:
         void process_messages();
+        void request_map_content_if_needed();
         
         
         std::unique_ptr<interfaces::IRenderer> renderer_;
@@ -26,5 +28,9 @@ namespace zappy::core {
         
         bool initialized_;
         bool running_;
+        
+        
+        std::chrono::steady_clock::time_point last_map_request_;
+        static constexpr std::chrono::seconds MAP_REFRESH_INTERVAL{5};
     };
 }

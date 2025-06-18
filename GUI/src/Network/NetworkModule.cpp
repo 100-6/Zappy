@@ -70,6 +70,16 @@ namespace zappy::network {
         return send_command("sst " + std::to_string(time));
     }
     
+    bool NetworkModule::send_map_content_request() {
+        std::cout << "NetworkModule: Sending map content request" << std::endl;
+        return send_command("mct");
+    }
+    
+    bool NetworkModule::send_tile_content_request(int x, int y) {
+        std::cout << "NetworkModule: Sending tile content request for (" << x << ", " << y << ")" << std::endl;
+        return send_command("bct " + std::to_string(x) + " " + std::to_string(y));
+    }
+    
     void NetworkModule::start_listening() {
         tcp_client_->start_listening();
     }

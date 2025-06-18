@@ -2,12 +2,14 @@
 #include "Graphics/UI/InstructionCard.hpp"
 #include "Graphics/UI/TeamListPanel.hpp"
 #include "Graphics/UI/DebugInfoPanel.hpp"
+#include "Graphics/UI/ResourceLegendPanel.hpp"
 
 namespace zappy::graphics {
     UIRenderer::UIRenderer() 
         : instruction_card(std::make_unique<InstructionCard>())
         , team_list_panel(std::make_unique<TeamListPanel>())
-        , debug_info_panel(std::make_unique<DebugInfoPanel>()) {
+        , debug_info_panel(std::make_unique<DebugInfoPanel>())
+        , resource_legend_panel(std::make_unique<ResourceLegendPanel>()) {
     }
     
     UIRenderer::~UIRenderer() = default;
@@ -18,6 +20,13 @@ namespace zappy::graphics {
         debug_info_panel->render(grid_width, grid_height, debug_enabled, camera, time_unit);
         instruction_card->render(menu_open);
         team_list_panel->render(team_names);
+        
+        
+        if (!team_names.empty()) {
+            resource_legend_panel->render(team_list_panel->get_panel_x(), 
+                                        team_list_panel->get_panel_y(), 
+                                        team_list_panel->get_panel_height());
+        }
     }
     
     void UIRenderer::render_message(const std::string& message) {

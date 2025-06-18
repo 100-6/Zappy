@@ -16,6 +16,7 @@ namespace zappy::commands {
         std::vector<std::string> tokenize(const std::string& message) const;
         std::unique_ptr<interfaces::ICommand> create_msz_command(const std::vector<std::string>& tokens);
         std::unique_ptr<interfaces::ICommand> create_bct_command(const std::vector<std::string>& tokens);
+        std::unique_ptr<interfaces::ICommand> create_mct_command(const std::vector<std::string>& tokens);
         std::unique_ptr<interfaces::ICommand> create_pnw_command(const std::vector<std::string>& tokens);
         std::unique_ptr<interfaces::ICommand> create_tna_command(const std::vector<std::string>& tokens);
         std::unique_ptr<interfaces::ICommand> create_sgt_command(const std::vector<std::string>& tokens);

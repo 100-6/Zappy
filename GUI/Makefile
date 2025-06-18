@@ -22,6 +22,7 @@ SOURCES = src/main.cpp \
           src/Commands/Handlers/NameOfTeams.cpp \
           src/Commands/Map/MapSizeCommand.cpp \
           src/Commands/Map/TileContentCommand.cpp \
+          src/Commands/Map/MapContentCommand.cpp \
           src/Commands/Game/PlayerNewCommand.cpp \
           src/Commands/Game/TimeUnitRequest.cpp \
           src/Commands/Game/TimeUnitModification.cpp \
@@ -38,6 +39,7 @@ SOURCES = src/main.cpp \
           src/Graphics/UI/InstructionCard.cpp \
           src/Graphics/UI/TeamListPanel.cpp \
           src/Graphics/UI/DebugInfoPanel.cpp \
+          src/Graphics/UI/ResourceLegendPanel.cpp \
           src/Graphics/Rendering/SceneRenderer.cpp
 
 OBJECTS = $(SOURCES:.cpp=.o)

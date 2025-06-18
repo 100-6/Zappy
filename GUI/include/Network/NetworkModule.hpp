@@ -30,6 +30,8 @@ namespace zappy::network {
         bool send_team_names_request();
         bool send_time_unit_request();
         bool send_time_unit_modification(int time);
+        bool send_map_content_request();
+        bool send_tile_content_request(int x, int y);
         
         
         void start_listening();

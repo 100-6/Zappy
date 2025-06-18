@@ -13,6 +13,10 @@ namespace zappy::graphics {
         
         void render(const std::vector<std::string>& team_names);
         
+        int get_panel_x() const { return last_panel_x; }
+        int get_panel_y() const { return last_panel_y; }
+        int get_panel_height() const { return last_panel_height; }
+        
     private:
         
         static constexpr int MAX_TEAMS_PER_COLUMN = 6;
@@ -37,5 +41,9 @@ namespace zappy::graphics {
         
         
         void draw_team_emblem(int emblem_x, int emblem_y, int emblem_size, Color team_color);
+        
+        mutable int last_panel_x = 0;
+        mutable int last_panel_y = 0;
+        mutable int last_panel_height = 0;
     };
 } 
