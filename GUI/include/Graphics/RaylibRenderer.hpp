@@ -27,6 +27,9 @@ namespace zappy::graphics {
         void update_camera_for_grid() override;
         void set_game_state(interfaces::IGameState* game_state) override;
         
+        
+        void set_network_command_callback(std::function<void(const std::string&)> callback);
+        
     private:
         
         std::unique_ptr<GraphicsModule> graphics_module_;

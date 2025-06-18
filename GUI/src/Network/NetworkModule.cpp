@@ -65,6 +65,11 @@ namespace zappy::network {
         return send_command("sgt");
     }
     
+    bool NetworkModule::send_time_unit_modification(int time) {
+        std::cout << "NetworkModule: Sending time unit modification: " << time << std::endl;
+        return send_command("sst " + std::to_string(time));
+    }
+    
     void NetworkModule::start_listening() {
         tcp_client_->start_listening();
     }

@@ -4,6 +4,7 @@
 #include "Commands/Game/PlayerNewCommand.hpp"
 #include "Commands/Handlers/NameOfTeams.hpp"
 #include "Commands/Game/TimeUnitRequest.hpp"
+#include "Commands/Game/TimeUnitModification.hpp"
 #include <sstream>
 #include <iostream>
 
@@ -14,6 +15,7 @@ namespace zappy::commands {
         command_creators_["pnw"] = [this](const auto& tokens) { return create_pnw_command(tokens); };
         command_creators_["tna"] = [this](const auto& tokens) { return create_tna_command(tokens); };
         command_creators_["sgt"] = [this](const auto& tokens) { return create_sgt_command(tokens); };
+        command_creators_["sst"] = [this](const auto& tokens) { return create_sst_command(tokens); };
     }
     
     std::unique_ptr<interfaces::ICommand> CommandFactory::create_command(const std::string& message) {
@@ -107,6 +109,18 @@ namespace zappy::commands {
         if (tokens.size() >= 2) {
             std::string team_name = tokens[1];
             return std::make_unique<NameOfTeams>(team_name);
+        }
+        return nullptr;
+    }
+    
+    std::unique_ptr<interfaces::ICommand> CommandFactory::create_sst_command(const std::vector<std::string>& tokens) {
+        if (tokens.size() >= 2) {
+            try {
+                int time = std::stoi(tokens[1]);
+                return std::make_unique<TimeUnitModification>(time);
+            } catch (const std::exception& e) {
+                std::cerr << "Error parsing sst command: " << e.what() << std::endl;
+            }
         }
         return nullptr;
     }

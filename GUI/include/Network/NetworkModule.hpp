@@ -29,6 +29,7 @@ namespace zappy::network {
         bool send_graphic_mode_request();
         bool send_team_names_request();
         bool send_time_unit_request();
+        bool send_time_unit_modification(int time);
         
         
         void start_listening();
