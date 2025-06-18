@@ -1,10 +1,15 @@
 #include "Graphics/Rendering/SceneRenderer.hpp"
 #include "Core/Types.hpp"
 #include <iostream>
+#include <cmath>
+
+#ifndef PI
+#define PI 3.14159265358979323846f
+#endif
 
 namespace zappy::graphics {
     SceneRenderer::SceneRenderer(interfaces::IGameState* game_state) 
-        : game_state_(game_state), background_loaded_(false), initialized_(false) {
+        : game_state_(game_state), background_loaded_(false), initialized_(false), model_loaded_(false) {
         background_texture_.id = 0;
     }
     
@@ -16,6 +21,11 @@ namespace zappy::graphics {
             background_texture_.id = 0;
             std::cout << "DEBUG: Texture libérée" << std::endl;
         }
+        if (model_loaded_) {
+            std::cout << "DEBUG: Libération du modèle 3D..." << std::endl;
+            UnloadModel(resource_model_);
+            std::cout << "DEBUG: Modèle libéré" << std::endl;
+        }
         std::cout << "DEBUG: SceneRenderer détruit" << std::endl;
     }
     
@@ -23,6 +33,7 @@ namespace zappy::graphics {
         if (initialized_) return true;
         
         load_background_texture();
+        load_resource_model();
         initialized_ = true;
         return true;
     }
@@ -38,6 +49,22 @@ namespace zappy::graphics {
             background_texture_ = LoadTextureFromImage(background_img);
             UnloadImage(background_img);
             background_loaded_ = true;
+        }
+    }
+    
+    void SceneRenderer::load_resource_model() {
+        
+        if (FileExists("../scene.gltf")) {
+            resource_model_ = LoadModel("../scene.gltf");
+            model_loaded_ = true;
+            std::cout << "Loaded scene.gltf model" << std::endl;
+        } else if (FileExists("scene.gltf")) {
+            resource_model_ = LoadModel("scene.gltf");
+            model_loaded_ = true;
+            std::cout << "Loaded scene.gltf model from working directory" << std::endl;
+        } else {
+            std::cout << "Warning: scene.gltf not found, using fallback geometry" << std::endl;
+            model_loaded_ = false;
         }
     }
     
@@ -88,6 +115,12 @@ namespace zappy::graphics {
                 Color cell_color = ((x + z) % 2 == 0) ? (Color){34, 139, 34, 255} : (Color){0, 100, 0, 255};
                 DrawCube(pos, core::CELL_SIZE, 0.2f, core::CELL_SIZE, cell_color);
                 DrawCubeWires(pos, core::CELL_SIZE, 0.2f, core::CELL_SIZE, BLACK);
+                
+                
+                if (game_state_) {
+                    const auto& tile_content = game_state_->get_tile(x, z);
+                    render_resources_on_tile(pos, tile_content);
+                }
             }
         }
     }
@@ -95,5 +128,68 @@ namespace zappy::graphics {
     void SceneRenderer::render_players() {
         
         
+    }
+    
+    void SceneRenderer::render_resources_on_tile(Vector3 position, const interfaces::TileContent& content) {
+        const float resource_size = 0.15f;  
+        const float height_offset = 0.08f;  
+        
+        
+        for (int resource_type = 0; resource_type < 7; resource_type++) {
+            int quantity = content.resources[resource_type];
+            if (quantity > 0) {
+                Color resource_color = get_resource_color(resource_type);
+                
+                
+                int max_display = std::min(quantity, 5); 
+                for (int i = 0; i < max_display; i++) {
+                    Vector3 offset = get_resource_position_offset(resource_type);
+                    Vector3 resource_pos = {
+                        position.x + offset.x,
+                        position.y + height_offset + offset.y,
+                        position.z + offset.z
+                    };
+                    
+                    
+                    if (model_loaded_) {
+                        
+                        resource_model_.materials[0].maps[MATERIAL_MAP_DIFFUSE].color = resource_color;
+                        DrawModel(resource_model_, resource_pos, resource_size, resource_color);
+                    } else {
+                        
+                        DrawCube(resource_pos, resource_size, resource_size, resource_size, resource_color);
+                        DrawCubeWires(resource_pos, resource_size, resource_size, resource_size, BLACK);
+                    }
+                }
+            }
+        }
+    }
+    
+    Color SceneRenderer::get_resource_color(int resource_type) {
+        switch (resource_type) {
+            case 0: return (Color){255, 215, 0, 255};   
+            case 1: return (Color){128, 128, 128, 255}; 
+            case 2: return (Color){139, 69, 19, 255};   
+            case 3: return (Color){0, 255, 255, 255};   
+            case 4: return (Color){255, 0, 255, 255};   
+            case 5: return (Color){0, 0, 255, 255};     
+            case 6: return (Color){255, 0, 0, 255};     
+            default: return WHITE;
+        }
+    }
+    
+    Vector3 SceneRenderer::get_resource_position_offset(int resource_type) {
+        
+        float angle = (resource_type * 2.0f * PI) / 7.0f; 
+        float radius = 0.25f;  
+        
+        
+        float stack_height = 0.0f;
+        
+        return {
+            radius * cosf(angle),
+            stack_height,
+            radius * sinf(angle)
+        };
     }
 } 

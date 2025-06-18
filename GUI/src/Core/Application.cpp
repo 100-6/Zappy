@@ -48,6 +48,8 @@ namespace zappy::core {
             std::cerr << "Warning: Failed to send time unit request\n";
         }
         
+        last_map_request_ = std::chrono::steady_clock::now();
+        
         initialized_ = true;
         return true;
     }
@@ -69,6 +71,7 @@ namespace zappy::core {
         
         while (running_ && !renderer_->should_close()) {
             process_messages();
+            request_map_content_if_needed();
             
             renderer_->begin_frame();
             renderer_->render_scene();
@@ -134,5 +137,13 @@ namespace zappy::core {
         }
     }
     
-
+    void Application::request_map_content_if_needed() {
+        auto now = std::chrono::steady_clock::now();
+        if (now - last_map_request_ >= MAP_REFRESH_INTERVAL) {
+            if (network_module_->send_map_content_request()) {
+                last_map_request_ = now;
+                std::cout << "Automatic map content refresh requested" << std::endl;
+            }
+        }
+    }
 }
