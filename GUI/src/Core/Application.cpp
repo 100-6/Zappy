@@ -37,13 +37,6 @@ namespace zappy::core {
         
         network_module_->start_listening();
         
-        
-        if (!network_module_->send_graphic_mode_request()) {
-            std::cerr << "Failed to send GRAPHIC command\n";
-            return false;
-        }
-        
-        
         std::this_thread::sleep_for(std::chrono::milliseconds(100));
         if (!network_module_->send_team_names_request()) {
             std::cerr << "Warning: Failed to send team names request\n";
