@@ -24,6 +24,7 @@ SOURCES = src/main.cpp \
           src/Commands/Map/TileContentCommand.cpp \
           src/Commands/Game/PlayerNewCommand.cpp \
           src/Commands/Game/TimeUnitRequest.cpp \
+          src/Commands/Game/TimeUnitModification.cpp \
           src/Graphics/RaylibRenderer.cpp \
           src/Graphics/GraphicsModule.cpp \
           src/Graphics/Input/MenuManager.cpp \

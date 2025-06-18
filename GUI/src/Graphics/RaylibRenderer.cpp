@@ -69,4 +69,8 @@ namespace zappy::graphics {
         game_state_ = game_state;
         graphics_module_->set_game_state(game_state);
     }
+    
+    void RaylibRenderer::set_network_command_callback(std::function<void(const std::string&)> callback) {
+        graphics_module_->set_network_command_callback(callback);
+    }
 }

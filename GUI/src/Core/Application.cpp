@@ -18,7 +18,6 @@ namespace zappy::core {
             std::cerr << "Failed to initialize renderer\n";
             return false;
         }
-        renderer_ = std::move(raylib_renderer);
         
         
         network_module_ = std::make_unique<network::NetworkModule>();
@@ -26,6 +25,13 @@ namespace zappy::core {
             std::cerr << "Failed to connect to server\n";
             return false;
         }
+        
+        
+        raylib_renderer->set_network_command_callback([this](const std::string& command) {
+            network_module_->send_command(command);
+        });
+        
+        renderer_ = std::move(raylib_renderer);
         
 
         

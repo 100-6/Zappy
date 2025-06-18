@@ -29,6 +29,10 @@ namespace zappy::graphics {
         bool is_escape_key_pressed_last_frame() const { return escape_key_pressed_last_frame_; }
         void set_escape_key_pressed_last_frame(bool pressed) { escape_key_pressed_last_frame_ = pressed; }
         
+        
+        bool is_time_unit_editing() const { return time_unit_editing_; }
+        void set_time_unit_editing(bool editing) { time_unit_editing_ = editing; }
+        
     private:
         bool menu_open_;
         bool show_keybinds_;
@@ -36,5 +40,6 @@ namespace zappy::graphics {
         bool debug_infos_enabled_;
         bool quit_requested_;
         bool escape_key_pressed_last_frame_;
+        bool time_unit_editing_;
     };
 } 

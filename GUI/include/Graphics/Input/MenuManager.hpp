@@ -5,8 +5,12 @@
 #include "Graphics/Input/KeybindsPopup.hpp"
 #include <raylib.h>
 #include <memory>
+#include <functional>
+#include <string>
 
 namespace zappy::graphics {
+    
+    using TimeUnitEditCallback = std::function<void(int)>;
     
     class MenuManager {
     public:
@@ -24,13 +28,23 @@ namespace zappy::graphics {
         
         void toggle_menu();
         
+        
+        void set_time_unit_edit_callback(TimeUnitEditCallback callback) { time_unit_edit_callback_ = callback; }
+        
     private:
         void handle_global_input();
+        void handle_time_unit_input();
+        void render_time_unit_edit_dialog();
         
         
         std::unique_ptr<MenuState> state_;
         std::unique_ptr<MenuRenderer> renderer_;
         std::unique_ptr<EscapeMenu> escape_menu_;
         std::unique_ptr<KeybindsPopup> keybinds_popup_;
+        
+        
+        TimeUnitEditCallback time_unit_edit_callback_;
+        std::string time_unit_input_;
+        int current_time_unit_;
     };
 } 

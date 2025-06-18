@@ -12,6 +12,13 @@ namespace zappy::graphics {
         camera_controller_ = std::make_unique<CameraController>();
         ui_renderer_ = std::make_unique<UIRenderer>();
         scene_renderer_ = std::make_unique<SceneRenderer>(game_state);
+        
+        
+        menu_manager_->set_time_unit_edit_callback([this](int time_unit) {
+            if (network_command_callback_) {
+                network_command_callback_("sst " + std::to_string(time_unit));
+            }
+        });
     }
     
     bool GraphicsModule::initialize(int width, int height, const std::string& title) {
@@ -118,5 +125,9 @@ namespace zappy::graphics {
     void GraphicsModule::set_game_state(interfaces::IGameState* game_state) {
         game_state_ = game_state;
         scene_renderer_->set_game_state(game_state);
+    }
+    
+    void GraphicsModule::set_network_command_callback(NetworkCommandCallback callback) {
+        network_command_callback_ = callback;
     }
 } 

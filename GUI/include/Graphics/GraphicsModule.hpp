@@ -8,8 +8,10 @@
 #include "Interfaces/IGameState.hpp"
 #include <memory>
 #include <raylib.h>
+#include <functional>
 
 namespace zappy::graphics {
+    using NetworkCommandCallback = std::function<void(const std::string&)>;
     
     class GraphicsModule {
     public:
@@ -33,6 +35,9 @@ namespace zappy::graphics {
         void set_game_state(interfaces::IGameState* game_state);
         
         
+        void set_network_command_callback(NetworkCommandCallback callback);
+        
+        
         bool should_close() const;
         bool is_initialized() const { return initialized_; }
         
@@ -53,5 +58,8 @@ namespace zappy::graphics {
         int grid_height_;
         int time_unit_;
         bool initialized_;
+        
+        
+        NetworkCommandCallback network_command_callback_;
     };
 } 
