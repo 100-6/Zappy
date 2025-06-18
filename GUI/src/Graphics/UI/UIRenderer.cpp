@@ -13,9 +13,9 @@ namespace zappy::graphics {
     UIRenderer::~UIRenderer() = default;
     
     void UIRenderer::render_ui(int grid_width, int grid_height, bool menu_open, bool debug_enabled, 
-                               const Camera& camera, const std::vector<std::string>& team_names) {
+                               const Camera& camera, const std::vector<std::string>& team_names, int time_unit) {
         
-        debug_info_panel->render(grid_width, grid_height, debug_enabled, camera);
+        debug_info_panel->render(grid_width, grid_height, debug_enabled, camera, time_unit);
         instruction_card->render(menu_open);
         team_list_panel->render(team_names);
     }

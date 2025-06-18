@@ -28,6 +28,7 @@ namespace zappy::graphics {
         
         
         void set_grid_size(int width, int height);
+        void set_time_unit(int time);
         void update_camera_for_grid();
         void set_game_state(interfaces::IGameState* game_state);
         
@@ -50,6 +51,7 @@ namespace zappy::graphics {
         interfaces::IGameState* game_state_;
         int grid_width_;
         int grid_height_;
+        int time_unit_;
         bool initialized_;
     };
 } 

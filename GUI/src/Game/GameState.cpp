@@ -19,6 +19,10 @@ namespace zappy::game {
             tiles_[y][x] = content;
         }
     }
+
+    void GameState::set_time_unit(int time) {
+        time_unit_ = time;
+    }
     
     const interfaces::TileContent& GameState::get_tile(int x, int y) const {
         if (is_valid_position(x, y)) {

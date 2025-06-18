@@ -22,6 +22,7 @@ namespace zappy::graphics {
         void render_scene() override;
         void render_message(const std::string& message) override;
         
+        void set_time_unit(int time) override;
         void set_grid_size(int width, int height) override;
         void update_camera_for_grid() override;
         void set_game_state(interfaces::IGameState* game_state) override;

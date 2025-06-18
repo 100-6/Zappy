@@ -51,6 +51,10 @@ namespace zappy::graphics {
         graphics_module_->render_loading_message(message);
     }
     
+    void RaylibRenderer::set_time_unit(int time) {
+        graphics_module_->set_time_unit(time);
+    }
+    
     void RaylibRenderer::set_grid_size(int width, int height) {
         grid_width_ = width;
         grid_height_ = height;

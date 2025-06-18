@@ -31,6 +31,7 @@ namespace zappy::network {
     
     std::optional<std::string> NetworkModule::get_next_message() {
         auto message = tcp_client_->get_next_message();
+        std::cout << "NetworkModule: Received message: " << (message ? *message : "None") << std::endl;
         if (message) {
             messages_received_count_++;
         }
@@ -57,6 +58,11 @@ namespace zappy::network {
     bool NetworkModule::send_team_names_request() {
         std::cout << "NetworkModule: Sending team names request" << std::endl;
         return send_command("tna");
+    }
+
+    bool NetworkModule::send_time_unit_request() {
+        std::cout << "NetworkModule: Sending time unit request" << std::endl;
+        return send_command("sgt");
     }
     
     void NetworkModule::start_listening() {
