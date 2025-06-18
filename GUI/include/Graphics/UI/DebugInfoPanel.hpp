@@ -9,7 +9,7 @@ namespace zappy::graphics {
         ~DebugInfoPanel() = default;
         
         
-        void render(int grid_width, int grid_height, bool debug_enabled, const Camera& camera);
+        void render(int grid_width, int grid_height, bool debug_enabled, const Camera& camera, int time_unit);
         
     private:
         static constexpr int LINE_HEIGHT = 25;

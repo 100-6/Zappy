@@ -89,7 +89,7 @@ namespace zappy::graphics {
         const auto& team_names = game_state_->get_team_names();
         ui_renderer_->render_ui(grid_width_, grid_height_, menu_manager_->is_menu_open(), 
                                menu_manager_->are_debug_infos_enabled(), camera_controller_->get_camera(), 
-                               team_names);
+                               team_names, time_unit_);
         
         
         menu_manager_->render();
@@ -105,6 +105,10 @@ namespace zappy::graphics {
     void GraphicsModule::set_grid_size(int width, int height) {
         grid_width_ = width;
         grid_height_ = height;
+    }
+
+    void GraphicsModule::set_time_unit(int time) {
+        time_unit_ = time;
     }
     
     void GraphicsModule::update_camera_for_grid() {

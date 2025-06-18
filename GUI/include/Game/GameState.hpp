@@ -17,6 +17,8 @@ namespace zappy::game {
         void add_player(const interfaces::Player& player) override;
         void update_player(core::PlayerId id, const interfaces::Player& player) override;
         void remove_player(core::PlayerId id) override;
+        void set_time_unit(int time) override;
+
         std::optional<interfaces::Player> get_player(core::PlayerId id) const override;
         
         void add_team_name(const core::TeamName& team_name) override;
@@ -27,6 +29,7 @@ namespace zappy::game {
         
         int map_width_;
         int map_height_;
+        int time_unit_;
         std::vector<std::vector<interfaces::TileContent>> tiles_;
         std::unordered_map<core::PlayerId, interfaces::Player> players_;
         

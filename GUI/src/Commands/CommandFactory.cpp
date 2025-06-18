@@ -3,6 +3,7 @@
 #include "Commands/Map/TileContentCommand.hpp"
 #include "Commands/Game/PlayerNewCommand.hpp"
 #include "Commands/Handlers/NameOfTeams.hpp"
+#include "Commands/Game/TimeUnitRequest.hpp"
 #include <sstream>
 #include <iostream>
 
@@ -12,6 +13,7 @@ namespace zappy::commands {
         command_creators_["bct"] = [this](const auto& tokens) { return create_bct_command(tokens); };
         command_creators_["pnw"] = [this](const auto& tokens) { return create_pnw_command(tokens); };
         command_creators_["tna"] = [this](const auto& tokens) { return create_tna_command(tokens); };
+        command_creators_["sgt"] = [this](const auto& tokens) { return create_sgt_command(tokens); };
     }
     
     std::unique_ptr<interfaces::ICommand> CommandFactory::create_command(const std::string& message) {
@@ -49,6 +51,18 @@ namespace zappy::commands {
                 return std::make_unique<MapSizeCommand>(width, height);
             } catch (const std::exception& e) {
                 std::cerr << "Error parsing msz command: " << e.what() << std::endl;
+            }
+        }
+        return nullptr;
+    }
+
+    std::unique_ptr<interfaces::ICommand> CommandFactory::create_sgt_command(const std::vector<std::string>& tokens) {
+        if (tokens.size() >= 2) {
+            try {
+                int time = std::stoi(tokens[1]);
+                return std::make_unique<TimeUnitRequest>(time);
+            } catch (const std::exception& e) {
+                std::cerr << "Error parsing sgt command: " << e.what() << std::endl;
             }
         }
         return nullptr;

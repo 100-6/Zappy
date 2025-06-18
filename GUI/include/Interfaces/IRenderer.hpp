@@ -17,6 +17,7 @@ namespace zappy::interfaces {
         
         virtual void render_message(const std::string& message) = 0;
         
+        virtual void set_time_unit(int time) = 0;
         virtual void set_grid_size(int width, int height) = 0;
         virtual void update_camera_for_grid() = 0;
         virtual void set_game_state(IGameState* game_state) = 0;

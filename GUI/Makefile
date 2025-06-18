@@ -23,6 +23,7 @@ SOURCES = src/main.cpp \
           src/Commands/Map/MapSizeCommand.cpp \
           src/Commands/Map/TileContentCommand.cpp \
           src/Commands/Game/PlayerNewCommand.cpp \
+          src/Commands/Game/TimeUnitRequest.cpp \
           src/Graphics/RaylibRenderer.cpp \
           src/Graphics/GraphicsModule.cpp \
           src/Graphics/Input/MenuManager.cpp \

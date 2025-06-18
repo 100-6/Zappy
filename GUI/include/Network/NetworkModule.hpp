@@ -28,6 +28,7 @@ namespace zappy::network {
         bool send_command(const std::string& command);
         bool send_graphic_mode_request();
         bool send_team_names_request();
+        bool send_time_unit_request();
         
         
         void start_listening();

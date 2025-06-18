@@ -38,6 +38,9 @@ namespace zappy::core {
         if (!network_module_->send_team_names_request()) {
             std::cerr << "Warning: Failed to send team names request\n";
         }
+        if (!network_module_->send_time_unit_request()) {
+            std::cerr << "Warning: Failed to send time unit request\n";
+        }
         
         initialized_ = true;
         return true;
