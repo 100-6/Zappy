@@ -1,0 +1,65 @@
+#include "Game/GameState.hpp"
+#include <algorithm>
+
+namespace zappy::game {
+    GameState::GameState() : map_width_(0), map_height_(0) {}
+    
+    void GameState::set_map_size(int width, int height) {
+        map_width_ = width;
+        map_height_ = height;
+        tiles_.assign(height, std::vector<interfaces::TileContent>(width));
+    }
+    
+    std::pair<int, int> GameState::get_map_size() const {
+        return {map_width_, map_height_};
+    }
+    
+    void GameState::update_tile(int x, int y, const interfaces::TileContent& content) {
+        if (is_valid_position(x, y)) {
+            tiles_[y][x] = content;
+        }
+    }
+    
+    const interfaces::TileContent& GameState::get_tile(int x, int y) const {
+        if (is_valid_position(x, y)) {
+            return tiles_[y][x];
+        }
+        return empty_tile_;
+    }
+    
+    void GameState::add_player(const interfaces::Player& player) {
+        players_[player.id] = player;
+    }
+    
+    void GameState::update_player(core::PlayerId id, const interfaces::Player& player) {
+        players_[id] = player;
+    }
+    
+    void GameState::remove_player(core::PlayerId id) {
+        players_.erase(id);
+    }
+    
+    std::optional<interfaces::Player> GameState::get_player(core::PlayerId id) const {
+        auto it = players_.find(id);
+        if (it != players_.end()) {
+            return it->second;
+        }
+        return std::nullopt;
+    }
+    
+    bool GameState::is_valid_position(int x, int y) const {
+        return x >= 0 && x < map_width_ && y >= 0 && y < map_height_;
+    }
+    
+    void GameState::add_team_name(const core::TeamName& team_name) {
+        
+        auto it = std::find(team_names_.begin(), team_names_.end(), team_name);
+        if (it == team_names_.end()) {
+            team_names_.push_back(team_name);
+        }
+    }
+    
+    const std::vector<core::TeamName>& GameState::get_team_names() const {
+        return team_names_;
+    }
+}

@@ -1,0 +1,99 @@
+#include "Commands/CommandFactory.hpp"
+#include "Commands/Map/MapSizeCommand.hpp"
+#include "Commands/Map/TileContentCommand.hpp"
+#include "Commands/Game/PlayerNewCommand.hpp"
+#include "Commands/Handlers/NameOfTeams.hpp"
+#include <sstream>
+#include <iostream>
+
+namespace zappy::commands {
+    CommandFactory::CommandFactory() {
+        command_creators_["msz"] = [this](const auto& tokens) { return create_msz_command(tokens); };
+        command_creators_["bct"] = [this](const auto& tokens) { return create_bct_command(tokens); };
+        command_creators_["pnw"] = [this](const auto& tokens) { return create_pnw_command(tokens); };
+        command_creators_["tna"] = [this](const auto& tokens) { return create_tna_command(tokens); };
+    }
+    
+    std::unique_ptr<interfaces::ICommand> CommandFactory::create_command(const std::string& message) {
+        auto tokens = tokenize(message);
+        if (tokens.empty()) {
+            return nullptr;
+        }
+        
+        const auto& command_type = tokens[0];
+        auto it = command_creators_.find(command_type);
+        if (it != command_creators_.end()) {
+            return it->second(tokens);
+        }
+        
+        return nullptr;
+    }
+    
+    std::vector<std::string> CommandFactory::tokenize(const std::string& message) const {
+        std::vector<std::string> tokens;
+        std::istringstream iss(message);
+        std::string token;
+        
+        while (iss >> token) {
+            tokens.push_back(token);
+        }
+        
+        return tokens;
+    }
+    
+    std::unique_ptr<interfaces::ICommand> CommandFactory::create_msz_command(const std::vector<std::string>& tokens) {
+        if (tokens.size() >= 3) {
+            try {
+                int width = std::stoi(tokens[1]);
+                int height = std::stoi(tokens[2]);
+                return std::make_unique<MapSizeCommand>(width, height);
+            } catch (const std::exception& e) {
+                std::cerr << "Error parsing msz command: " << e.what() << std::endl;
+            }
+        }
+        return nullptr;
+    }
+    
+    std::unique_ptr<interfaces::ICommand> CommandFactory::create_bct_command(const std::vector<std::string>& tokens) {
+        if (tokens.size() >= 10) {
+            try {
+                int x = std::stoi(tokens[1]);
+                int y = std::stoi(tokens[2]);
+                std::array<int, 7> resources;
+                for (int i = 0; i < 7; ++i) {
+                    resources[i] = std::stoi(tokens[3 + i]);
+                }
+                return std::make_unique<TileContentCommand>(x, y, resources);
+            } catch (const std::exception& e) {
+                std::cerr << "Error parsing bct command: " << e.what() << std::endl;
+            }
+        }
+        return nullptr;
+    }
+    
+    std::unique_ptr<interfaces::ICommand> CommandFactory::create_pnw_command(const std::vector<std::string>& tokens) {
+        if (tokens.size() >= 7) {
+            try {
+                auto id = static_cast<core::PlayerId>(std::stoul(tokens[1].substr(1)));
+                int x = std::stoi(tokens[2]);
+                int y = std::stoi(tokens[3]);
+                auto orientation = static_cast<core::Direction>(std::stoi(tokens[4]));
+                int level = std::stoi(tokens[5]);
+                core::TeamName team = tokens[6];
+                
+                return std::make_unique<PlayerNewCommand>(id, x, y, orientation, level, team);
+            } catch (const std::exception& e) {
+                std::cerr << "Error parsing pnw command: " << e.what() << std::endl;
+            }
+        }
+        return nullptr;
+    }
+    
+    std::unique_ptr<interfaces::ICommand> CommandFactory::create_tna_command(const std::vector<std::string>& tokens) {
+        if (tokens.size() >= 2) {
+            std::string team_name = tokens[1];
+            return std::make_unique<NameOfTeams>(team_name);
+        }
+        return nullptr;
+    }
+}

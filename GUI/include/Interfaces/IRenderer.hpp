@@ -1,0 +1,24 @@
+#pragma once
+#include "Core/Types.hpp"
+
+namespace zappy::interfaces {
+    class IGameState;
+    class IRenderer {
+    public:
+        virtual ~IRenderer() = default;
+        
+        virtual bool initialize(int width, int height, const std::string& title) = 0;
+        virtual void shutdown() = 0;
+        virtual bool should_close() const = 0;
+        
+        virtual void begin_frame() = 0;
+        virtual void end_frame() = 0;
+        virtual void render_scene() = 0;
+        
+        virtual void render_message(const std::string& message) = 0;
+        
+        virtual void set_grid_size(int width, int height) = 0;
+        virtual void update_camera_for_grid() = 0;
+        virtual void set_game_state(IGameState* game_state) = 0;
+    };
+}

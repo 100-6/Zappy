@@ -1,0 +1,55 @@
+#pragma once
+
+
+#include "Graphics/Rendering/SceneRenderer.hpp"
+#include "Graphics/UI/UIRenderer.hpp"
+#include "Graphics/Input/MenuManager.hpp"
+#include "Graphics/Input/CameraController.hpp"
+#include "Interfaces/IGameState.hpp"
+#include <memory>
+#include <raylib.h>
+
+namespace zappy::graphics {
+    
+    class GraphicsModule {
+    public:
+        explicit GraphicsModule(interfaces::IGameState* game_state);
+        ~GraphicsModule() = default;
+        
+        
+        bool initialize(int width, int height, const std::string& title);
+        void shutdown();
+        
+        
+        void begin_frame();
+        void end_frame();
+        void render_complete_scene();
+        void render_loading_message(const std::string& message);
+        
+        
+        void set_grid_size(int width, int height);
+        void update_camera_for_grid();
+        void set_game_state(interfaces::IGameState* game_state);
+        
+        
+        bool should_close() const;
+        bool is_initialized() const { return initialized_; }
+        
+        
+        MenuManager& menu_manager() { return *menu_manager_; }
+        CameraController& camera_controller() { return *camera_controller_; }
+        
+    private:
+        
+        std::unique_ptr<MenuManager> menu_manager_;
+        std::unique_ptr<CameraController> camera_controller_;
+        std::unique_ptr<UIRenderer> ui_renderer_;
+        std::unique_ptr<SceneRenderer> scene_renderer_;
+        
+        
+        interfaces::IGameState* game_state_;
+        int grid_width_;
+        int grid_height_;
+        bool initialized_;
+    };
+} 

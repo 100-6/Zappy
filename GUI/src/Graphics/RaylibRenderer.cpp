@@ -1,0 +1,68 @@
+#include "Graphics/RaylibRenderer.hpp"
+#include "Graphics/GraphicsModule.hpp"
+#include "Core/Types.hpp"
+#include <raymath.h>
+#include <iostream>
+
+namespace zappy::graphics {
+    RaylibRenderer::RaylibRenderer(interfaces::IGameState* game_state)
+        : game_state_(game_state), grid_width_(0), grid_height_(0), initialized_(false) {
+        
+        
+        graphics_module_ = std::make_unique<GraphicsModule>(game_state);
+    }
+    
+    RaylibRenderer::~RaylibRenderer() {
+        shutdown();
+    }
+    
+    bool RaylibRenderer::initialize(int width, int height, const std::string& title) {
+        initialized_ = graphics_module_->initialize(width, height, title);
+        return initialized_;
+    }
+    
+    void RaylibRenderer::shutdown() {
+        if (initialized_) {
+            std::cout << "DEBUG: Début shutdown RaylibRenderer..." << std::endl;
+            graphics_module_->shutdown();
+            graphics_module_.reset();
+            std::cout << "DEBUG: RaylibRenderer fermé" << std::endl;
+            initialized_ = false;
+        }
+    }
+    
+    bool RaylibRenderer::should_close() const {
+        return graphics_module_->should_close();
+    }
+    
+    void RaylibRenderer::begin_frame() {
+        graphics_module_->begin_frame();
+    }
+    
+    void RaylibRenderer::end_frame() {
+        graphics_module_->end_frame();
+    }
+    
+    void RaylibRenderer::render_scene() {
+        graphics_module_->render_complete_scene();
+    }
+
+    void RaylibRenderer::render_message(const std::string& message) {
+        graphics_module_->render_loading_message(message);
+    }
+    
+    void RaylibRenderer::set_grid_size(int width, int height) {
+        grid_width_ = width;
+        grid_height_ = height;
+        graphics_module_->set_grid_size(width, height);
+    }
+    
+    void RaylibRenderer::update_camera_for_grid() {
+        graphics_module_->update_camera_for_grid();
+    }
+    
+    void RaylibRenderer::set_game_state(interfaces::IGameState* game_state) {
+        game_state_ = game_state;
+        graphics_module_->set_game_state(game_state);
+    }
+}

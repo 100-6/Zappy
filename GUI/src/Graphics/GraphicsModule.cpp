@@ -1,0 +1,118 @@
+#include "Graphics/GraphicsModule.hpp"
+#include "Core/Types.hpp"
+#include <raymath.h>
+#include <iostream>
+
+namespace zappy::graphics {
+    GraphicsModule::GraphicsModule(interfaces::IGameState* game_state)
+        : game_state_(game_state), grid_width_(0), grid_height_(0), initialized_(false) {
+        
+        
+        menu_manager_ = std::make_unique<MenuManager>();
+        camera_controller_ = std::make_unique<CameraController>();
+        ui_renderer_ = std::make_unique<UIRenderer>();
+        scene_renderer_ = std::make_unique<SceneRenderer>(game_state);
+    }
+    
+    bool GraphicsModule::initialize(int width, int height, const std::string& title) {
+        InitWindow(width, height, title.c_str());
+        SetTargetFPS(60);
+        DisableCursor();
+        
+        
+        SetExitKey(0);
+        
+        initialized_ = true;
+        return true;
+    }
+    
+    void GraphicsModule::shutdown() {
+        if (initialized_) {
+            std::cout << "DEBUG: Début shutdown GraphicsModule..." << std::endl;
+            
+            
+            if (scene_renderer_) {
+                std::cout << "DEBUG: Libération du SceneRenderer..." << std::endl;
+                scene_renderer_.reset();
+                std::cout << "DEBUG: SceneRenderer libéré" << std::endl;
+            }
+            
+            if (menu_manager_) {
+                menu_manager_.reset();
+            }
+            
+            if (camera_controller_) {
+                camera_controller_.reset();
+            }
+            
+            if (ui_renderer_) {
+                ui_renderer_.reset();
+            }
+            
+            std::cout << "DEBUG: Fermeture de Raylib..." << std::endl;
+            EnableCursor();
+            CloseWindow();
+            std::cout << "DEBUG: Raylib fermé" << std::endl;
+            
+            initialized_ = false;
+        }
+    }
+    
+    bool GraphicsModule::should_close() const {
+        return WindowShouldClose() || menu_manager_->should_quit();
+    }
+    
+    void GraphicsModule::begin_frame() {
+        
+        menu_manager_->update();
+        
+        
+        if (!menu_manager_->is_menu_open()) {
+            camera_controller_->update();
+        }
+        
+        BeginDrawing();
+        ClearBackground(BLACK);
+    }
+    
+    void GraphicsModule::end_frame() {
+        EndDrawing();
+    }
+    
+    void GraphicsModule::render_complete_scene() {
+        
+        
+        
+        scene_renderer_->render_scene(camera_controller_->get_camera(), grid_width_, grid_height_);
+        
+        
+        const auto& team_names = game_state_->get_team_names();
+        ui_renderer_->render_ui(grid_width_, grid_height_, menu_manager_->is_menu_open(), 
+                               menu_manager_->are_debug_infos_enabled(), camera_controller_->get_camera(), 
+                               team_names);
+        
+        
+        menu_manager_->render();
+    }
+
+    void GraphicsModule::render_loading_message(const std::string& message) {
+        BeginDrawing();
+        ClearBackground(BLACK);
+        ui_renderer_->render_message(message);
+        EndDrawing();
+    }
+    
+    void GraphicsModule::set_grid_size(int width, int height) {
+        grid_width_ = width;
+        grid_height_ = height;
+    }
+    
+    void GraphicsModule::update_camera_for_grid() {
+        camera_controller_->update_for_grid(grid_width_, grid_height_);
+    }
+    
+    void GraphicsModule::set_game_state(interfaces::IGameState* game_state) {
+        game_state_ = game_state;
+        scene_renderer_->set_game_state(game_state);
+    }
+} 
