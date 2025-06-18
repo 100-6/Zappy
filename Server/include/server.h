@@ -46,17 +46,6 @@ typedef struct client_base_s {
     client_type_t type;
 } client_base_t;
 
-typedef struct player_client_s {
-    client_base_t base;
-    int x, y;
-    orientation_t orientation;
-    int level;
-    int life_units;
-    int inventory[7];
-    char team_name[MAX_NAME_LEN];
-    int team_index;
-} player_client_t;
-
 typedef struct gui_client_s {
     client_base_t base;
 } gui_client_t;
@@ -92,14 +81,14 @@ typedef struct queued_action_s {
 typedef struct player_client_s {
     client_base_t base;
     int x, y;
+    orientation_t orientation;
     int level;
     int life_units;
     int inventory[7];
     char team_name[MAX_NAME_LEN];
-    orientation_t orientation;
+    int team_index;
     queued_action_t *action_queue;
 } player_client_t;
-
 
 int parse_arguments(int argc, char **argv, server_config_t *config);
 int init_server(server_t *server);
