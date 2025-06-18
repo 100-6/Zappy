@@ -13,11 +13,7 @@ namespace zappy::network {
             is_connected_ = true;
             
             
-            tcp_client_->set_message_callback(
-                [this](const std::string& message) { 
-                    on_message_received(message); 
-                }
-            );
+
         }
         return success;
     }
@@ -34,7 +30,11 @@ namespace zappy::network {
     }
     
     std::optional<std::string> NetworkModule::get_next_message() {
-        return tcp_client_->get_next_message();
+        auto message = tcp_client_->get_next_message();
+        if (message) {
+            messages_received_count_++;
+        }
+        return message;
     }
     
     void NetworkModule::set_message_callback(interfaces::MessageCallback callback) {
@@ -67,8 +67,5 @@ namespace zappy::network {
         tcp_client_->stop_listening();
     }
     
-    void NetworkModule::on_message_received(const std::string& message) {
-        messages_received_count_++;
-        std::cout << "NetworkModule: Message received: " << message << std::endl;
-    }
+
 } 

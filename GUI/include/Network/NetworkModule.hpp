@@ -43,7 +43,5 @@ namespace zappy::network {
         bool is_connected_;
         size_t messages_received_count_;
         size_t messages_sent_count_;
-        
-        void on_message_received(const std::string& message);
     };
 } 

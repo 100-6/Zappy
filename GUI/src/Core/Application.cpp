@@ -27,15 +27,12 @@ namespace zappy::core {
             return false;
         }
         
-        network_module_->set_message_callback(
-            [this](const std::string& message) { on_message_received(message); }
-        );
+
         
         
         command_module_ = std::make_unique<commands::CommandModule>();
         
-        
-        network_module_->start_listening();
+        network_module_->start_listening();        
         
         std::this_thread::sleep_for(std::chrono::milliseconds(100));
         if (!network_module_->send_team_names_request()) {
@@ -128,7 +125,5 @@ namespace zappy::core {
         }
     }
     
-    void Application::on_message_received(const std::string& message) {
-        (void)message;
-    }
+
 }

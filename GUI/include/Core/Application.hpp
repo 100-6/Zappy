@@ -17,7 +17,6 @@ namespace zappy::core {
         
     private:
         void process_messages();
-        void on_message_received(const std::string& message);
         
         
         std::unique_ptr<interfaces::IRenderer> renderer_;
