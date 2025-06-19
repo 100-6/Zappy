@@ -107,7 +107,8 @@ static void send_incantation_success(server_t *server, player_client_t *player)
     send_gui_incantation_end(server, &end);
 }
 
-static bool check_elevation_requirements(server_t *server, player_client_t *player)
+static bool check_elevation_requirements(server_t *server,
+    player_client_t *player)
 {
     const elevation_requirements_t *req = NULL;
     int nb_players_on_tile = 0;
@@ -148,4 +149,8 @@ void complete_incantation(server_t *server, player_client_t *player)
     consume_tile_resources(server, player, req);
     level_up_players(server, player);
     send_incantation_success(server, player);
+    if (check_game_end(server)) {
+        send_game_end(server);
+        server->game_ended = true;
+    }
 }

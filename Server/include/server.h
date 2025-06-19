@@ -79,6 +79,7 @@ typedef struct server_s {
     client_base_t *clients[MAX_CLIENTS];
     server_config_t config;
     int available_slots[MAX_TEAMS];
+    bool game_ended;
 } server_t;
 
 typedef struct queued_action_s {
@@ -155,5 +156,8 @@ void cmd_unknow(server_t *server, player_client_t *player, char **args);
 
 egg_t *add_list_egg(egg_t *head, egg_info_t info);
 void free_eggs(egg_t *egg);
+
+bool check_game_end(server_t *server);
+void send_game_end(server_t *server);
 
 #endif /* !SERVER_H_ */

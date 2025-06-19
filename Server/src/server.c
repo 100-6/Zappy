@@ -137,7 +137,7 @@ int run_server(server_t *server)
     int tick_duration_ms = 1000 / server->config.freq;
 
     gettimeofday(&last_tick, NULL);
-    while (1) {
+    while (!server->game_ended) {
         update_pollfds_with_stdin(server, pollfds);
         result = poll(pollfds, server->nb_clients + 2, tick_duration_ms);
         if (result == -1) {

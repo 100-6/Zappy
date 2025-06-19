@@ -70,6 +70,7 @@ SRC 		= 	main.c 										\
 				src/init_server.c 							\
 				src/gui_protocol.c							\
 				src/map.c									\
+				src/end_game.c 								\
 				$(TOOL)										\
 				$(CMD_GUI)									\
 				$(CMD_PLAYER)								\
