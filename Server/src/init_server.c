@@ -73,6 +73,7 @@ static void init_data_server(server_t *server)
 {
     server->nb_clients = 0;
     server->game_ended = false;
+    server->tick = 0;
     init_eggs(server);
 }
 

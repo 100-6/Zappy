@@ -50,8 +50,7 @@ static void setup_gui_client(server_t *server, int fd)
     printf("Client GUI connecté.\n");
 }
 
-static void initialize_player_from_egg(player_client_t *player, egg_t *egg,
-    player_init_data_t *init)
+static void init_player_base(player_client_t *player, player_init_data_t *init)
 {
     player->base.fd = init->fd;
     player->base.id = init->id;
@@ -63,13 +62,23 @@ static void initialize_player_from_egg(player_client_t *player, egg_t *egg,
         MAX_NAME_LEN);
     player->team_index = init->team_index;
     player->life_units = 1260;
-    player->x = egg->x;
-    player->y = egg->y;
     player->action_queue = NULL;
     player->level = 1;
+    player->is_alive = true;
+    player->inventory[FOOD] = 10;
+}
+
+static void initialize_player_from_egg(player_client_t *player, egg_t *egg,
+    player_init_data_t *init, server_t *server)
+{
+    init_player_base(player, init);
+    player->x = egg->x;
+    player->y = egg->y;
     player->is_in_egg = true;
     egg->is_available = false;
     egg->id_player = player->base.id;
+    player->ticks_since_last_life_loss = 0;
+    player->next_food_consumption_tick = server->tick + 126;
 }
 
 static player_client_t *create_player(server_t *server, int fd,
@@ -84,7 +93,7 @@ static player_client_t *create_player(server_t *server, int fd,
     while (node) {
         if (node->is_available &&
             strcmp(node->team_name, server->config.teams[team_index]) == 0) {
-            initialize_player_from_egg(player, node, &init);
+            initialize_player_from_egg(player, node, &init, server);
             break;
         }
         node = node->next;
