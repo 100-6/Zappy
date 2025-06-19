@@ -32,17 +32,21 @@ CMD_PLAYER	=	src/cmd_handling/player/cmd_forward.c		\
 				src/cmd_handling/player/cmd_set.c			\
 				src/cmd_handling/player/cmd_look.c			\
 
-EVENT		=	src/gui_protocol/broadcast_event.c			\
-				src/gui_protocol/connection_event.c			\
-				src/gui_protocol/death_event.c				\
-				src/gui_protocol/drop_event.c 				\
-				src/gui_protocol/expulsion_event.c			\
-				src/gui_protocol/incantation_event.c		\
-				src/gui_protocol/inventory_event.c			\
-				src/gui_protocol/level_event.c				\
-				src/gui_protocol/position_event.c			\
-				src/gui_protocol/take_event.c				\
-				src/gui_protocol/egg_laid_event.c			\
+EVENT		=	src/gui_protocol/broadcast_event.c				\
+				src/gui_protocol/connection_event.c				\
+				src/gui_protocol/death_event.c					\
+				src/gui_protocol/drop_event.c 					\
+				src/gui_protocol/expulsion_event.c				\
+				src/gui_protocol/incantation_event.c			\
+				src/gui_protocol/inventory_event.c				\
+				src/gui_protocol/level_event.c					\
+				src/gui_protocol/position_event.c				\
+				src/gui_protocol/take_event.c					\
+				src/gui_protocol/egg_laid_event.c				\
+				src/gui_protocol/all_ressource_tile_event.c		\
+				src/gui_protocol/map_size_event.c				\
+				src/gui_protocol/team_event.c					\
+				src/gui_protocol/time_unit_event.c				\
 
 
 TOOL		=	src/tool/my_str_to_word_array.c 			\

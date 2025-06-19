@@ -39,8 +39,12 @@ static void setup_gui_client(server_t *server, int fd)
     gui->base.type = CLIENT_GUI;
     server->clients[server->nb_clients] = (client_base_t *)gui;
     server->nb_clients++;
+    send_map_size_start(server);
+    send_frequency_start(server);
+    send_all_ressource_tile_start(server);
+    send_all_team_start(server);
     while (node) {
-        send_eggs_laid(server, node);
+        send_eggs_laid_start(server, node);
         node = node->next;
     }
     printf("Client GUI connecté.\n");
@@ -65,6 +69,7 @@ static void initialize_player_from_egg(player_client_t *player, egg_t *egg,
     player->level = 1;
     player->is_in_egg = true;
     egg->is_available = false;
+    egg->id_player = player->base.id;
 }
 
 static player_client_t *create_player(server_t *server, int fd,
@@ -102,7 +107,6 @@ static void finalize_player_connection(server_t *server, int fd,
         server->available_slots[team_index], server->config.width,
         server->config.height);
     send(fd, response, strlen(response), 0);
-    send_gui_player_connection(server, player);
     printf("Client AI connecté dans l'équipe %s.\n", player->team_name);
 }
 
