@@ -6,6 +6,7 @@
 */
 
 #include "player_cmd.h"
+#include "tool.h"
 
 int get_tick_duration(const char *cmd)
 {
@@ -47,10 +48,16 @@ void handle_player_command(server_t *srv,
         return;
     }
     for (int i = 0; player_commands[i].cmd != NULL; i++) {
-        if (strcmp(player_commands[i].cmd, args[0]) == 0) {
+        if (strcmp(player_commands[i].cmd, args[0]) == 0 &&
+            player->is_in_egg == false) {
             add_in_queue_player_action(player, args, i);
             return;
         }
+        if (player->is_in_egg == true) {
+            send(player->base.fd, "ko\n", 3, 0);
+            return;
+        }
     }
+    free_double_char(args);
     send(player->base.fd, "suc\n", 4, 0);
 }

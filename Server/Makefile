@@ -50,6 +50,7 @@ EVENT		=	src/gui_protocol/broadcast_event.c				\
 				src/gui_protocol/team_event.c					\
 				src/gui_protocol/time_unit_event.c				\
 				src/gui_protocol/fork_event.c					\
+				src/gui_protocol/death_egg_event.c				\
 
 
 TOOL		=	src/tool/my_str_to_word_array.c 			\

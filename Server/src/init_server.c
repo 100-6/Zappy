@@ -72,6 +72,7 @@ static void init_eggs(server_t *server)
 static void init_data_server(server_t *server)
 {
     server->nb_clients = 0;
+    server->config.state = START;
     server->game_ended = false;
     server->tick = 0;
     init_eggs(server);

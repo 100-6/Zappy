@@ -39,6 +39,12 @@ typedef enum {
     ORIENTATION_WEST
 } orientation_t;
 
+typedef enum {
+    START,
+    PAUSE,
+    RUN,
+} game_state_t;
+
 typedef struct client_base_s {
     int fd;
     int id;
@@ -70,6 +76,7 @@ typedef struct server_config_s {
     int freq;
     map_t map;
     egg_t *eggs;
+    game_state_t state;
 } server_config_t;
 
 typedef struct server_s {
@@ -164,7 +171,7 @@ void process_player_life_consumption(server_t *server);
 bool player_can_act(player_client_t *player);
 
 egg_t *add_list_egg(egg_t *head, egg_info_t info);
-void free_eggs(egg_t *egg);
+void free_eggs(egg_t **egg, server_t *server);
 
 bool check_game_end(server_t *server);
 void send_game_end(server_t *server);
