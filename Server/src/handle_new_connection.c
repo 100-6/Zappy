@@ -30,6 +30,7 @@ static int accept_connection(server_t *server, int *new_fd)
 static void setup_gui_client(server_t *server, int fd)
 {
     gui_client_t *gui = calloc(1, sizeof(gui_client_t));
+    egg_t *node = server->config.eggs;
 
     gui->base.fd = fd;
     gui->base.pollfd.fd = fd;
@@ -38,29 +39,51 @@ static void setup_gui_client(server_t *server, int fd)
     gui->base.type = CLIENT_GUI;
     server->clients[server->nb_clients] = (client_base_t *)gui;
     server->nb_clients++;
+    while (node) {
+        send_eggs_laid(server, node);
+        node = node->next;
+    }
     printf("Client GUI connecté.\n");
+}
+
+static void initialize_player_from_egg(player_client_t *player, egg_t *egg,
+    player_init_data_t *init)
+{
+    player->base.fd = init->fd;
+    player->base.id = init->id;
+    player->base.pollfd.fd = init->fd;
+    player->base.pollfd.events = POLLIN;
+    player->base.pollfd.revents = 0;
+    player->base.type = CLIENT_PLAYER;
+    strncpy(player->team_name, init->server->config.teams[init->team_index],
+        MAX_NAME_LEN);
+    player->team_index = init->team_index;
+    player->life_units = 1260;
+    player->x = egg->x;
+    player->y = egg->y;
+    player->action_queue = NULL;
+    player->level = 1;
+    player->is_in_egg = true;
+    egg->is_available = false;
 }
 
 static player_client_t *create_player(server_t *server, int fd,
     int team_index, int id)
 {
     player_client_t *player = calloc(1, sizeof(player_client_t));
+    egg_t *node = server->config.eggs;
+    player_init_data_t init = { server, fd, id, team_index };
 
     if (!player)
         return NULL;
-    player->base.fd = fd;
-    player->base.id = id;
-    player->base.pollfd.fd = fd;
-    player->base.pollfd.events = POLLIN;
-    player->base.pollfd.revents = 0;
-    player->base.type = CLIENT_PLAYER;
-    strncpy(player->team_name, server->config.teams[team_index], MAX_NAME_LEN);
-    player->team_index = team_index;
-    player->life_units = 1260;
-    player->x = get_random(server->config.width);
-    player->y = get_random(server->config.height);
-    player->action_queue = NULL;
-    player->level = 1;
+    while (node) {
+        if (node->is_available &&
+            strcmp(node->team_name, server->config.teams[team_index]) == 0) {
+            initialize_player_from_egg(player, node, &init);
+            break;
+        }
+        node = node->next;
+    }
     return player;
 }
 

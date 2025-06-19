@@ -42,6 +42,7 @@ EVENT		=	src/gui_protocol/broadcast_event.c			\
 				src/gui_protocol/level_event.c				\
 				src/gui_protocol/position_event.c			\
 				src/gui_protocol/take_event.c				\
+				src/gui_protocol/egg_laid_event.c			\
 
 
 TOOL		=	src/tool/my_str_to_word_array.c 			\
@@ -51,6 +52,7 @@ TOOL		=	src/tool/my_str_to_word_array.c 			\
 				src/tool/direction.c			 			\
 				src/tool/resource.c 						\
 				src/tool/look_utils.c 						\
+				src/tool/eggs_handling.c					\
 
 SRC 		= 	main.c 										\
 				src/server.c								\

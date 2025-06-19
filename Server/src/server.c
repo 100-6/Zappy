@@ -73,6 +73,7 @@ static void cleanup_server(server_t *server)
     }
     close(server->socket_fd);
     destroy_map(&server->config.map);
+    free_eggs(server->config.eggs);
     printf("Serveur fermé proprement.\n");
 }
 
