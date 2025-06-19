@@ -42,6 +42,10 @@ static void add_in_queue_player_action(player_client_t *player,
 void handle_player_command(server_t *srv,
     player_client_t *player, char **args)
 {
+    if (!player_can_act(player)) {
+        send(player->base.fd, "dead\n", 5, 0);
+        return;
+    }
     for (int i = 0; player_commands[i].cmd != NULL; i++) {
         if (strcmp(player_commands[i].cmd, args[0]) == 0) {
             add_in_queue_player_action(player, args, i);
