@@ -21,7 +21,6 @@ typedef struct elevation_requirements_s {
     int thystame;
 } elevation_requirements_t;
 
-bool check_elevation_requirements(server_t *server, player_client_t *player);
 bool start_incantation(server_t *server, player_client_t *player);
 void complete_incantation(server_t *server, player_client_t *player);
 

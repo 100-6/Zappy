@@ -107,7 +107,7 @@ static void send_incantation_success(server_t *server, player_client_t *player)
     send_gui_incantation_end(server, &end);
 }
 
-bool check_elevation_requirements(server_t *server, player_client_t *player)
+static bool check_elevation_requirements(server_t *server, player_client_t *player)
 {
     const elevation_requirements_t *req = NULL;
     int nb_players_on_tile = 0;
