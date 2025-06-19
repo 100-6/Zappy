@@ -41,5 +41,6 @@ void send_gui_incantation_start(server_t *server,
     incantation_start_t *incantation);
 void send_gui_incantation_end(server_t *server,
     incantation_end_t *incantation);
+void send_eggs_laid(server_t *server, egg_t *egg);
 
 #endif /* !GUI_PROTOCOL_H_ */

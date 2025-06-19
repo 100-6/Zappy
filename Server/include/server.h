@@ -50,6 +50,16 @@ typedef struct gui_client_s {
     client_base_t base;
 } gui_client_t;
 
+typedef struct egg_s {
+    int id;
+    int x;
+    int y;
+    char team_name[MAX_NAME_LEN];
+    bool is_available;
+    int id_player;
+    struct egg_s *next;
+} egg_t;
+
 typedef struct server_config_s {
     int port;
     int width;
@@ -59,6 +69,7 @@ typedef struct server_config_s {
     int clients_nb;
     int freq;
     map_t map;
+    egg_t *eggs;
 } server_config_t;
 
 typedef struct server_s {
@@ -87,8 +98,24 @@ typedef struct player_client_s {
     int inventory[7];
     char team_name[MAX_NAME_LEN];
     int team_index;
+    int is_in_egg;
     queued_action_t *action_queue;
 } player_client_t;
+
+typedef struct egg_info_s {
+    int id;
+    int x;
+    int y;
+    int id_player;
+    char *team_name;
+} egg_info_t;
+
+typedef struct player_init_data_s {
+    server_t *server;
+    int fd;
+    int id;
+    int team_index;
+} player_init_data_t;
 
 int parse_arguments(int argc, char **argv, server_config_t *config);
 int init_server(server_t *server);
@@ -123,5 +150,8 @@ void cmd_take(server_t *server, player_client_t *player, char **args);
 void cmd_set(server_t *server, player_client_t *player, char **args);
 void cmd_look(server_t *server, player_client_t *player, char **args);
 void cmd_unknow(server_t *server, player_client_t *player, char **args);
+
+egg_t *add_list_egg(egg_t *head, egg_info_t info);
+void free_eggs(egg_t *egg);
 
 #endif /* !SERVER_H_ */
