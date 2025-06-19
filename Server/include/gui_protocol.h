@@ -43,6 +43,7 @@ void send_gui_incantation_start(server_t *server,
 void send_gui_incantation_end(server_t *server,
     incantation_end_t *incantation);
 void send_eggs_laid(server_t *server, egg_t *egg);
+void send_gui_player_fork(server_t *server, player_client_t *player);
 
 void send_eggs_laid_start(server_t *server, egg_t *egg);
 void send_map_size_start(server_t *server);

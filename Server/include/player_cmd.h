@@ -55,12 +55,10 @@ static const player_command_t player_commands[] = {
     { PLAYER_CMD_CONNECT_NBR, cmd_connect_nbr },
     { PLAYER_CMD_BROADCAST, cmd_broadcast },
     { PLAYER_CMD_EJECT, cmd_eject },
-    //{ PLAYER_CMD_FORK, cmd_fork },
+    { PLAYER_CMD_FORK, cmd_fork },
     { PLAYER_CMD_TAKE, cmd_take },
     { PLAYER_CMD_SET, cmd_set },
     { PLAYER_CMD_LOOK, cmd_look },
-    //{ PLAYER_CMD_INCANTATION, cmd_incantation },
-    // { PLAYER_CMD_UNKNOW, cmd_unknow },
     { NULL, NULL },
 };
 

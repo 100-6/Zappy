@@ -149,6 +149,7 @@ void cmd_eject(server_t *server, player_client_t *player, char **args);
 void cmd_take(server_t *server, player_client_t *player, char **args);
 void cmd_set(server_t *server, player_client_t *player, char **args);
 void cmd_look(server_t *server, player_client_t *player, char **args);
+void cmd_fork(server_t *server, player_client_t *player, char **args);
 void cmd_unknow(server_t *server, player_client_t *player, char **args);
 
 egg_t *add_list_egg(egg_t *head, egg_info_t info);
