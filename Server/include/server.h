@@ -158,8 +158,6 @@ void cmd_fork(server_t *server, player_client_t *player, char **args);
 void cmd_incantation(server_t *server, player_client_t *player, char **args);
 void cmd_unknow(server_t *server, player_client_t *player, char **args);
 
-void process_player_life(server_t *server);
-void handle_player_death(server_t *server, player_client_t *player);
 void process_player_life_consumption(server_t *server);
 bool player_can_act(player_client_t *player);
 
