@@ -68,7 +68,8 @@ SRC 		= 	main.c 										\
 				src/handle_new_connection.c 				\
 				src/parse_arguments.c 						\
 				src/init_server.c 							\
-				src/gui_protocol.c							\
+				src/gui_protocol.c						    \
+				src/life_system.c							\
 				src/map.c									\
 				src/end_game.c 								\
 				$(TOOL)										\
