@@ -3,6 +3,7 @@
 #include <string>
 #include <vector>
 #include <memory>
+#include "Interfaces/IGameState.hpp"
 
 
 namespace zappy::graphics {
@@ -10,6 +11,7 @@ namespace zappy::graphics {
     class TeamListPanel;
     class DebugInfoPanel;
     class ResourceLegendPanel;
+    class GameStatsPanel;
 }
 
 namespace zappy::graphics {
@@ -20,7 +22,8 @@ namespace zappy::graphics {
         ~UIRenderer(); 
         
         void render_ui(int grid_width, int grid_height, bool menu_open, bool debug_enabled, 
-                      const Camera& camera, const std::vector<std::string>& team_names, int time_unit);
+                      const Camera& camera, const std::vector<std::string>& team_names, int time_unit,
+                      int player_count, int egg_count, interfaces::IGameState* game_state);
         void render_message(const std::string& message);
         
     private:
@@ -29,5 +32,6 @@ namespace zappy::graphics {
         std::unique_ptr<TeamListPanel> team_list_panel;
         std::unique_ptr<DebugInfoPanel> debug_info_panel;
         std::unique_ptr<ResourceLegendPanel> resource_legend_panel;
+        std::unique_ptr<GameStatsPanel> game_stats_panel;
     };
 } 

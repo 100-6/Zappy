@@ -42,6 +42,20 @@ namespace zappy::game {
     void GameState::remove_player(core::PlayerId id) {
         players_.erase(id);
     }
+
+    void GameState::add_egg(const interfaces::Egg& egg) {
+        eggs_.push_back(egg);
+    }
+
+    void GameState::remove_egg(core::EggId id) {
+        eggs_.erase(std::remove_if(eggs_.begin(), eggs_.end(),
+                                   [id](const auto& e) { return e.id == id; }),
+                     eggs_.end());
+    }
+
+    const std::vector<interfaces::Egg>& GameState::get_eggs() const {
+        return eggs_;
+    }
     
     std::optional<interfaces::Player> GameState::get_player(core::PlayerId id) const {
         auto it = players_.find(id);
@@ -49,6 +63,10 @@ namespace zappy::game {
             return it->second;
         }
         return std::nullopt;
+    }
+    
+    size_t GameState::get_player_count() const {
+        return players_.size();
     }
     
     bool GameState::is_valid_position(int x, int y) const {

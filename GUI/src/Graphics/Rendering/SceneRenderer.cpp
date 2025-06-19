@@ -9,7 +9,8 @@
 
 namespace zappy::graphics {
     SceneRenderer::SceneRenderer(interfaces::IGameState* game_state) 
-        : game_state_(game_state), background_loaded_(false), initialized_(false), model_loaded_(false) {
+        : game_state_(game_state), background_loaded_(false), initialized_(false), 
+          model_loaded_(false), egg_model_loaded_(false) {
         background_texture_.id = 0;
     }
     
@@ -26,6 +27,11 @@ namespace zappy::graphics {
             UnloadModel(resource_model_);
             std::cout << "DEBUG: Modèle libéré" << std::endl;
         }
+        if (egg_model_loaded_) {
+            std::cout << "DEBUG: Libération du modèle d'œuf..." << std::endl;
+            UnloadModel(egg_model_);
+            std::cout << "DEBUG: Modèle d'œuf libéré" << std::endl;
+        }
         std::cout << "DEBUG: SceneRenderer détruit" << std::endl;
     }
     
@@ -34,6 +40,7 @@ namespace zappy::graphics {
         
         load_background_texture();
         load_resource_model();
+        load_egg_model();
         initialized_ = true;
         return true;
     }
@@ -68,6 +75,21 @@ namespace zappy::graphics {
         }
     }
     
+    void SceneRenderer::load_egg_model() {
+        if (FileExists("../egg/scene.gltf")) {
+            egg_model_ = LoadModel("../egg/scene.gltf");
+            egg_model_loaded_ = true;
+            std::cout << "Loaded egg model from ../egg/scene.gltf" << std::endl;
+        } else if (FileExists("egg/scene.gltf")) {
+            egg_model_ = LoadModel("egg/scene.gltf");
+            egg_model_loaded_ = true;
+            std::cout << "Loaded egg model from egg/scene.gltf" << std::endl;
+        } else {
+            std::cout << "Warning: egg model not found, falling back to sphere geometry" << std::endl;
+            egg_model_loaded_ = false;
+        }
+    }
+    
     void SceneRenderer::render_scene(const Camera& camera, int grid_width, int grid_height) {
         
         if (!initialized_) {
@@ -82,6 +104,7 @@ namespace zappy::graphics {
         {
             render_grid(grid_width, grid_height);
             render_players();
+            render_eggs();
         }
         EndMode3D();
     }
@@ -126,8 +149,40 @@ namespace zappy::graphics {
     }
     
     void SceneRenderer::render_players() {
+
+
+    }
+
+    void SceneRenderer::render_eggs() {
+        if (!game_state_) return;
         
-        
+        const float egg_scale = 0.225f; 
+        const float egg_height_offset = 0.1f; 
+        Color egg_color = {255, 255, 255, 255};
+
+        const auto& eggs = game_state_->get_eggs();
+        for (const auto& egg : eggs) {
+            if (egg_model_loaded_) {
+                
+                Vector3 egg_position = {
+                    static_cast<float>(egg.position.x),
+                    egg.position.y + egg_height_offset,
+                    static_cast<float>(egg.position.z)
+                };
+                
+                DrawModel(egg_model_, egg_position, egg_scale, egg_color);
+            } else {
+                
+                const float egg_radius = 0.15f; 
+                Vector3 egg_position = {
+                    static_cast<float>(egg.position.x),
+                    egg.position.y + egg_height_offset,
+                    static_cast<float>(egg.position.z)
+                };
+                DrawSphere(egg_position, egg_radius, egg_color);
+                DrawSphereWires(egg_position, egg_radius, 8, 8, BLACK);
+            }
+        }
     }
     
     void SceneRenderer::render_resources_on_tile(Vector3 position, const interfaces::TileContent& content) {

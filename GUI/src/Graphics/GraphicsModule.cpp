@@ -94,9 +94,12 @@ namespace zappy::graphics {
         
         
         const auto& team_names = game_state_->get_team_names();
+        int player_count = static_cast<int>(game_state_->get_player_count());
+        int egg_count = static_cast<int>(game_state_->get_eggs().size());
+        
         ui_renderer_->render_ui(grid_width_, grid_height_, menu_manager_->is_menu_open(), 
                                menu_manager_->are_debug_infos_enabled(), camera_controller_->get_camera(), 
-                               team_names, time_unit_);
+                               team_names, time_unit_, player_count, egg_count, game_state_);
         
         
         menu_manager_->render();

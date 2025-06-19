@@ -24,6 +24,7 @@ SOURCES = src/main.cpp \
           src/Commands/Map/TileContentCommand.cpp \
           src/Commands/Map/MapContentCommand.cpp \
           src/Commands/Game/PlayerNewCommand.cpp \
+          src/Commands/Game/EggNewCommand.cpp \
           src/Commands/Game/TimeUnitRequest.cpp \
           src/Commands/Game/TimeUnitModification.cpp \
           src/Graphics/RaylibRenderer.cpp \
@@ -40,6 +41,7 @@ SOURCES = src/main.cpp \
           src/Graphics/UI/TeamListPanel.cpp \
           src/Graphics/UI/DebugInfoPanel.cpp \
           src/Graphics/UI/ResourceLegendPanel.cpp \
+          src/Graphics/UI/GameStatsPanel.cpp \
           src/Graphics/Rendering/SceneRenderer.cpp
 
 OBJECTS = $(SOURCES:.cpp=.o)

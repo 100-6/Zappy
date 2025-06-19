@@ -15,9 +15,11 @@ namespace zappy::graphics {
     private:
         void load_background_texture();
         void load_resource_model();
+        void load_egg_model();
         void render_background();
         void render_grid(int grid_width, int grid_height);
         void render_players();
+        void render_eggs();
         void render_resources_on_tile(Vector3 position, const interfaces::TileContent& content);
         Color get_resource_color(int resource_type);
         Vector3 get_resource_position_offset(int resource_type);
@@ -27,8 +29,9 @@ namespace zappy::graphics {
         bool background_loaded_;
         bool initialized_;
         
-        
         Model resource_model_;
         bool model_loaded_;
+        Model egg_model_;
+        bool egg_model_loaded_;
     };
 } 

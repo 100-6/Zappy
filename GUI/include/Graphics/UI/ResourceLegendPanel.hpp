@@ -1,5 +1,6 @@
 #pragma once
 #include <raylib.h>
+#include "Interfaces/IGameState.hpp"
 
 namespace zappy::graphics {
     
@@ -8,7 +9,8 @@ namespace zappy::graphics {
         ResourceLegendPanel();
         ~ResourceLegendPanel() = default;
         
-        void render(int teams_panel_x, int teams_panel_y, int teams_panel_height);
+        void render(int teams_panel_x, int teams_panel_y, int teams_panel_height, 
+                   interfaces::IGameState* game_state);
         
     private:
         static constexpr int PANEL_WIDTH = 200;
@@ -20,7 +22,7 @@ namespace zappy::graphics {
         static constexpr int HEADER_HEIGHT = 30;
         
         void draw_panel_background(int panel_x, int panel_y);
-        void draw_resource_item(const char* name, Color color, int item_x, int item_y);
+        void draw_resource_item(const char* name, Color color, int item_x, int item_y, int quantity);
         Color get_resource_color(int resource_type);
         const char* get_resource_name(int resource_type);
     };

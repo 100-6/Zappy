@@ -20,6 +20,11 @@ namespace zappy::game {
         void set_time_unit(int time) override;
 
         std::optional<interfaces::Player> get_player(core::PlayerId id) const override;
+        size_t get_player_count() const override;
+
+        void add_egg(const interfaces::Egg& egg) override;
+        void remove_egg(core::EggId id) override;
+        const std::vector<interfaces::Egg>& get_eggs() const override;
         
         void add_team_name(const core::TeamName& team_name) override;
         const std::vector<core::TeamName>& get_team_names() const override;
@@ -35,5 +40,6 @@ namespace zappy::game {
         
         mutable interfaces::TileContent empty_tile_;
         std::vector<core::TeamName> team_names_;
+        std::vector<interfaces::Egg> eggs_;
     };
 }
