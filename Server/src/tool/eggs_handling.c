@@ -6,6 +6,7 @@
 */
 
 #include "server.h"
+#include "gui_protocol.h"
 
 egg_t *add_list_egg(egg_t *head, egg_info_t info)
 {
@@ -30,13 +31,15 @@ egg_t *add_list_egg(egg_t *head, egg_info_t info)
     return head;
 }
 
-void free_eggs(egg_t *egg)
+void free_eggs(egg_t **egg, server_t *server)
 {
-    egg_t *tmp = NULL;
+    egg_t *tmp;
 
-    while (egg) {
-        tmp = egg;
-        egg = egg->next;
+    while (*egg != NULL) {
+        tmp = *egg;
+        *egg = (*egg)->next;
+        send_egg_is_death(server, tmp);
         free(tmp);
     }
+    *egg = NULL;
 }

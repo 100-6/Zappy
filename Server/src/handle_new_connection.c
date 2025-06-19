@@ -69,7 +69,6 @@ static void initialize_player_from_egg(player_client_t *player, egg_t *egg,
     player->level = 1;
     player->is_in_egg = true;
     egg->is_available = false;
-    egg->id_player = player->base.id;
 }
 
 static player_client_t *create_player(server_t *server, int fd,
@@ -134,6 +133,28 @@ static bool setup_player_client(server_t *server,
     return true;
 }
 
+bool verify_if_game_can_start(server_t *server)
+{
+    for (int i = 0; i < server->config.nb_teams; i++)
+        if (server->available_slots[i] != 0)
+            return false;
+    return true;
+}
+
+void start_game(server_t *server)
+{
+    player_client_t *player;
+
+    server->config.state = RUN;
+    for (int i = 0; i < server->nb_clients; i++) {
+        if (server->clients[i]->type == CLIENT_PLAYER) {
+            player = (player_client_t *)server->clients[i];
+            player->is_in_egg = false;
+        }
+    }
+    free_eggs(&server->config.eggs, server);
+}
+
 int handle_new_connection(server_t *server)
 {
     int new_fd;
@@ -151,5 +172,8 @@ int handle_new_connection(server_t *server)
             close(new_fd);
         }
     }
+    if (verify_if_game_can_start(server) &&
+    server->config.state == START)
+        start_game(server);
     return 0;
 }
