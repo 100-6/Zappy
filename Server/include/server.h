@@ -86,6 +86,8 @@ typedef struct server_s {
     client_base_t *clients[MAX_CLIENTS];
     server_config_t config;
     int available_slots[MAX_TEAMS];
+    bool game_ended;
+    int tick;
 } server_t;
 
 typedef struct queued_action_s {
@@ -107,6 +109,9 @@ typedef struct player_client_s {
     int team_index;
     int is_in_egg;
     queued_action_t *action_queue;
+    int ticks_since_last_life_loss;
+    int next_food_consumption_tick;
+    bool is_alive;
 } player_client_t;
 
 typedef struct egg_info_s {
@@ -157,9 +162,18 @@ void cmd_take(server_t *server, player_client_t *player, char **args);
 void cmd_set(server_t *server, player_client_t *player, char **args);
 void cmd_look(server_t *server, player_client_t *player, char **args);
 void cmd_fork(server_t *server, player_client_t *player, char **args);
+void cmd_incantation(server_t *server, player_client_t *player, char **args);
 void cmd_unknow(server_t *server, player_client_t *player, char **args);
+
+void process_player_life(server_t *server);
+void handle_player_death(server_t *server, player_client_t *player);
+void process_player_life_consumption(server_t *server);
+bool player_can_act(player_client_t *player);
 
 egg_t *add_list_egg(egg_t *head, egg_info_t info);
 void free_eggs(egg_t **egg, server_t *server);
+
+bool check_game_end(server_t *server);
+void send_game_end(server_t *server);
 
 #endif /* !SERVER_H_ */

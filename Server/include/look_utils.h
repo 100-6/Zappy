@@ -10,7 +10,19 @@
 
     #include "server.h"
 
-void process_distance_range(server_t *server, player_client_t *player,
-    char *response, int distance);
+typedef struct look_data_s {
+    server_t *server;
+    player_client_t *player;
+    char *response;
+    int distance;
+} look_data_t;
 
+typedef struct position_s {
+    int x;
+    int y;
+} position_t;
+
+void add_current_tile_content(server_t *server,
+    player_client_t *player, char *response);
+void process_distance_range(look_data_t *data);
 #endif /* !LOOK_UTILS_H_ */

@@ -59,6 +59,7 @@ static const player_command_t player_commands[] = {
     { PLAYER_CMD_TAKE, cmd_take },
     { PLAYER_CMD_SET, cmd_set },
     { PLAYER_CMD_LOOK, cmd_look },
+    { PLAYER_CMD_INCANTATION, cmd_incantation },
     { NULL, NULL },
 };
 

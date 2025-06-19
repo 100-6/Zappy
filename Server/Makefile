@@ -32,6 +32,7 @@ CMD_PLAYER	=	src/cmd_handling/player/cmd_forward.c		\
 				src/cmd_handling/player/cmd_set.c			\
 				src/cmd_handling/player/cmd_look.c			\
 				src/cmd_handling/player/cmd_fork.c			\
+				src/cmd_handling/player/cmd_incantation.c	\
 
 EVENT		=	src/gui_protocol/broadcast_event.c				\
 				src/gui_protocol/connection_event.c				\
@@ -60,6 +61,7 @@ TOOL		=	src/tool/my_str_to_word_array.c 			\
 				src/tool/resource.c 						\
 				src/tool/look_utils.c 						\
 				src/tool/eggs_handling.c					\
+				src/tool/incantation.c 						\
 
 SRC 		= 	main.c 										\
 				src/server.c								\
@@ -67,8 +69,10 @@ SRC 		= 	main.c 										\
 				src/handle_new_connection.c 				\
 				src/parse_arguments.c 						\
 				src/init_server.c 							\
-				src/gui_protocol.c							\
+				src/gui_protocol.c						    \
+				src/life_system.c							\
 				src/map.c									\
+				src/end_game.c 								\
 				$(TOOL)										\
 				$(CMD_GUI)									\
 				$(CMD_PLAYER)								\

@@ -1,12 +1,5 @@
 /*
 ** EPITECH PROJECT, 2025
-** B-YEP-400-PAR-4-1-zappy-eric.le-roux
-** File description:
-** cmd_look
-*/
-
-/*
-** EPITECH PROJECT, 2025
 ** Server
 ** File description:
 ** look_command
@@ -16,22 +9,22 @@
 #include "direction.h"
 #include "look_utils.h"
 
-void build_look_response(server_t *server, player_client_t *player,
-    char *response)
-{
-    int view_distance = player->level;
-
-    strcat(response, "[");
-    for (int distance = 0; distance <= view_distance; distance++)
-        process_distance_range(server, player, response, distance);
-    strcat(response, "]\n");
-}
-
 void cmd_look(server_t *server, player_client_t *player, char **args)
 {
-    char response[2048] = {0};
+    char response[1024] = "";
+    int level = player->level;
+    look_data_t data;
 
     (void)args;
-    build_look_response(server, player, response);
+    strcat(response, "[");
+    add_current_tile_content(server, player, response);
+    data.server = server;
+    data.player = player;
+    data.response = response;
+    for (int distance = 1; distance < level; distance++) {
+        data.distance = distance;
+        process_distance_range(&data);
+    }
+    strcat(response, "]\n");
     send(player->base.fd, response, strlen(response), 0);
 }
