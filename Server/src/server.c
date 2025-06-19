@@ -106,7 +106,7 @@ static void process_player_actions(server_t *srv)
         if (!srv->clients[i] || srv->clients[i]->type != CLIENT_PLAYER)
             continue;
         player = (player_client_t *)srv->clients[i];
-        if (player->action_queue) {
+        if (player->action_queue && player->is_alive) {
             player->action_queue->remaining_ticks--;
             pop_action_queue(srv, player);
         }
@@ -122,7 +122,8 @@ static bool handle_tick_if_needed(struct timeval *last_tick,
     gettimeofday(&now, NULL);
     if (time_diff_ms(last_tick, &now) >= tick_duration_ms) {
         process_player_actions(server);
-        time_past++;
+        process_player_life_consumption(server);
+        server->tick++;
         *last_tick = now;
         return true;
     }
