@@ -1,6 +1,8 @@
 #pragma once
 #include "Core/Types.hpp"
 #include <unordered_map>
+#include <vector>
+#include <array>
 
 namespace zappy::interfaces {
     struct TileContent {
@@ -14,6 +16,12 @@ namespace zappy::interfaces {
         core::Direction orientation;
         int level;
         core::TeamName team;
+    };
+
+    struct Egg {
+        core::EggId id;
+        core::PlayerId player_id;
+        core::Position position;
     };
     
     class IGameState {
@@ -30,7 +38,12 @@ namespace zappy::interfaces {
         virtual void update_player(core::PlayerId id, const Player& player) = 0;
         virtual void remove_player(core::PlayerId id) = 0;
         virtual std::optional<Player> get_player(core::PlayerId id) const = 0;
+        virtual size_t get_player_count() const = 0;
         virtual void set_time_unit(int time) = 0;
+
+        virtual void add_egg(const Egg& egg) = 0;
+        virtual void remove_egg(core::EggId id) = 0;
+        virtual const std::vector<Egg>& get_eggs() const = 0;
         
         virtual void add_team_name(const core::TeamName& team_name) = 0;
         virtual const std::vector<core::TeamName>& get_team_names() const = 0;

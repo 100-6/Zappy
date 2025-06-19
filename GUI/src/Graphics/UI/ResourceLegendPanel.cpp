@@ -7,7 +7,8 @@ namespace zappy::graphics {
     ResourceLegendPanel::ResourceLegendPanel() {
     }
     
-    void ResourceLegendPanel::render(int teams_panel_x, int teams_panel_y, int teams_panel_height) {
+    void ResourceLegendPanel::render(int teams_panel_x, int teams_panel_y, int teams_panel_height, 
+                                     interfaces::IGameState* game_state) {
         
         int panel_x = teams_panel_x;
         int panel_y = teams_panel_y + teams_panel_height + 15; 
@@ -15,6 +16,20 @@ namespace zappy::graphics {
         
         if (panel_y + PANEL_HEIGHT > GetScreenHeight() - 20) {
             return; 
+        }
+        
+        
+        std::array<int, 7> total_resources = {0};
+        if (game_state) {
+            auto [map_width, map_height] = game_state->get_map_size();
+            for (int x = 0; x < map_width; x++) {
+                for (int y = 0; y < map_height; y++) {
+                    const auto& tile_content = game_state->get_tile(x, y);
+                    for (int i = 0; i < 7; i++) {
+                        total_resources[i] += tile_content.resources[i];
+                    }
+                }
+            }
         }
         
         
@@ -45,7 +60,7 @@ namespace zappy::graphics {
         for (int i = 0; i < 7; i++) {
             int item_y = start_y + i * (ITEM_HEIGHT + ITEM_SPACING);
             draw_resource_item(get_resource_name(i), get_resource_color(i), 
-                             panel_x + PADDING, item_y);
+                             panel_x + PADDING, item_y, total_resources[i]);
         }
     }
     
@@ -62,7 +77,7 @@ namespace zappy::graphics {
                                                  PANEL_RADIUS + 1, (Color){101, 82, 62, 150});
     }
     
-    void ResourceLegendPanel::draw_resource_item(const char* name, Color color, int item_x, int item_y) {
+    void ResourceLegendPanel::draw_resource_item(const char* name, Color color, int item_x, int item_y, int quantity) {
         
         int square_size = 12;
         int square_x = item_x;
@@ -83,6 +98,19 @@ namespace zappy::graphics {
         DrawText(name, text_x + 1, text_y + 1, 14, (Color){0, 0, 0, 120});
         
         DrawText(name, text_x, text_y, 14, UIShapeUtils::ClashTheme::text_parchment);
+        
+        
+        char quantity_str[16];
+        snprintf(quantity_str, sizeof(quantity_str), "%d", quantity);
+        int quantity_width = MeasureText(quantity_str, 14);
+        
+        int panel_x = item_x - PADDING; 
+        int quantity_x = panel_x + PANEL_WIDTH - PADDING - quantity_width;
+        
+        
+        DrawText(quantity_str, quantity_x + 1, text_y + 1, 14, (Color){0, 0, 0, 120});
+        
+        DrawText(quantity_str, quantity_x, text_y, 14, (Color){218, 165, 32, 255});
     }
     
     Color ResourceLegendPanel::get_resource_color(int resource_type) {

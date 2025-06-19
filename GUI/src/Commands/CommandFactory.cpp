@@ -3,6 +3,7 @@
 #include "Commands/Map/TileContentCommand.hpp"
 #include "Commands/Map/MapContentCommand.hpp"
 #include "Commands/Game/PlayerNewCommand.hpp"
+#include "Commands/Game/EggNewCommand.hpp"
 #include "Commands/Handlers/NameOfTeams.hpp"
 #include "Commands/Game/TimeUnitRequest.hpp"
 #include "Commands/Game/TimeUnitModification.hpp"
@@ -15,6 +16,7 @@ namespace zappy::commands {
         command_creators_["bct"] = [this](const auto& tokens) { return create_bct_command(tokens); };
         command_creators_["mct"] = [this](const auto& tokens) { return create_mct_command(tokens); };
         command_creators_["pnw"] = [this](const auto& tokens) { return create_pnw_command(tokens); };
+        command_creators_["enw"] = [this](const auto& tokens) { return create_enw_command(tokens); };
         command_creators_["tna"] = [this](const auto& tokens) { return create_tna_command(tokens); };
         command_creators_["sgt"] = [this](const auto& tokens) { return create_sgt_command(tokens); };
         command_creators_["sst"] = [this](const auto& tokens) { return create_sst_command(tokens); };
@@ -109,6 +111,21 @@ namespace zappy::commands {
                 return std::make_unique<PlayerNewCommand>(id, x, y, orientation, level, team);
             } catch (const std::exception& e) {
                 std::cerr << "Error parsing pnw command: " << e.what() << std::endl;
+            }
+        }
+        return nullptr;
+    }
+
+    std::unique_ptr<interfaces::ICommand> CommandFactory::create_enw_command(const std::vector<std::string>& tokens) {
+        if (tokens.size() >= 5) {
+            try {
+                auto egg_id = static_cast<core::EggId>(std::stoul(tokens[1].substr(1)));
+                auto player_id = static_cast<core::PlayerId>(std::stoul(tokens[2].substr(1)));
+                int x = std::stoi(tokens[3]);
+                int y = std::stoi(tokens[4]);
+                return std::make_unique<EggNewCommand>(egg_id, player_id, x, y);
+            } catch (const std::exception& e) {
+                std::cerr << "Error parsing enw command: " << e.what() << std::endl;
             }
         }
         return nullptr;

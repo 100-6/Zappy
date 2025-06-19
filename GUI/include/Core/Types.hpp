@@ -13,6 +13,7 @@ namespace zappy::core {
     using Position = Vector3;
     using Size = Vector2;
     using PlayerId = std::uint32_t;
+    using EggId = std::uint32_t;
     using TeamName = std::string;
     
     enum Direction : std::uint8_t {
