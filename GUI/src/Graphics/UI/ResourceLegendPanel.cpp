@@ -8,7 +8,7 @@ namespace zappy::graphics {
     }
     
     void ResourceLegendPanel::render(int teams_panel_x, int teams_panel_y, int teams_panel_height, 
-                                     interfaces::IGameState* game_state) {
+                                     interfaces::IGameState* game_state, bool show_numbers) {
         
         int panel_x = teams_panel_x;
         int panel_y = teams_panel_y + teams_panel_height + 15; 
@@ -60,7 +60,7 @@ namespace zappy::graphics {
         for (int i = 0; i < 7; i++) {
             int item_y = start_y + i * (ITEM_HEIGHT + ITEM_SPACING);
             draw_resource_item(get_resource_name(i), get_resource_color(i), 
-                             panel_x + PADDING, item_y, total_resources[i]);
+                             panel_x + PADDING, item_y, total_resources[i], show_numbers);
         }
     }
     
@@ -77,7 +77,7 @@ namespace zappy::graphics {
                                                  PANEL_RADIUS + 1, (Color){101, 82, 62, 150});
     }
     
-    void ResourceLegendPanel::draw_resource_item(const char* name, Color color, int item_x, int item_y, int quantity) {
+    void ResourceLegendPanel::draw_resource_item(const char* name, Color color, int item_x, int item_y, int quantity, bool show_numbers) {
         
         int square_size = 12;
         int square_x = item_x;
@@ -100,17 +100,19 @@ namespace zappy::graphics {
         DrawText(name, text_x, text_y, 14, UIShapeUtils::ClashTheme::text_parchment);
         
         
-        char quantity_str[16];
-        snprintf(quantity_str, sizeof(quantity_str), "%d", quantity);
-        int quantity_width = MeasureText(quantity_str, 14);
-        
-        int panel_x = item_x - PADDING; 
-        int quantity_x = panel_x + PANEL_WIDTH - PADDING - quantity_width;
-        
-        
-        DrawText(quantity_str, quantity_x + 1, text_y + 1, 14, (Color){0, 0, 0, 120});
-        
-        DrawText(quantity_str, quantity_x, text_y, 14, (Color){218, 165, 32, 255});
+        if (show_numbers) {
+            char quantity_str[16];
+            snprintf(quantity_str, sizeof(quantity_str), "%d", quantity);
+            int quantity_width = MeasureText(quantity_str, 14);
+            
+            int panel_x = item_x - PADDING; 
+            int quantity_x = panel_x + PANEL_WIDTH - PADDING - quantity_width;
+            
+            
+            DrawText(quantity_str, quantity_x + 1, text_y + 1, 14, (Color){0, 0, 0, 120});
+            
+            DrawText(quantity_str, quantity_x, text_y, 14, (Color){218, 165, 32, 255});
+        }
     }
     
     Color ResourceLegendPanel::get_resource_color(int resource_type) {

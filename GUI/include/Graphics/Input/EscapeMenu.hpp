@@ -33,5 +33,7 @@ namespace zappy::graphics {
         int screen_width_, screen_height_;
         int panel_x_, panel_y_, panel_width_, panel_height_;
         ButtonInfo debug_button_, keybinds_button_, quit_button_;
+        ButtonInfo clan_display_button_, resources_display_button_, game_stats_display_button_;
+        ButtonInfo numbers_display_button_;
     };
 } 

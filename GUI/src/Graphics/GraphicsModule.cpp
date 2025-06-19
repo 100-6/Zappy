@@ -99,7 +99,11 @@ namespace zappy::graphics {
         
         ui_renderer_->render_ui(grid_width_, grid_height_, menu_manager_->is_menu_open(), 
                                menu_manager_->are_debug_infos_enabled(), camera_controller_->get_camera(), 
-                               team_names, time_unit_, player_count, egg_count, game_state_);
+                               team_names, time_unit_, player_count, egg_count, game_state_,
+                               menu_manager_->is_clan_display_enabled(),
+                               menu_manager_->is_resources_display_enabled(),
+                               menu_manager_->is_game_stats_display_enabled(),
+                               menu_manager_->are_numbers_displayed());
         
         
         menu_manager_->render();

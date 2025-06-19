@@ -33,6 +33,20 @@ namespace zappy::graphics {
         bool is_time_unit_editing() const { return time_unit_editing_; }
         void set_time_unit_editing(bool editing) { time_unit_editing_ = editing; }
         
+        
+        bool is_clan_display_enabled() const { return clan_display_enabled_; }
+        void toggle_clan_display() { clan_display_enabled_ = !clan_display_enabled_; }
+        
+        bool is_resources_display_enabled() const { return resources_display_enabled_; }
+        void toggle_resources_display() { resources_display_enabled_ = !resources_display_enabled_; }
+        
+        bool is_game_stats_display_enabled() const { return game_stats_display_enabled_; }
+        void toggle_game_stats_display() { game_stats_display_enabled_ = !game_stats_display_enabled_; }
+        
+        
+        bool are_numbers_displayed() const { return numbers_displayed_; }
+        void toggle_numbers_display() { numbers_displayed_ = !numbers_displayed_; }
+        
     private:
         bool menu_open_;
         bool show_keybinds_;
@@ -41,5 +55,9 @@ namespace zappy::graphics {
         bool quit_requested_;
         bool escape_key_pressed_last_frame_;
         bool time_unit_editing_;
+        bool clan_display_enabled_;
+        bool resources_display_enabled_;
+        bool game_stats_display_enabled_;
+        bool numbers_displayed_;
     };
 } 

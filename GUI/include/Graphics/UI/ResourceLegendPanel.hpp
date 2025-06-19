@@ -10,7 +10,7 @@ namespace zappy::graphics {
         ~ResourceLegendPanel() = default;
         
         void render(int teams_panel_x, int teams_panel_y, int teams_panel_height, 
-                   interfaces::IGameState* game_state);
+                   interfaces::IGameState* game_state, bool show_numbers = true);
         
     private:
         static constexpr int PANEL_WIDTH = 200;
@@ -22,7 +22,7 @@ namespace zappy::graphics {
         static constexpr int HEADER_HEIGHT = 30;
         
         void draw_panel_background(int panel_x, int panel_y);
-        void draw_resource_item(const char* name, Color color, int item_x, int item_y, int quantity);
+        void draw_resource_item(const char* name, Color color, int item_x, int item_y, int quantity, bool show_numbers = true);
         Color get_resource_color(int resource_type);
         const char* get_resource_name(int resource_type);
     };

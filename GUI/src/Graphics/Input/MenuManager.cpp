@@ -65,6 +65,22 @@ namespace zappy::graphics {
         return state_->is_keybinds_shown();
     }
     
+    bool MenuManager::is_clan_display_enabled() const {
+        return state_->is_clan_display_enabled();
+    }
+    
+    bool MenuManager::is_resources_display_enabled() const {
+        return state_->is_resources_display_enabled();
+    }
+    
+    bool MenuManager::is_game_stats_display_enabled() const {
+        return state_->is_game_stats_display_enabled();
+    }
+    
+    bool MenuManager::are_numbers_displayed() const {
+        return state_->are_numbers_displayed();
+    }
+    
     void MenuManager::toggle_menu() {
         state_->set_menu_open(!state_->is_menu_open());
         

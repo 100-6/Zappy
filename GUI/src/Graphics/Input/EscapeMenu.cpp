@@ -35,6 +35,26 @@ namespace zappy::graphics {
             std::cout << "DEBUG: Bouton Quitter cliqué - demande de fermeture" << std::endl;
             state_.request_quit();
         }
+        
+        
+        if (is_mouse_over_button(clan_display_button_)) {
+            state_.toggle_clan_display();
+        }
+        
+        
+        if (is_mouse_over_button(resources_display_button_)) {
+            state_.toggle_resources_display();
+        }
+        
+        
+        if (is_mouse_over_button(game_stats_display_button_)) {
+            state_.toggle_game_stats_display();
+        }
+        
+        
+        if (is_mouse_over_button(numbers_display_button_)) {
+            state_.toggle_numbers_display();
+        }
     }
     
     void EscapeMenu::calculate_layout() {
@@ -43,7 +63,7 @@ namespace zappy::graphics {
         
         
         panel_width_ = 400;
-        panel_height_ = 340;
+        panel_height_ = 580;
         panel_x_ = screen_width_ / 2 - panel_width_ / 2;
         panel_y_ = screen_height_ / 2 - panel_height_ / 2;
         
@@ -59,15 +79,33 @@ namespace zappy::graphics {
             state_.are_debug_infos_enabled() ? "Infos Debug: ON" : "Infos Debug: OFF"
         };
         
+        clan_display_button_ = {
+            screen_width_ / 2 - 140, first_button_y + 60, 280, 45,
+            state_.is_clan_display_enabled() ? "Affichage Clans: ON" : "Affichage Clans: OFF"
+        };
+        
+        resources_display_button_ = {
+            screen_width_ / 2 - 140, first_button_y + 120, 280, 45,
+            state_.is_resources_display_enabled() ? "Affichage Ressources: ON" : "Affichage Ressources: OFF"
+        };
+        
+        game_stats_display_button_ = {
+            screen_width_ / 2 - 140, first_button_y + 180, 280, 45,
+            state_.is_game_stats_display_enabled() ? "Statistiques Jeu: ON" : "Statistiques Jeu: OFF"
+        };
+        
+        numbers_display_button_ = {
+            screen_width_ / 2 - 140, first_button_y + 240, 280, 45,
+            state_.are_numbers_displayed() ? "Affichage Chiffres: ON" : "Affichage Chiffres: OFF"
+        };
         
         keybinds_button_ = {
-            screen_width_ / 2 - 140, first_button_y + 60, 280, 45,
+            screen_width_ / 2 - 140, first_button_y + 300, 280, 45,
             "Raccourcis Clavier"
         };
         
-        
         quit_button_ = {
-            screen_width_ / 2 - 110, first_button_y + 130, 220, 50,
+            screen_width_ / 2 - 110, first_button_y + 360, 220, 50,
             "Quitter le Jeu"
         };
     }
@@ -146,6 +184,82 @@ namespace zappy::graphics {
         
         renderer_.render_button(quit_button_.x, quit_button_.y, quit_button_.width, quit_button_.height,
                                quit_button_.text, quit_hovered, quit_base, quit_highlight, quit_border);
+        
+        
+        bool clan_hovered = is_mouse_over_button(clan_display_button_);
+        Color clan_base, clan_highlight, clan_border;
+        
+        if (state_.is_clan_display_enabled()) {
+            
+            clan_base = clan_hovered ? (Color){46, 125, 50, 255} : (Color){34, 139, 34, 255};
+            clan_highlight = clan_hovered ? (Color){66, 145, 70, 255} : (Color){54, 159, 54, 255};
+            clan_border = (Color){107, 142, 35, 255}; 
+        } else {
+            
+            clan_base = clan_hovered ? (Color){180, 102, 65, 255} : (Color){160, 82, 45, 255};
+            clan_highlight = clan_hovered ? (Color){200, 122, 85, 255} : (Color){180, 102, 65, 255};
+            clan_border = (Color){139, 69, 19, 255}; 
+        }
+        
+        renderer_.render_button(clan_display_button_.x, clan_display_button_.y, clan_display_button_.width, clan_display_button_.height,
+                               clan_display_button_.text, clan_hovered, clan_base, clan_highlight, clan_border);
+        
+        
+        bool resources_hovered = is_mouse_over_button(resources_display_button_);
+        Color resources_base, resources_highlight, resources_border;
+        
+        if (state_.is_resources_display_enabled()) {
+            
+            resources_base = resources_hovered ? (Color){46, 125, 50, 255} : (Color){34, 139, 34, 255};
+            resources_highlight = resources_hovered ? (Color){66, 145, 70, 255} : (Color){54, 159, 54, 255};
+            resources_border = (Color){107, 142, 35, 255}; 
+        } else {
+            
+            resources_base = resources_hovered ? (Color){180, 102, 65, 255} : (Color){160, 82, 45, 255};
+            resources_highlight = resources_hovered ? (Color){200, 122, 85, 255} : (Color){180, 102, 65, 255};
+            resources_border = (Color){139, 69, 19, 255}; 
+        }
+        
+        renderer_.render_button(resources_display_button_.x, resources_display_button_.y, resources_display_button_.width, resources_display_button_.height,
+                               resources_display_button_.text, resources_hovered, resources_base, resources_highlight, resources_border);
+        
+        
+        bool game_stats_hovered = is_mouse_over_button(game_stats_display_button_);
+        Color game_stats_base, game_stats_highlight, game_stats_border;
+        
+        if (state_.is_game_stats_display_enabled()) {
+            
+            game_stats_base = game_stats_hovered ? (Color){46, 125, 50, 255} : (Color){34, 139, 34, 255};
+            game_stats_highlight = game_stats_hovered ? (Color){66, 145, 70, 255} : (Color){54, 159, 54, 255};
+            game_stats_border = (Color){107, 142, 35, 255}; 
+        } else {
+            
+            game_stats_base = game_stats_hovered ? (Color){180, 102, 65, 255} : (Color){160, 82, 45, 255};
+            game_stats_highlight = game_stats_hovered ? (Color){200, 122, 85, 255} : (Color){180, 102, 65, 255};
+            game_stats_border = (Color){139, 69, 19, 255}; 
+        }
+        
+        renderer_.render_button(game_stats_display_button_.x, game_stats_display_button_.y, game_stats_display_button_.width, game_stats_display_button_.height,
+                               game_stats_display_button_.text, game_stats_hovered, game_stats_base, game_stats_highlight, game_stats_border);
+        
+        
+        bool numbers_hovered = is_mouse_over_button(numbers_display_button_);
+        Color numbers_base, numbers_highlight, numbers_border;
+        
+        if (state_.are_numbers_displayed()) {
+            
+            numbers_base = numbers_hovered ? (Color){46, 125, 50, 255} : (Color){34, 139, 34, 255};
+            numbers_highlight = numbers_hovered ? (Color){66, 145, 70, 255} : (Color){54, 159, 54, 255};
+            numbers_border = (Color){107, 142, 35, 255}; 
+        } else {
+            
+            numbers_base = numbers_hovered ? (Color){180, 102, 65, 255} : (Color){160, 82, 45, 255};
+            numbers_highlight = numbers_hovered ? (Color){200, 122, 85, 255} : (Color){180, 102, 65, 255};
+            numbers_border = (Color){139, 69, 19, 255}; 
+        }
+        
+        renderer_.render_button(numbers_display_button_.x, numbers_display_button_.y, numbers_display_button_.width, numbers_display_button_.height,
+                               numbers_display_button_.text, numbers_hovered, numbers_base, numbers_highlight, numbers_border);
     }
     
     bool EscapeMenu::is_mouse_over_button(const ButtonInfo& button) {

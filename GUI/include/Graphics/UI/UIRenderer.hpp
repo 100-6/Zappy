@@ -23,7 +23,9 @@ namespace zappy::graphics {
         
         void render_ui(int grid_width, int grid_height, bool menu_open, bool debug_enabled, 
                       const Camera& camera, const std::vector<std::string>& team_names, int time_unit,
-                      int player_count, int egg_count, interfaces::IGameState* game_state);
+                      int player_count, int egg_count, interfaces::IGameState* game_state,
+                      bool show_clans = true, bool show_resources = true, bool show_game_stats = true,
+                      bool show_numbers = true);
         void render_message(const std::string& message);
         
     private:

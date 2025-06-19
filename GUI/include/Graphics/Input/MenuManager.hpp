@@ -26,6 +26,11 @@ namespace zappy::graphics {
         bool are_debug_infos_enabled() const;
         bool are_keybinds_shown() const;
         
+        bool is_clan_display_enabled() const;
+        bool is_resources_display_enabled() const;
+        bool is_game_stats_display_enabled() const;
+        bool are_numbers_displayed() const;
+        
         void toggle_menu();
         
         
