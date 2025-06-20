@@ -63,6 +63,7 @@ TOOL		=	src/tool/my_str_to_word_array.c 			\
 				src/tool/look_utils.c 						\
 				src/tool/eggs_handling.c					\
 				src/tool/incantation.c 						\
+				src/tool/server_utils.c 					\
 
 SRC 		= 	main.c 										\
 				src/server.c								\
@@ -75,6 +76,7 @@ SRC 		= 	main.c 										\
 				src/life_system.c							\
 				src/map.c									\
 				src/end_game.c 								\
+				src/process_pending_connections.c 			\
 				$(TOOL)										\
 				$(CMD_GUI)									\
 				$(CMD_PLAYER)								\

@@ -66,6 +66,11 @@ typedef struct egg_s {
     struct egg_s *next;
 } egg_t;
 
+typedef struct pending_connection_s {
+    int fd;
+    struct pending_connection_s *next;
+} pending_connection_t;
+
 typedef struct server_config_s {
     int port;
     int width;
@@ -88,6 +93,7 @@ typedef struct server_s {
     int available_slots[MAX_TEAMS];
     bool game_ended;
     int tick;
+    pending_connection_t *pending_connections;
 } server_t;
 
 typedef struct queued_action_s {
@@ -135,6 +141,9 @@ int run_server(server_t *server);
 int handle_new_connection(server_t *server);
 int handle_client_message(server_t *server, int index);
 void print_usage(void);
+void process_pending_connections(server_t *server);
+void cleanup_server(server_t *server);
+void process_player_actions(server_t *srv);
 
 void handle_gui_command(server_t *server, gui_client_t *client, char **args);
 

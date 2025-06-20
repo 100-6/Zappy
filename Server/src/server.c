@@ -45,72 +45,10 @@ static void handle_socket_events(server_t *server,
     }
 }
 
-static void clear_player_action_queue(player_client_t *player)
-{
-    queued_action_t *action = player->action_queue;
-    queued_action_t *next = NULL;
-
-    while (action) {
-        next = action->next;
-        free(action->command);
-        free_double_char(action->args);
-        free(action);
-        action = next;
-    }
-    player->action_queue = NULL;
-}
-
-static void cleanup_server(server_t *server)
-{
-    for (int i = 0; i < server->nb_clients; i++) {
-        if (!server->clients[i])
-            continue;
-        if (server->clients[i]->type == CLIENT_PLAYER)
-            clear_player_action_queue((player_client_t *)server->clients[i]);
-        close(server->clients[i]->fd);
-        free(server->clients[i]);
-        server->clients[i] = NULL;
-    }
-    close(server->socket_fd);
-    destroy_map(&server->config.map);
-    free_eggs(&server->config.eggs, server);
-    printf("Serveur fermé proprement.\n");
-}
-
 static long time_diff_ms(struct timeval *start, struct timeval *end)
 {
     return (end->tv_sec - start->tv_sec) * 1000 +
         (end->tv_usec - start->tv_usec) / 1000;
-}
-
-static void pop_action_queue(server_t *srv, player_client_t *player)
-{
-    queued_action_t *done = NULL;
-
-    if (player->action_queue->remaining_ticks <= 0) {
-        player->action_queue->handler(srv, player,
-            player->action_queue->args);
-        done = player->action_queue;
-        player->action_queue = done->next;
-        free(done->command);
-        free_double_char(done->args);
-        free(done);
-    }
-}
-
-static void process_player_actions(server_t *srv)
-{
-    player_client_t *player = NULL;
-
-    for (int i = 0; i < srv->nb_clients; i++) {
-        if (!srv->clients[i] || srv->clients[i]->type != CLIENT_PLAYER)
-            continue;
-        player = (player_client_t *)srv->clients[i];
-        if (player->action_queue && player->is_alive) {
-            player->action_queue->remaining_ticks--;
-            pop_action_queue(srv, player);
-        }
-    }
 }
 
 static bool handle_tick_if_needed(struct timeval *last_tick,
@@ -120,6 +58,8 @@ static bool handle_tick_if_needed(struct timeval *last_tick,
 
     gettimeofday(&now, NULL);
     if (time_diff_ms(last_tick, &now) >= tick_duration_ms) {
+        printf("Tick %d\n", server->tick);
+        process_pending_connections(server);
         process_player_actions(server);
         process_player_life_consumption(server);
         server->tick++;

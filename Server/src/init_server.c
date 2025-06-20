@@ -75,6 +75,7 @@ static void init_data_server(server_t *server)
     server->config.state = START;
     server->game_ended = false;
     server->tick = 0;
+    server->pending_connections = NULL;
     init_eggs(server);
 }
 

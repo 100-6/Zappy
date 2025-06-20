@@ -28,25 +28,29 @@ static int accept_connection(server_t *server, int *new_fd)
     return 0;
 }
 
+static void add_pending_connection(server_t *server, int fd)
+{
+    pending_connection_t *new_pending = malloc(sizeof(pending_connection_t));
+
+    if (!new_pending)
+        return;
+    new_pending->fd = fd;
+    new_pending->next = server->pending_connections;
+    server->pending_connections = new_pending;
+}
+
 int handle_new_connection(server_t *server)
 {
     int new_fd;
-    char buffer[BUFFER_SIZE] = {0};
 
     if (accept_connection(server, &new_fd) == -1)
         return -1;
-    send(new_fd, "WELCOME\n", 8, 0);
-    recv(new_fd, buffer, sizeof(buffer) - 1, 0);
-    if (strncmp(buffer, "GRAPHIC", 7) == 0) {
-        setup_gui_client(server, new_fd);
-    } else {
-        if (!setup_player_client(server, new_fd, buffer)) {
-            send(new_fd, "ko\n", 3, 0);
-            close(new_fd);
-        }
+    if (fcntl(new_fd, F_SETFL, O_NONBLOCK) == -1) {
+        perror("fcntl");
+        close(new_fd);
+        return -1;
     }
-    if (verify_if_game_can_start(server) &&
-    server->config.state == START)
-        start_game(server);
+    send(new_fd, "WELCOME\n", 8, 0);
+    add_pending_connection(server, new_fd);
     return 0;
 }
