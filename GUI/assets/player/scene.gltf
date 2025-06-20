@@ -493,9 +493,9 @@
   ],
   "asset": {
     "extras": {
-      "author": "Robert.Fraser (https:
-      "license": "CC-BY-4.0 (http:
-      "source": "https:
+      "author": "Robert.Fraser (https://sketchfab.com/Robert.Fraser)",
+      "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "source": "https://sketchfab.com/3d-models/trolling-around-stumpy-f140a3e939564836b99de4f4bec207c9",
       "title": "Trolling Around - Stumpy"
     },
     "generator": "Sketchfab-12.66.0",
@@ -520,7 +520,7 @@
   "buffers": [
     {
       "byteLength": 33120,
-      "uri": "scene2.bin"
+      "uri": "scene.bin"
     }
   ],
   "materials": [
