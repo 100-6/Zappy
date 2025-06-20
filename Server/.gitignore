@@ -1,0 +1,4 @@
+*.log
+vgcore*
+*.o
+.vscode
