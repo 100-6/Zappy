@@ -25,6 +25,9 @@ SOURCES = src/main.cpp \
           src/Commands/Map/MapContentCommand.cpp \
           src/Commands/Game/PlayerNewCommand.cpp \
           src/Commands/Game/EggNewCommand.cpp \
+          src/Commands/Game/PlayerDeathCommand.cpp \
+          src/Commands/Game/EggDeathCommand.cpp \
+          src/Commands/Game/EggHatchCommand.cpp \
           src/Commands/Game/TimeUnitRequest.cpp \
           src/Commands/Game/TimeUnitModification.cpp \
           src/Graphics/RaylibRenderer.cpp \
