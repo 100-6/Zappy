@@ -19,6 +19,9 @@ namespace zappy::commands {
         std::unique_ptr<interfaces::ICommand> create_mct_command(const std::vector<std::string>& tokens);
         std::unique_ptr<interfaces::ICommand> create_pnw_command(const std::vector<std::string>& tokens);
         std::unique_ptr<interfaces::ICommand> create_enw_command(const std::vector<std::string>& tokens);
+        std::unique_ptr<interfaces::ICommand> create_pdi_command(const std::vector<std::string>& tokens);
+        std::unique_ptr<interfaces::ICommand> create_edi_command(const std::vector<std::string>& tokens);
+        std::unique_ptr<interfaces::ICommand> create_ebo_command(const std::vector<std::string>& tokens);
         std::unique_ptr<interfaces::ICommand> create_tna_command(const std::vector<std::string>& tokens);
         std::unique_ptr<interfaces::ICommand> create_sgt_command(const std::vector<std::string>& tokens);
         std::unique_ptr<interfaces::ICommand> create_sst_command(const std::vector<std::string>& tokens);

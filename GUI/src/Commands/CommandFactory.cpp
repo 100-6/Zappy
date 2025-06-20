@@ -4,6 +4,9 @@
 #include "Commands/Map/MapContentCommand.hpp"
 #include "Commands/Game/PlayerNewCommand.hpp"
 #include "Commands/Game/EggNewCommand.hpp"
+#include "Commands/Game/PlayerDeathCommand.hpp"
+#include "Commands/Game/EggDeathCommand.hpp"
+#include "Commands/Game/EggHatchCommand.hpp"
 #include "Commands/Handlers/NameOfTeams.hpp"
 #include "Commands/Game/TimeUnitRequest.hpp"
 #include "Commands/Game/TimeUnitModification.hpp"
@@ -17,6 +20,9 @@ namespace zappy::commands {
         command_creators_["mct"] = [this](const auto& tokens) { return create_mct_command(tokens); };
         command_creators_["pnw"] = [this](const auto& tokens) { return create_pnw_command(tokens); };
         command_creators_["enw"] = [this](const auto& tokens) { return create_enw_command(tokens); };
+        command_creators_["pdi"] = [this](const auto& tokens) { return create_pdi_command(tokens); };
+        command_creators_["edi"] = [this](const auto& tokens) { return create_edi_command(tokens); };
+        command_creators_["ebo"] = [this](const auto& tokens) { return create_ebo_command(tokens); };
         command_creators_["tna"] = [this](const auto& tokens) { return create_tna_command(tokens); };
         command_creators_["sgt"] = [this](const auto& tokens) { return create_sgt_command(tokens); };
         command_creators_["sst"] = [this](const auto& tokens) { return create_sst_command(tokens); };
@@ -146,6 +152,42 @@ namespace zappy::commands {
                 return std::make_unique<TimeUnitModification>(time);
             } catch (const std::exception& e) {
                 std::cerr << "Error parsing sst command: " << e.what() << std::endl;
+            }
+        }
+        return nullptr;
+    }
+
+    std::unique_ptr<interfaces::ICommand> CommandFactory::create_pdi_command(const std::vector<std::string>& tokens) {
+        if (tokens.size() >= 2) {
+            try {
+                auto player_id = static_cast<core::PlayerId>(std::stoul(tokens[1].substr(1)));
+                return std::make_unique<PlayerDeathCommand>(player_id);
+            } catch (const std::exception& e) {
+                std::cerr << "Error parsing pdi command: " << e.what() << std::endl;
+            }
+        }
+        return nullptr;
+    }
+
+    std::unique_ptr<interfaces::ICommand> CommandFactory::create_edi_command(const std::vector<std::string>& tokens) {
+        if (tokens.size() >= 2) {
+            try {
+                auto egg_id = static_cast<core::EggId>(std::stoul(tokens[1].substr(1)));
+                return std::make_unique<EggDeathCommand>(egg_id);
+            } catch (const std::exception& e) {
+                std::cerr << "Error parsing edi command: " << e.what() << std::endl;
+            }
+        }
+        return nullptr;
+    }
+
+    std::unique_ptr<interfaces::ICommand> CommandFactory::create_ebo_command(const std::vector<std::string>& tokens) {
+        if (tokens.size() >= 2) {
+            try {
+                auto egg_id = static_cast<core::EggId>(std::stoul(tokens[1].substr(1)));
+                return std::make_unique<EggHatchCommand>(egg_id);
+            } catch (const std::exception& e) {
+                std::cerr << "Error parsing ebo command: " << e.what() << std::endl;
             }
         }
         return nullptr;
