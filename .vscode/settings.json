@@ -1,0 +1,7 @@
+{
+    "files.associations": {
+        "gui_protocol.h": "c",
+        "server.h": "c",
+        "player_cmd.h": "c"
+    }
+}
