@@ -61,29 +61,29 @@ namespace zappy::graphics {
     
     void SceneRenderer::load_resource_model() {
         
-        if (FileExists("../scene.gltf")) {
-            resource_model_ = LoadModel("../scene.gltf");
+        if (FileExists("assets/crystal/scene.gltf")) {
+            resource_model_ = LoadModel("assets/crystal/scene.gltf");
             model_loaded_ = true;
-            std::cout << "Loaded scene.gltf model" << std::endl;
-        } else if (FileExists("scene.gltf")) {
-            resource_model_ = LoadModel("scene.gltf");
+            std::cout << "Loaded assets/crystal/scene.gltf model" << std::endl;
+        } else if (FileExists("./assets/crystal/scene.gltf")) {
+            resource_model_ = LoadModel("./assets/crystal/scene.gltf");
             model_loaded_ = true;
-            std::cout << "Loaded scene.gltf model from working directory" << std::endl;
+            std::cout << "Loaded ./assets/crystal/scene.gltf model from working directory" << std::endl;
         } else {
-            std::cout << "Warning: scene.gltf not found, using fallback geometry" << std::endl;
+            std::cout << "Warning: assets/crystal/scene.gltf not found, using fallback geometry" << std::endl;
             model_loaded_ = false;
         }
     }
     
     void SceneRenderer::load_egg_model() {
-        if (FileExists("../egg/scene.gltf")) {
-            egg_model_ = LoadModel("../egg/scene.gltf");
+        if (FileExists("assets/egg/scene.gltf")) {
+            egg_model_ = LoadModel("assets/egg/scene.gltf");
             egg_model_loaded_ = true;
-            std::cout << "Loaded egg model from ../egg/scene.gltf" << std::endl;
-        } else if (FileExists("egg/scene.gltf")) {
-            egg_model_ = LoadModel("egg/scene.gltf");
+            std::cout << "Loaded egg model from assets/egg/scene.gltf" << std::endl;
+        } else if (FileExists("./assets/egg/scene.gltf")) {
+            egg_model_ = LoadModel("./assets/egg/scene.gltf");
             egg_model_loaded_ = true;
-            std::cout << "Loaded egg model from egg/scene.gltf" << std::endl;
+            std::cout << "Loaded egg model from ./assets/egg/scene.gltf" << std::endl;
         } else {
             std::cout << "Warning: egg model not found, falling back to sphere geometry" << std::endl;
             egg_model_loaded_ = false;
