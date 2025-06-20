@@ -58,6 +58,7 @@ TOOL		=	src/tool/my_str_to_word_array.c 			\
 				src/tool/my_strdup.c			 			\
 				src/tool/get_random.c			 			\
 				src/tool/direction.c			 			\
+				src/tool/movement.c 						\
 				src/tool/resource.c 						\
 				src/tool/look_utils.c 						\
 				src/tool/eggs_handling.c					\
@@ -65,6 +66,7 @@ TOOL		=	src/tool/my_str_to_word_array.c 			\
 
 SRC 		= 	main.c 										\
 				src/server.c								\
+				src/client_management.c 					\
 				src/handle_client_message.c 				\
 				src/handle_new_connection.c 				\
 				src/parse_arguments.c 						\

@@ -50,19 +50,3 @@ bool player_can_act(player_client_t *player)
 {
     return player->is_alive;
 }
-
-static void process_single_player_life(server_t *server,
-    player_client_t *player)
-{
-    if (!player->is_alive)
-        return;
-    player->ticks_since_last_life_loss++;
-    if (player->ticks_since_last_life_loss >= 126) {
-        player->life_units--;
-        player->ticks_since_last_life_loss = 0;
-        printf("Player #%d lost 1 life unit (%d remaining)\n",
-            player->base.id, player->life_units);
-        if (player->life_units <= 0)
-            handle_player_death_by_starvation(server, player);
-    }
-}

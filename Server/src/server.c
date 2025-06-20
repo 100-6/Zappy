@@ -116,7 +116,6 @@ static void process_player_actions(server_t *srv)
 static bool handle_tick_if_needed(struct timeval *last_tick,
     int tick_duration_ms, server_t *server)
 {
-    static int time_past = 0;
     struct timeval now;
 
     gettimeofday(&now, NULL);
