@@ -12,12 +12,13 @@ namespace zappy::graphics {
         camera_keys_[4] = {"ESPACE", "Monter"};
         camera_keys_[5] = {"CTRL GAUCHE", "Descendre"};
         camera_keys_[6] = {"Souris", "Rotation de la caméra"};
+        camera_keys_[7] = {"F", "Verrouiller/déverrouiller la caméra"};
         
         interface_keys_[0] = {"ÉCHAPPEMENT", "Ouvrir/fermer ce menu"};
         interface_keys_[1] = {"T", "Modifier le Time Unit"};
         
         
-        sections_[0] = {"CAMÉRA", camera_keys_, 7, {34, 139, 34, 255}};      
+        sections_[0] = {"CAMÉRA", camera_keys_, 8, {34, 139, 34, 255}};      
         sections_[1] = {"INTERFACE", interface_keys_, 2, {218, 165, 32, 255}}; 
     }
     

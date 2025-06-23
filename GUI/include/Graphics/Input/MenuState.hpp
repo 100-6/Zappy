@@ -47,6 +47,9 @@ namespace zappy::graphics {
         bool are_numbers_displayed() const { return numbers_displayed_; }
         void toggle_numbers_display() { numbers_displayed_ = !numbers_displayed_; }
         
+        bool is_camera_locked() const { return camera_locked_; }
+        void toggle_camera_lock() { camera_locked_ = !camera_locked_; }
+        
     private:
         bool menu_open_;
         bool show_keybinds_;
@@ -59,5 +62,6 @@ namespace zappy::graphics {
         bool resources_display_enabled_;
         bool game_stats_display_enabled_;
         bool numbers_displayed_;
+        bool camera_locked_;
     };
 } 

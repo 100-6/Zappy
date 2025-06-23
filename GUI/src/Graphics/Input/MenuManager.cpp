@@ -28,7 +28,15 @@ namespace zappy::graphics {
         }
         
         if (state_->is_menu_open()) {
+            bool previous_camera_locked = state_->is_camera_locked();
+            
             escape_menu_->handle_mouse_clicks();
+            
+            bool current_camera_locked = state_->is_camera_locked();
+            if (previous_camera_locked != current_camera_locked && camera_lock_callback_) {
+                camera_lock_callback_(current_camera_locked);
+                update_cursor_state();
+            }
         }
     }
     
@@ -81,11 +89,17 @@ namespace zappy::graphics {
         return state_->are_numbers_displayed();
     }
     
+    bool MenuManager::is_camera_locked() const {
+        return state_->is_camera_locked();
+    }
+    
     void MenuManager::toggle_menu() {
         state_->set_menu_open(!state_->is_menu_open());
-        
-        
-        if (state_->is_menu_open()) {
+        update_cursor_state();
+    }
+    
+    void MenuManager::update_cursor_state() {
+        if (state_->is_menu_open() || state_->is_camera_locked()) {
             EnableCursor();
         } else {
             DisableCursor();
@@ -112,6 +126,14 @@ namespace zappy::graphics {
         if (IsKeyPressed(KEY_T) && !state_->is_menu_open() && !state_->is_keybinds_shown() && !state_->is_time_unit_editing()) {
             state_->set_time_unit_editing(true);
             time_unit_input_ = std::to_string(current_time_unit_);
+        }
+        
+        if (IsKeyPressed(KEY_F) && !state_->is_menu_open() && !state_->is_keybinds_shown() && !state_->is_time_unit_editing()) {
+            state_->toggle_camera_lock();
+            if (camera_lock_callback_) {
+                camera_lock_callback_(state_->is_camera_locked());
+            }
+            update_cursor_state();
         }
     }
     

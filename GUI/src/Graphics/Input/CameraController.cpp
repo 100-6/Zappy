@@ -3,7 +3,7 @@
 #include <raymath.h>
 
 namespace zappy::graphics {
-    CameraController::CameraController() : camera_yaw_(0.0f), camera_pitch_(0.0f) {
+    CameraController::CameraController() : camera_yaw_(0.0f), camera_pitch_(0.0f), camera_locked_(false) {
         init_camera();
     }
     
@@ -45,6 +45,14 @@ namespace zappy::graphics {
         return camera_;
     }
     
+    void CameraController::set_camera_locked(bool locked) {
+        camera_locked_ = locked;
+    }
+    
+    bool CameraController::is_camera_locked() const {
+        return camera_locked_;
+    }
+    
     void CameraController::init_camera() {
         camera_ = {};
         camera_.up = {0.0f, 1.0f, 0.0f};
@@ -62,6 +70,10 @@ namespace zappy::graphics {
     }
     
     void CameraController::update_controls() {
+        if (camera_locked_) {
+            return;
+        }
+        
         Vector2 mouse_delta = GetMouseDelta();
         
         

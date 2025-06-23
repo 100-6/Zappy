@@ -40,7 +40,7 @@ namespace zappy::graphics {
         int left_column_x_, right_column_x_;
         
         
-        KeybindEntry camera_keys_[7];
+        KeybindEntry camera_keys_[8];
         KeybindEntry interface_keys_[2];
         KeybindSection sections_[2];
     };

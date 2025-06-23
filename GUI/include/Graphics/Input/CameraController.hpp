@@ -12,6 +12,9 @@ namespace zappy::graphics {
         
         const Camera& get_camera() const;
         
+        void set_camera_locked(bool locked);
+        bool is_camera_locked() const;
+        
     private:
         void init_camera();
         void update_controls();
@@ -19,5 +22,6 @@ namespace zappy::graphics {
         Camera camera_;
         float camera_yaw_;
         float camera_pitch_;
+        bool camera_locked_;
     };
 } 

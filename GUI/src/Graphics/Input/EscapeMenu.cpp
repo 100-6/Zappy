@@ -55,6 +55,10 @@ namespace zappy::graphics {
         if (is_mouse_over_button(numbers_display_button_)) {
             state_.toggle_numbers_display();
         }
+        
+        if (is_mouse_over_button(camera_lock_button_)) {
+            state_.toggle_camera_lock();
+        }
     }
     
     void EscapeMenu::calculate_layout() {
@@ -63,7 +67,7 @@ namespace zappy::graphics {
         
         
         panel_width_ = 400;
-        panel_height_ = 580;
+        panel_height_ = 640;
         panel_x_ = screen_width_ / 2 - panel_width_ / 2;
         panel_y_ = screen_height_ / 2 - panel_height_ / 2;
         
@@ -99,13 +103,18 @@ namespace zappy::graphics {
             state_.are_numbers_displayed() ? "Affichage Chiffres: ON" : "Affichage Chiffres: OFF"
         };
         
-        keybinds_button_ = {
+        camera_lock_button_ = {
             screen_width_ / 2 - 140, first_button_y + 300, 280, 45,
+            state_.is_camera_locked() ? "Verrouillage Caméra: ON" : "Verrouillage Caméra: OFF"
+        };
+        
+        keybinds_button_ = {
+            screen_width_ / 2 - 140, first_button_y + 360, 280, 45,
             "Raccourcis Clavier"
         };
         
         quit_button_ = {
-            screen_width_ / 2 - 110, first_button_y + 360, 220, 50,
+            screen_width_ / 2 - 110, first_button_y + 420, 220, 50,
             "Quitter le Jeu"
         };
     }
@@ -260,6 +269,22 @@ namespace zappy::graphics {
         
         renderer_.render_button(numbers_display_button_.x, numbers_display_button_.y, numbers_display_button_.width, numbers_display_button_.height,
                                numbers_display_button_.text, numbers_hovered, numbers_base, numbers_highlight, numbers_border);
+        
+        bool camera_lock_hovered = is_mouse_over_button(camera_lock_button_);
+        Color camera_lock_base, camera_lock_highlight, camera_lock_border;
+        
+        if (state_.is_camera_locked()) {
+            camera_lock_base = camera_lock_hovered ? (Color){30, 144, 255, 255} : (Color){70, 130, 180, 255};
+            camera_lock_highlight = camera_lock_hovered ? (Color){50, 164, 255, 255} : (Color){90, 150, 200, 255};
+            camera_lock_border = (Color){65, 105, 225, 255}; 
+        } else {
+            camera_lock_base = camera_lock_hovered ? (Color){180, 102, 65, 255} : (Color){160, 82, 45, 255};
+            camera_lock_highlight = camera_lock_hovered ? (Color){200, 122, 85, 255} : (Color){180, 102, 65, 255};
+            camera_lock_border = (Color){139, 69, 19, 255}; 
+        }
+        
+        renderer_.render_button(camera_lock_button_.x, camera_lock_button_.y, camera_lock_button_.width, camera_lock_button_.height,
+                               camera_lock_button_.text, camera_lock_hovered, camera_lock_base, camera_lock_highlight, camera_lock_border);
     }
     
     bool EscapeMenu::is_mouse_over_button(const ButtonInfo& button) {

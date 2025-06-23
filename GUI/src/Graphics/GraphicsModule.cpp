@@ -19,6 +19,9 @@ namespace zappy::graphics {
                 network_command_callback_("sst " + std::to_string(time_unit));
             }
         });
+        menu_manager_->set_camera_lock_callback([this](bool locked) {
+            camera_controller_->set_camera_locked(locked);
+        });
     }
     
     bool GraphicsModule::initialize(int width, int height, const std::string& title) {
@@ -74,7 +77,7 @@ namespace zappy::graphics {
         menu_manager_->update();
         
         
-        if (!menu_manager_->is_menu_open()) {
+        if (!menu_manager_->is_menu_open() && !menu_manager_->is_camera_locked()) {
             camera_controller_->update();
         }
         

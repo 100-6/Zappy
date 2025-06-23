@@ -11,6 +11,7 @@
 namespace zappy::graphics {
     
     using TimeUnitEditCallback = std::function<void(int)>;
+    using CameraLockCallback = std::function<void(bool)>;
     
     class MenuManager {
     public:
@@ -30,11 +31,16 @@ namespace zappy::graphics {
         bool is_resources_display_enabled() const;
         bool is_game_stats_display_enabled() const;
         bool are_numbers_displayed() const;
+        bool is_camera_locked() const;
         
         void toggle_menu();
         
+        // Update cursor state based on menu and camera lock status
+        void update_cursor_state();
+        
         
         void set_time_unit_edit_callback(TimeUnitEditCallback callback) { time_unit_edit_callback_ = callback; }
+        void set_camera_lock_callback(CameraLockCallback callback) { camera_lock_callback_ = callback; }
         
     private:
         void handle_global_input();
@@ -49,6 +55,7 @@ namespace zappy::graphics {
         
         
         TimeUnitEditCallback time_unit_edit_callback_;
+        CameraLockCallback camera_lock_callback_;
         std::string time_unit_input_;
         int current_time_unit_;
     };
