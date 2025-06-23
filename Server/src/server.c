@@ -58,10 +58,11 @@ static bool handle_tick_if_needed(struct timeval *last_tick,
 
     gettimeofday(&now, NULL);
     if (time_diff_ms(last_tick, &now) >= tick_duration_ms) {
-        printf("Tick %d\n", server->tick);
         process_pending_connections(server);
         process_player_actions(server);
         process_player_life_consumption(server);
+        if (server->tick % SPAWN_INTERVAL == 0)
+            spawn_resources(server);
         server->tick++;
         *last_tick = now;
         return true;

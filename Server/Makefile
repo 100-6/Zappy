@@ -64,6 +64,7 @@ TOOL		=	src/tool/my_str_to_word_array.c 			\
 				src/tool/eggs_handling.c					\
 				src/tool/incantation.c 						\
 				src/tool/server_utils.c 					\
+				src/tool/resource_spawn.c 					\
 
 SRC 		= 	main.c 										\
 				src/server.c								\
