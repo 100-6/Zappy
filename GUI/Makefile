@@ -38,6 +38,7 @@ SOURCES = src/main.cpp \
           src/Graphics/Input/MenuRenderer.cpp \
           src/Graphics/Input/EscapeMenu.cpp \
           src/Graphics/Input/KeybindsPopup.cpp \
+          src/Graphics/Input/PlayerListPopup.cpp \
           src/Graphics/Input/CameraController.cpp \
           src/Graphics/UI/UIRenderer.cpp \
           src/Graphics/UI/UIShapeUtils.cpp \

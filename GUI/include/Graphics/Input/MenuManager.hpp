@@ -3,6 +3,8 @@
 #include "Graphics/Input/MenuRenderer.hpp"
 #include "Graphics/Input/EscapeMenu.hpp"
 #include "Graphics/Input/KeybindsPopup.hpp"
+#include "Graphics/Input/PlayerListPopup.hpp"
+#include "Interfaces/IGameState.hpp"
 #include <raylib.h>
 #include <memory>
 #include <functional>
@@ -19,13 +21,14 @@ namespace zappy::graphics {
         ~MenuManager() = default;
         
         void update();
-        void render();
+        void render(interfaces::IGameState* game_state = nullptr);
         
         
         bool is_menu_open() const;
         bool should_quit() const;
         bool are_debug_infos_enabled() const;
         bool are_keybinds_shown() const;
+        bool is_player_list_shown() const;
         
         bool is_clan_display_enabled() const;
         bool is_resources_display_enabled() const;
@@ -35,12 +38,13 @@ namespace zappy::graphics {
         
         void toggle_menu();
         
-        // Update cursor state based on menu and camera lock status
         void update_cursor_state();
         
         
         void set_time_unit_edit_callback(TimeUnitEditCallback callback) { time_unit_edit_callback_ = callback; }
         void set_camera_lock_callback(CameraLockCallback callback) { camera_lock_callback_ = callback; }
+        
+        PlayerListPopup& get_player_list_popup() { return *player_list_popup_; }
         
     private:
         void handle_global_input();
@@ -52,6 +56,7 @@ namespace zappy::graphics {
         std::unique_ptr<MenuRenderer> renderer_;
         std::unique_ptr<EscapeMenu> escape_menu_;
         std::unique_ptr<KeybindsPopup> keybinds_popup_;
+        std::unique_ptr<PlayerListPopup> player_list_popup_;
         
         
         TimeUnitEditCallback time_unit_edit_callback_;

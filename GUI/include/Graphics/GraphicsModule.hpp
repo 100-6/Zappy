@@ -12,6 +12,7 @@
 
 namespace zappy::graphics {
     using NetworkCommandCallback = std::function<void(const std::string&)>;
+    using PlayerDeathCallback = std::function<void(core::PlayerId)>;
     
     class GraphicsModule {
     public:
@@ -36,6 +37,9 @@ namespace zappy::graphics {
         
         
         void set_network_command_callback(NetworkCommandCallback callback);
+        
+        void notify_player_death(core::PlayerId player_id);
+        void notify_player_spawn(core::PlayerId player_id);
         
         
         bool should_close() const;

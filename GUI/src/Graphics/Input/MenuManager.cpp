@@ -1,5 +1,4 @@
 #include "Graphics/Input/MenuManager.hpp"
-#include <iostream>
 
 namespace zappy::graphics {
     MenuManager::MenuManager() {
@@ -8,6 +7,7 @@ namespace zappy::graphics {
         renderer_ = std::make_unique<MenuRenderer>();
         escape_menu_ = std::make_unique<EscapeMenu>(*state_, *renderer_);
         keybinds_popup_ = std::make_unique<KeybindsPopup>(*state_, *renderer_);
+        player_list_popup_ = std::make_unique<PlayerListPopup>(*state_, *renderer_);
         
         
         current_time_unit_ = 100; 
@@ -27,6 +27,10 @@ namespace zappy::graphics {
             keybinds_popup_->handle_input();
         }
         
+        if (state_->is_player_list_shown()) {
+            player_list_popup_->handle_input();
+        }
+        
         if (state_->is_menu_open()) {
             bool previous_camera_locked = state_->is_camera_locked();
             
@@ -40,7 +44,7 @@ namespace zappy::graphics {
         }
     }
     
-    void MenuManager::render() {
+    void MenuManager::render(interfaces::IGameState* game_state) {
         
         if (state_->is_menu_open()) {
             escape_menu_->render();
@@ -49,6 +53,10 @@ namespace zappy::graphics {
         
         if (state_->is_keybinds_shown()) {
             keybinds_popup_->render();
+        }
+        
+        if (state_->is_player_list_shown()) {
+            player_list_popup_->render(game_state);
         }
         
         
@@ -71,6 +79,10 @@ namespace zappy::graphics {
     
     bool MenuManager::are_keybinds_shown() const {
         return state_->is_keybinds_shown();
+    }
+    
+    bool MenuManager::is_player_list_shown() const {
+        return state_->is_player_list_shown();
     }
     
     bool MenuManager::is_clan_display_enabled() const {
@@ -134,6 +146,17 @@ namespace zappy::graphics {
                 camera_lock_callback_(state_->is_camera_locked());
             }
             update_cursor_state();
+        }
+        
+        if (IsKeyPressed(KEY_TAB)) {
+            if (!state_->is_menu_open() && !state_->is_keybinds_shown() && !state_->is_time_unit_editing()) {
+                if (state_->is_player_list_shown()) {
+                    state_->set_player_list_shown(false);
+                } else {
+                    state_->set_player_list_shown(true);
+                    state_->set_player_list_just_opened(true);
+                }
+            }
         }
     }
     

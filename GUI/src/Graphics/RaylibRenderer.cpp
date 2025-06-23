@@ -73,4 +73,12 @@ namespace zappy::graphics {
     void RaylibRenderer::set_network_command_callback(std::function<void(const std::string&)> callback) {
         graphics_module_->set_network_command_callback(callback);
     }
+    
+    void RaylibRenderer::notify_player_death(core::PlayerId player_id) {
+        graphics_module_->notify_player_death(player_id);
+    }
+    
+    void RaylibRenderer::notify_player_spawn(core::PlayerId player_id) {
+        graphics_module_->notify_player_spawn(player_id);
+    }
 }
