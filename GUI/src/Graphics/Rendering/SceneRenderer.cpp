@@ -10,7 +10,8 @@
 namespace zappy::graphics {
     SceneRenderer::SceneRenderer(interfaces::IGameState* game_state) 
         : game_state_(game_state), background_loaded_(false), initialized_(false), 
-          model_loaded_(false), egg_model_loaded_(false), player_model_loaded_(false) {
+          model_loaded_(false), egg_model_loaded_(false), player_model_loaded_(false), 
+          grass_model_loaded_(false) {
         background_texture_.id = 0;
     }
     
@@ -37,6 +38,11 @@ namespace zappy::graphics {
             UnloadModel(player_model_);
             std::cout << "DEBUG: Modèle de joueur libéré" << std::endl;
         }
+        if (grass_model_loaded_) {
+            std::cout << "DEBUG: Libération du modèle d'herbe..." << std::endl;
+            UnloadModel(grass_model_);
+            std::cout << "DEBUG: Modèle d'herbe libéré" << std::endl;
+        }
         std::cout << "DEBUG: SceneRenderer détruit" << std::endl;
     }
     
@@ -47,6 +53,7 @@ namespace zappy::graphics {
         load_resource_model();
         load_egg_model();
         load_player_model();
+        load_grass_model();
         initialized_ = true;
         return true;
     }
@@ -121,6 +128,31 @@ namespace zappy::graphics {
         }
     }
     
+    void SceneRenderer::load_grass_model() {
+        if (FileExists("assets/grass(1)/scene.gltf")) {
+            grass_model_ = LoadModel("assets/grass(1)/scene.gltf");
+            if (grass_model_.meshCount > 0 && grass_model_.meshes != nullptr) {
+                grass_model_loaded_ = true;
+                std::cout << "Loaded grass model from assets/grass(1)/scene.gltf" << std::endl;
+            } else {
+                std::cout << "Warning: grass model loaded but invalid, falling back to cube geometry" << std::endl;
+                grass_model_loaded_ = false;
+            }
+        } else if (FileExists("./assets/grass(1)/scene.gltf")) {
+            grass_model_ = LoadModel("./assets/grass(1)/scene.gltf");
+            if (grass_model_.meshCount > 0 && grass_model_.meshes != nullptr) {
+                grass_model_loaded_ = true;
+                std::cout << "Loaded grass model from ./assets/grass(1)/scene.gltf" << std::endl;
+            } else {
+                std::cout << "Warning: grass model loaded but invalid, falling back to cube geometry" << std::endl;
+                grass_model_loaded_ = false;
+            }
+        } else {
+            std::cout << "Warning: grass model not found, falling back to cube geometry" << std::endl;
+            grass_model_loaded_ = false;
+        }
+    }
+    
     void SceneRenderer::render_scene(const Camera& camera, int grid_width, int grid_height) {
         
         if (!initialized_) {
@@ -156,20 +188,32 @@ namespace zappy::graphics {
     }
     
     void SceneRenderer::render_grid(int grid_width, int grid_height) {
-        
         if (grid_width == 0 || grid_height == 0) {
             grid_width = 10;
             grid_height = 10;
         }
         
-        
         for (int x = 0; x < grid_width; x++) {
             for (int z = 0; z < grid_height; z++) {
                 Vector3 pos = {x * core::CELL_SIZE, 0.0f, z * core::CELL_SIZE};
                 Color cell_color = ((x + z) % 2 == 0) ? (Color){34, 139, 34, 255} : (Color){0, 100, 0, 255};
-                DrawCube(pos, core::CELL_SIZE, 0.2f, core::CELL_SIZE, cell_color);
-                DrawCubeWires(pos, core::CELL_SIZE, 0.2f, core::CELL_SIZE, BLACK);
                 
+                if (grass_model_loaded_) {
+                    DrawCube(pos, core::CELL_SIZE, 0.2f, core::CELL_SIZE, cell_color);
+                    
+                    float grass_scale = 0.005f;
+                    Vector3 grass_pos = {
+                        x * core::CELL_SIZE, 
+                        0.13f, 
+                        z * core::CELL_SIZE
+                    };
+                    Color grass_color = cell_color;
+                    DrawModel(grass_model_, grass_pos, grass_scale, grass_color);
+                } else {
+                    DrawCube(pos, core::CELL_SIZE, 0.2f, core::CELL_SIZE, cell_color);
+                }
+                
+                DrawCubeWires(pos, core::CELL_SIZE, 0.2f, core::CELL_SIZE, BLACK);
                 
                 if (game_state_) {
                     const auto& tile_content = game_state_->get_tile(x, z);
@@ -181,7 +225,6 @@ namespace zappy::graphics {
     
     void SceneRenderer::render_players() {
         if (!game_state_) {
-            std::cout << "DEBUG: game_state_ is null in render_players" << std::endl;
             return;
         }
 
@@ -189,14 +232,8 @@ namespace zappy::graphics {
         const float player_height_offset = 0.1f;
         
         const auto& players = game_state_->get_all_players();
-        std::cout << "DEBUG: Number of players to render: " << players.size() << std::endl;
         
         for (const auto& [player_id, player] : players) {
-            std::cout << "DEBUG: Rendering player " << player_id 
-                      << " at position (" << player.position.x << ", " 
-                      << player.position.y << ", " << player.position.z 
-                      << ") team: " << player.team << std::endl;
-                      
             Vector3 player_position = {
                 player.position.x * core::CELL_SIZE,
                 player.position.y + player_height_offset,
@@ -207,10 +244,8 @@ namespace zappy::graphics {
 
             if (player_model_loaded_ && player_model_.meshCount > 0) {
                 if (player_model_.meshes != nullptr) {
-                    std::cout << "DEBUG: Drawing 3D model for player " << player_id << std::endl;
                     DrawModel(player_model_, player_position, player_scale, player_color);
                 } else {
-                    std::cout << "DEBUG: Model meshes null, using fallback cube for player " << player_id << std::endl;
                     const float player_size = 0.4f;
                     Color fallback_color = WHITE;
                     
@@ -218,7 +253,6 @@ namespace zappy::graphics {
                     DrawCubeWires(player_position, player_size, player_size * 1.5f, player_size, BLACK);
                 }
             } else {
-                std::cout << "DEBUG: Model not loaded, using fallback cube for player " << player_id << std::endl;
                 const float player_size = 0.4f; 
                 Color fallback_color = WHITE;
                 

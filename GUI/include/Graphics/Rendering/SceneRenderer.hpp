@@ -17,6 +17,7 @@ namespace zappy::graphics {
         void load_resource_model();
         void load_egg_model();
         void load_player_model();
+        void load_grass_model();
         void render_background();
         void render_grid(int grid_width, int grid_height);
         void render_players();
@@ -36,5 +37,7 @@ namespace zappy::graphics {
         bool egg_model_loaded_;
         Model player_model_;
         bool player_model_loaded_;
+        Model grass_model_;
+        bool grass_model_loaded_;
     };
 }
