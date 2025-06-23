@@ -4,6 +4,8 @@
 #include "Commands/Map/MapContentCommand.hpp"
 #include "Commands/Game/PlayerNewCommand.hpp"
 #include "Commands/Game/PlayerPositionCommand.hpp"
+#include "Commands/Game/PlayerLevelCommand.hpp"
+#include "Commands/Game/PlayerInventoryCommand.hpp"
 #include "Commands/Game/EggNewCommand.hpp"
 #include "Commands/Game/PlayerDeathCommand.hpp"
 #include "Commands/Game/EggDeathCommand.hpp"
@@ -21,6 +23,8 @@ namespace zappy::commands {
         command_creators_["mct"] = [this](const auto& tokens) { return create_mct_command(tokens); };
         command_creators_["pnw"] = [this](const auto& tokens) { return create_pnw_command(tokens); };
         command_creators_["ppo"] = [this](const auto& tokens) { return create_ppo_command(tokens); };
+        command_creators_["plv"] = [this](const auto& tokens) { return create_plv_command(tokens); };
+        command_creators_["pin"] = [this](const auto& tokens) { return create_pin_command(tokens); };
         command_creators_["enw"] = [this](const auto& tokens) { return create_enw_command(tokens); };
         command_creators_["pdi"] = [this](const auto& tokens) { return create_pdi_command(tokens); };
         command_creators_["edi"] = [this](const auto& tokens) { return create_edi_command(tokens); };
@@ -135,6 +139,48 @@ namespace zappy::commands {
                 return std::make_unique<PlayerPositionCommand>(id, x, y, orientation);
             } catch (const std::exception& e) {
                 std::cerr << "Error parsing ppo command: " << e.what() << std::endl;
+            }
+        }
+        return nullptr;
+    }
+
+    std::unique_ptr<interfaces::ICommand> CommandFactory::create_plv_command(const std::vector<std::string>& tokens) {
+        if (tokens.size() >= 2) {
+            try {
+                auto id = static_cast<core::PlayerId>(std::stoul(tokens[1].substr(1)));
+                
+                if (tokens.size() >= 3) {
+                    int level = std::stoi(tokens[2]);
+                    return std::make_unique<PlayerLevelCommand>(id, level);
+                } else {
+                    return std::make_unique<PlayerLevelCommand>(id, 1);
+                }
+            } catch (const std::exception& e) {
+                std::cerr << "Error parsing plv command: " << e.what() << std::endl;
+            }
+        }
+        return nullptr;
+    }
+
+    std::unique_ptr<interfaces::ICommand> CommandFactory::create_pin_command(const std::vector<std::string>& tokens) {
+        if (tokens.size() >= 2) {
+            try {
+                auto id = static_cast<core::PlayerId>(std::stoul(tokens[1].substr(1)));
+                
+                if (tokens.size() >= 11) {
+                    int x = std::stoi(tokens[2]);
+                    int y = std::stoi(tokens[3]);
+                    std::array<int, 7> inventory;
+                    for (int i = 0; i < 7; ++i) {
+                        inventory[i] = std::stoi(tokens[4 + i]);
+                    }
+                    return std::make_unique<PlayerInventoryCommand>(id, x, y, inventory);
+                } else {
+                    std::array<int, 7> empty_inventory = {0, 0, 0, 0, 0, 0, 0};
+                    return std::make_unique<PlayerInventoryCommand>(id, 0, 0, empty_inventory);
+                }
+            } catch (const std::exception& e) {
+                std::cerr << "Error parsing pin command: " << e.what() << std::endl;
             }
         }
         return nullptr;
