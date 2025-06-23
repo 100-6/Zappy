@@ -9,9 +9,9 @@
 #include "gui_protocol.h"
 #include "tool.h"
 
-static int get_next_egg_id(void)
+int get_next_egg_id(void)
 {
-    static int next_id = 1000;
+    static int next_id = 0;
 
     next_id++;
     return next_id;
@@ -38,4 +38,5 @@ void cmd_fork(server_t *server, player_client_t *player, char **args)
     send_gui_player_fork(server, player);
     send(player->base.fd, "ok\n", 3, 0);
     free(info.team_name);
+    printf("An egg is laided\n");
 }

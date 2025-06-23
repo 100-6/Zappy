@@ -12,7 +12,7 @@ int get_tick_duration(const char *cmd)
 {
     for (int i = 0; cmd_duration[i].cmd != NULL; i++) {
         if (strcmp(cmd_duration[i].cmd, cmd) == 0) {
-            return cmd_duration->tick_duration;
+            return cmd_duration[i].tick_duration;
         }
     }
     return 0;
@@ -49,13 +49,8 @@ void handle_player_command(server_t *srv,
         return;
     }
     for (int i = 0; player_commands[i].cmd != NULL; i++) {
-        if (strcmp(player_commands[i].cmd, args[0]) == 0 &&
-            player->is_in_egg == false) {
+        if (strcmp(player_commands[i].cmd, args[0]) == 0) {
             add_in_queue_player_action(player, args, i);
-            return;
-        }
-        if (player->is_in_egg == true) {
-            send(player->base.fd, "ko\n", 3, 0);
             return;
         }
     }
