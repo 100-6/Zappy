@@ -50,6 +50,11 @@ namespace zappy::graphics {
         bool is_camera_locked() const { return camera_locked_; }
         void toggle_camera_lock() { camera_locked_ = !camera_locked_; }
         
+        bool is_player_list_shown() const { return show_player_list_; }
+        void set_player_list_shown(bool show) { show_player_list_ = show; }
+        bool is_player_list_just_opened() const { return player_list_just_opened_; }
+        void set_player_list_just_opened(bool opened) { player_list_just_opened_ = opened; }
+        
     private:
         bool menu_open_;
         bool show_keybinds_;
@@ -63,5 +68,7 @@ namespace zappy::graphics {
         bool game_stats_display_enabled_;
         bool numbers_displayed_;
         bool camera_locked_;
+        bool show_player_list_;
+        bool player_list_just_opened_;
     };
 } 

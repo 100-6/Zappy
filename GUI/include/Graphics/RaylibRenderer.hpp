@@ -27,6 +27,8 @@ namespace zappy::graphics {
         void update_camera_for_grid() override;
         void set_game_state(interfaces::IGameState* game_state) override;
         
+        void notify_player_death(core::PlayerId player_id) override;
+        void notify_player_spawn(core::PlayerId player_id) override;
         
         void set_network_command_callback(std::function<void(const std::string&)> callback);
         

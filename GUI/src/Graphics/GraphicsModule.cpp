@@ -109,7 +109,7 @@ namespace zappy::graphics {
                                menu_manager_->are_numbers_displayed());
         
         
-        menu_manager_->render();
+        menu_manager_->render(game_state_);
     }
 
     void GraphicsModule::render_loading_message(const std::string& message) {
@@ -139,5 +139,17 @@ namespace zappy::graphics {
     
     void GraphicsModule::set_network_command_callback(NetworkCommandCallback callback) {
         network_command_callback_ = callback;
+    }
+    
+    void GraphicsModule::notify_player_death(core::PlayerId player_id) {
+        if (menu_manager_) {
+            menu_manager_->get_player_list_popup().mark_player_as_dead(player_id);
+        }
+    }
+    
+    void GraphicsModule::notify_player_spawn(core::PlayerId player_id) {
+        if (menu_manager_) {
+            menu_manager_->get_player_list_popup().mark_player_as_alive(player_id);
+        }
     }
 } 

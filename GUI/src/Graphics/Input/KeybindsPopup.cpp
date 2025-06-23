@@ -16,10 +16,11 @@ namespace zappy::graphics {
         
         interface_keys_[0] = {"ÉCHAPPEMENT", "Ouvrir/fermer ce menu"};
         interface_keys_[1] = {"T", "Modifier le Time Unit"};
+        interface_keys_[2] = {"TAB", "Afficher la liste des joueurs"};
         
         
         sections_[0] = {"CAMÉRA", camera_keys_, 8, {34, 139, 34, 255}};      
-        sections_[1] = {"INTERFACE", interface_keys_, 2, {218, 165, 32, 255}}; 
+        sections_[1] = {"INTERFACE", interface_keys_, 3, {218, 165, 32, 255}}; 
     }
     
     void KeybindsPopup::render() {
