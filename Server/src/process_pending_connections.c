@@ -79,8 +79,6 @@ static void process_single_connection(server_t *server,
     buffer[bytes] = '\0';
     clean_buffer(buffer);
     handle_team_response(server, current, buffer);
-    if (verify_if_game_can_start(server) && server->config.state == START)
-        start_game(server);
 }
 
 void process_pending_connections(server_t *server)

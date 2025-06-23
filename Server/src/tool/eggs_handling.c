@@ -31,6 +31,36 @@ egg_t *add_list_egg(egg_t *head, egg_info_t info)
     return head;
 }
 
+static egg_t *remove_single_unavailable_egg(egg_t **head, egg_t *prev,
+    egg_t *target, server_t *server)
+{
+    egg_t *next = target->next;
+
+    if (prev == NULL)
+        *head = next;
+    else
+        prev->next = next;
+    send_player_connect_to_egg_event(server, target);
+    free(target);
+    return next;
+}
+
+void pop_unavailable_eggs(egg_t **egg_list, server_t *server)
+{
+    egg_t *curr = *egg_list;
+    egg_t *prev = NULL;
+
+    while (curr != NULL) {
+        if (!curr->is_available) {
+            curr = remove_single_unavailable_egg(egg_list, prev,
+            curr, server);
+        } else {
+            prev = curr;
+            curr = curr->next;
+        }
+    }
+}
+
 void free_eggs(egg_t **egg, server_t *server)
 {
     egg_t *tmp;

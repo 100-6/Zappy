@@ -76,27 +76,39 @@ static bool handle_tick_if_needed(struct timeval *last_tick,
     return false;
 }
 
+static int handle_poll_and_tick(server_t *server, struct pollfd *pollfds,
+    struct timeval *last_tick, int tick_duration_ms)
+{
+    int result;
+
+    update_pollfds_with_stdin(server, pollfds);
+    result = poll(pollfds, server->nb_clients + 2, tick_duration_ms);
+    if (result == -1) {
+        perror("poll");
+        return -1;
+    }
+    handle_tick_if_needed(last_tick, tick_duration_ms, server);
+    if (pollfds[0].revents & POLLIN && handle_stdin_exit())
+        server->game_ended = true;
+    if (pollfds[1].revents & POLLIN)
+        handle_new_connection(server);
+    handle_client_events(server, pollfds, server->nb_clients);
+    return 0;
+}
+
 int run_server(server_t *server)
 {
     struct pollfd pollfds[MAX_CLIENTS + 2];
     struct timeval last_tick;
-    int result;
     int tick_duration_ms = 1000 / server->config.freq;
+    int result = -1;
 
     gettimeofday(&last_tick, NULL);
     while (!server->game_ended) {
-        update_pollfds_with_stdin(server, pollfds);
-        result = poll(pollfds, server->nb_clients + 2, tick_duration_ms);
-        if (result == -1) {
-            perror("poll");
+        result = handle_poll_and_tick(server, pollfds,
+            &last_tick, tick_duration_ms);
+        if (result == -1)
             return -1;
-        }
-        handle_tick_if_needed(&last_tick, tick_duration_ms, server);
-        if (pollfds[0].revents & POLLIN && handle_stdin_exit())
-            break;
-        if (pollfds[1].revents & POLLIN)
-            handle_new_connection(server);
-        handle_client_events(server, pollfds, server->nb_clients);
     }
     cleanup_server(server);
     return 0;

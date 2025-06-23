@@ -53,6 +53,7 @@ static player_client_t *create_player(server_t *server, int fd,
         if (node->is_available &&
             strcmp(node->team_name, server->config.teams[team_index]) == 0) {
             initialize_player_from_egg(player, node, &init, server);
+            pop_unavailable_eggs(&server->config.eggs, server);
             break;
         }
         node = node->next;
@@ -143,5 +144,4 @@ void start_game(server_t *server)
             player->is_in_egg = false;
         }
     }
-    free_eggs(&server->config.eggs, server);
 }
