@@ -16,6 +16,7 @@ namespace zappy::interfaces {
         core::Direction orientation;
         int level;
         core::TeamName team;
+        std::array<int, 7> inventory{};
     };
 
     struct Egg {

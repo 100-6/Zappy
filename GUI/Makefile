@@ -25,6 +25,8 @@ SOURCES = src/main.cpp \
           src/Commands/Map/MapContentCommand.cpp \
           src/Commands/Game/PlayerNewCommand.cpp \
           src/Commands/Game/PlayerPositionCommand.cpp \
+          src/Commands/Game/PlayerLevelCommand.cpp \
+          src/Commands/Game/PlayerInventoryCommand.cpp \
           src/Commands/Game/EggNewCommand.cpp \
           src/Commands/Game/PlayerDeathCommand.cpp \
           src/Commands/Game/EggDeathCommand.cpp \
