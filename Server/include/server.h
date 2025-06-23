@@ -19,6 +19,7 @@
     #include <fcntl.h>
     #include <errno.h>
     #include "map.h"
+    #include "resource_spawn.h"
 
     #define MAX_CLIENTS  100
     #define MAX_TEAMS    10
