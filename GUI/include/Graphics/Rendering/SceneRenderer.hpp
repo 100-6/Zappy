@@ -11,6 +11,7 @@ namespace zappy::graphics {
         bool initialize();
         void render_scene(const Camera& camera, int grid_width, int grid_height);
         void set_game_state(interfaces::IGameState* game_state);
+        void set_trees_enabled(bool enabled) { trees_enabled_ = enabled; }
         
     private:
         void load_background_texture();
@@ -18,10 +19,12 @@ namespace zappy::graphics {
         void load_egg_model();
         void load_player_model();
         void load_grass_model();
+        void load_tree_model();
         void render_background();
         void render_grid(int grid_width, int grid_height);
         void render_players();
         void render_eggs();
+        void render_trees(int grid_width, int grid_height);
         void render_resources_on_tile(Vector3 position, const interfaces::TileContent& content);
         Color get_resource_color(int resource_type);
         Vector3 get_resource_position_offset(int resource_type);
@@ -39,5 +42,9 @@ namespace zappy::graphics {
         bool player_model_loaded_;
         Model grass_model_;
         bool grass_model_loaded_;
+        Model tree_model_;
+        bool tree_model_loaded_;
+        
+        bool trees_enabled_;
     };
 }

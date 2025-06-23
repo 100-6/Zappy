@@ -10,10 +10,8 @@ namespace zappy::commands {
     }
     
     void PlayerPositionCommand::execute(interfaces::IGameState& game_state, interfaces::IRenderer& ) {
-        // Récupérer le joueur existant
         auto player_opt = game_state.get_player(player_id_);
         if (player_opt.has_value()) {
-            // Mettre à jour sa position et orientation
             interfaces::Player updated_player = player_opt.value();
             updated_player.position = position_;
             updated_player.orientation = orientation_;

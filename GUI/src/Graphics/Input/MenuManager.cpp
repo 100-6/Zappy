@@ -105,6 +105,10 @@ namespace zappy::graphics {
         return state_->is_camera_locked();
     }
     
+    bool MenuManager::are_trees_enabled() const {
+        return state_->are_trees_enabled();
+    }
+    
     void MenuManager::toggle_menu() {
         state_->set_menu_open(!state_->is_menu_open());
         update_cursor_state();

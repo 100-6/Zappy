@@ -59,6 +59,10 @@ namespace zappy::graphics {
         if (is_mouse_over_button(camera_lock_button_)) {
             state_.toggle_camera_lock();
         }
+        
+        if (is_mouse_over_button(trees_button_)) {
+            state_.toggle_trees();
+        }
     }
     
     void EscapeMenu::calculate_layout() {
@@ -67,7 +71,7 @@ namespace zappy::graphics {
         
         
         panel_width_ = 400;
-        panel_height_ = 640;
+        panel_height_ = 700;
         panel_x_ = screen_width_ / 2 - panel_width_ / 2;
         panel_y_ = screen_height_ / 2 - panel_height_ / 2;
         
@@ -108,13 +112,18 @@ namespace zappy::graphics {
             state_.is_camera_locked() ? "Verrouillage Caméra: ON" : "Verrouillage Caméra: OFF"
         };
         
-        keybinds_button_ = {
+        trees_button_ = {
             screen_width_ / 2 - 140, first_button_y + 360, 280, 45,
+            state_.are_trees_enabled() ? "Arbres: ON" : "Arbres: OFF"
+        };
+        
+        keybinds_button_ = {
+            screen_width_ / 2 - 140, first_button_y + 420, 280, 45,
             "Raccourcis Clavier"
         };
         
         quit_button_ = {
-            screen_width_ / 2 - 110, first_button_y + 420, 220, 50,
+            screen_width_ / 2 - 110, first_button_y + 480, 220, 50,
             "Quitter le Jeu"
         };
     }
@@ -285,6 +294,22 @@ namespace zappy::graphics {
         
         renderer_.render_button(camera_lock_button_.x, camera_lock_button_.y, camera_lock_button_.width, camera_lock_button_.height,
                                camera_lock_button_.text, camera_lock_hovered, camera_lock_base, camera_lock_highlight, camera_lock_border);
+        
+        bool trees_hovered = is_mouse_over_button(trees_button_);
+        Color trees_base, trees_highlight, trees_border;
+        
+        if (state_.are_trees_enabled()) {
+            trees_base = trees_hovered ? (Color){46, 125, 50, 255} : (Color){34, 139, 34, 255};
+            trees_highlight = trees_hovered ? (Color){66, 145, 70, 255} : (Color){54, 159, 54, 255};
+            trees_border = (Color){107, 142, 35, 255}; 
+        } else {
+            trees_base = trees_hovered ? (Color){180, 102, 65, 255} : (Color){160, 82, 45, 255};
+            trees_highlight = trees_hovered ? (Color){200, 122, 85, 255} : (Color){180, 102, 65, 255};
+            trees_border = (Color){139, 69, 19, 255}; 
+        }
+        
+        renderer_.render_button(trees_button_.x, trees_button_.y, trees_button_.width, trees_button_.height,
+                               trees_button_.text, trees_hovered, trees_base, trees_highlight, trees_border);
     }
     
     bool EscapeMenu::is_mouse_over_button(const ButtonInfo& button) {

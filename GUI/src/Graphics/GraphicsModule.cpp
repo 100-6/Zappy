@@ -92,6 +92,7 @@ namespace zappy::graphics {
     void GraphicsModule::render_complete_scene() {
         
         
+        scene_renderer_->set_trees_enabled(menu_manager_->are_trees_enabled());
         
         scene_renderer_->render_scene(camera_controller_->get_camera(), grid_width_, grid_height_);
         

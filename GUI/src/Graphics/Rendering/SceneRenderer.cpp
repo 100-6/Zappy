@@ -2,6 +2,7 @@
 #include "Core/Types.hpp"
 #include <iostream>
 #include <cmath>
+#include <vector>
 
 #ifndef PI
 #define PI 3.14159265358979323846f
@@ -11,7 +12,7 @@ namespace zappy::graphics {
     SceneRenderer::SceneRenderer(interfaces::IGameState* game_state) 
         : game_state_(game_state), background_loaded_(false), initialized_(false), 
           model_loaded_(false), egg_model_loaded_(false), player_model_loaded_(false), 
-          grass_model_loaded_(false) {
+          grass_model_loaded_(false), tree_model_loaded_(false), trees_enabled_(true) {
         background_texture_.id = 0;
     }
     
@@ -43,6 +44,11 @@ namespace zappy::graphics {
             UnloadModel(grass_model_);
             std::cout << "DEBUG: Modèle d'herbe libéré" << std::endl;
         }
+        if (tree_model_loaded_) {
+            std::cout << "DEBUG: Libération du modèle d'arbre..." << std::endl;
+            UnloadModel(tree_model_);
+            std::cout << "DEBUG: Modèle d'arbre libéré" << std::endl;
+        }
         std::cout << "DEBUG: SceneRenderer détruit" << std::endl;
     }
     
@@ -54,6 +60,7 @@ namespace zappy::graphics {
         load_egg_model();
         load_player_model();
         load_grass_model();
+        load_tree_model();
         initialized_ = true;
         return true;
     }
@@ -153,6 +160,31 @@ namespace zappy::graphics {
         }
     }
     
+    void SceneRenderer::load_tree_model() {
+        if (FileExists("assets/low_poly_tree/scene.gltf")) {
+            tree_model_ = LoadModel("assets/low_poly_tree/scene.gltf");
+            if (tree_model_.meshCount > 0 && tree_model_.meshes != nullptr) {
+                tree_model_loaded_ = true;
+                std::cout << "Loaded tree model from assets/low_poly_tree/scene.gltf" << std::endl;
+            } else {
+                std::cout << "Warning: tree model loaded but invalid, falling back to cube geometry" << std::endl;
+                tree_model_loaded_ = false;
+            }
+        } else if (FileExists("./assets/low_poly_tree/scene.gltf")) {
+            tree_model_ = LoadModel("./assets/low_poly_tree/scene.gltf");
+            if (tree_model_.meshCount > 0 && tree_model_.meshes != nullptr) {
+                tree_model_loaded_ = true;
+                std::cout << "Loaded tree model from ./assets/low_poly_tree/scene.gltf" << std::endl;
+            } else {
+                std::cout << "Warning: tree model loaded but invalid, falling back to cube geometry" << std::endl;
+                tree_model_loaded_ = false;
+            }
+        } else {
+            std::cout << "Warning: tree model not found, falling back to cube geometry" << std::endl;
+            tree_model_loaded_ = false;
+        }
+    }
+    
     void SceneRenderer::render_scene(const Camera& camera, int grid_width, int grid_height) {
         
         if (!initialized_) {
@@ -166,6 +198,9 @@ namespace zappy::graphics {
         BeginMode3D(camera);
         {
             render_grid(grid_width, grid_height);
+            if (trees_enabled_) {
+                render_trees(grid_width, grid_height);
+            }
             render_players();
             render_eggs();
         }
@@ -219,6 +254,59 @@ namespace zappy::graphics {
                     const auto& tile_content = game_state_->get_tile(x, z);
                     render_resources_on_tile(pos, tile_content);
                 }
+            }
+        }
+    }
+    
+    void SceneRenderer::render_trees(int grid_width, int grid_height) {
+        if (grid_width <= 0 || grid_height <= 0) return;
+        
+        std::vector<std::pair<int, int>> tree_positions;
+        
+        if (grid_width > 2 && grid_height > 2) {
+            tree_positions.push_back({1, 1});
+            tree_positions.push_back({grid_width - 2, 1});
+            tree_positions.push_back({1, grid_height - 2});
+            tree_positions.push_back({grid_width - 2, grid_height - 2});
+        }
+        
+        if (grid_width > 6 && grid_height > 6) {
+            tree_positions.push_back({grid_width / 2, 2});
+            tree_positions.push_back({grid_width / 2, grid_height - 3});
+            tree_positions.push_back({2, grid_height / 2});
+            tree_positions.push_back({grid_width - 3, grid_height / 2});
+            
+            if (grid_width > 10 && grid_height > 10) {
+                tree_positions.push_back({grid_width / 3, grid_height / 3});
+                tree_positions.push_back({2 * grid_width / 3, grid_height / 3});
+                tree_positions.push_back({grid_width / 3, 2 * grid_height / 3});
+                tree_positions.push_back({2 * grid_width / 3, 2 * grid_height / 3});
+            }
+        }
+        
+        const float tree_scale = 0.13f;
+        const float tree_height_offset = 0.1f;
+        Color tree_color = {34, 139, 34, 255};
+        
+        for (const auto& pos : tree_positions) {
+            Vector3 tree_position = {
+                pos.first * core::CELL_SIZE,
+                tree_height_offset,
+                pos.second * core::CELL_SIZE
+            };
+            
+            if (tree_model_loaded_ && tree_model_.meshCount > 0 && tree_model_.meshes != nullptr) {
+                DrawModel(tree_model_, tree_position, tree_scale, tree_color);
+            } else {
+                const float trunk_size = 0.1f;
+                const float crown_size = 0.3f;
+                
+                Vector3 trunk_pos = {tree_position.x, tree_position.y + trunk_size / 2, tree_position.z};
+                DrawCube(trunk_pos, trunk_size, trunk_size, trunk_size, (Color){139, 69, 19, 255});
+                
+                Vector3 crown_pos = {tree_position.x, tree_position.y + trunk_size + crown_size / 2, tree_position.z};
+                DrawCube(crown_pos, crown_size, crown_size, crown_size, tree_color);
+                DrawCubeWires(crown_pos, crown_size, crown_size, crown_size, BLACK);
             }
         }
     }

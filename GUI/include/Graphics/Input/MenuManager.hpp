@@ -35,6 +35,7 @@ namespace zappy::graphics {
         bool is_game_stats_display_enabled() const;
         bool are_numbers_displayed() const;
         bool is_camera_locked() const;
+        bool are_trees_enabled() const;
         
         void toggle_menu();
         
