@@ -3,6 +3,7 @@
 #include "Commands/Map/TileContentCommand.hpp"
 #include "Commands/Map/MapContentCommand.hpp"
 #include "Commands/Game/PlayerNewCommand.hpp"
+#include "Commands/Game/PlayerPositionCommand.hpp"
 #include "Commands/Game/EggNewCommand.hpp"
 #include "Commands/Game/PlayerDeathCommand.hpp"
 #include "Commands/Game/EggDeathCommand.hpp"
@@ -19,6 +20,7 @@ namespace zappy::commands {
         command_creators_["bct"] = [this](const auto& tokens) { return create_bct_command(tokens); };
         command_creators_["mct"] = [this](const auto& tokens) { return create_mct_command(tokens); };
         command_creators_["pnw"] = [this](const auto& tokens) { return create_pnw_command(tokens); };
+        command_creators_["ppo"] = [this](const auto& tokens) { return create_ppo_command(tokens); };
         command_creators_["enw"] = [this](const auto& tokens) { return create_enw_command(tokens); };
         command_creators_["pdi"] = [this](const auto& tokens) { return create_pdi_command(tokens); };
         command_creators_["edi"] = [this](const auto& tokens) { return create_edi_command(tokens); };
@@ -117,6 +119,22 @@ namespace zappy::commands {
                 return std::make_unique<PlayerNewCommand>(id, x, y, orientation, level, team);
             } catch (const std::exception& e) {
                 std::cerr << "Error parsing pnw command: " << e.what() << std::endl;
+            }
+        }
+        return nullptr;
+    }
+
+    std::unique_ptr<interfaces::ICommand> CommandFactory::create_ppo_command(const std::vector<std::string>& tokens) {
+        if (tokens.size() >= 5) {
+            try {
+                auto id = static_cast<core::PlayerId>(std::stoul(tokens[1].substr(1)));
+                int x = std::stoi(tokens[2]);
+                int y = std::stoi(tokens[3]);
+                auto orientation = static_cast<core::Direction>(std::stoi(tokens[4]));
+                
+                return std::make_unique<PlayerPositionCommand>(id, x, y, orientation);
+            } catch (const std::exception& e) {
+                std::cerr << "Error parsing ppo command: " << e.what() << std::endl;
             }
         }
         return nullptr;
