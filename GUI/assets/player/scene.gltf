@@ -1,807 +1,739 @@
 {
   "accessors": [
     {
-      "bufferView": 1,
+      "bufferView": 2,
       "componentType": 5126,
-      "count": 25,
+      "count": 2333,
       "max": [
-        1.4972259998321533,
-        1.3296265602111816,
-        1.0653176307678223
+        4.978944778442383,
+        12.869129180908203,
+        5.48451042175293
       ],
       "min": [
-        -1.4972259998321533,
-        -1.4209307432174683,
-        -0.515364408493042
+        -5.0334320068359375,
+        -0.0012526512145996094,
+        -6.096513748168945
       ],
       "type": "VEC3"
     },
     {
-      "bufferView": 1,
-      "byteOffset": 300,
+      "bufferView": 2,
+      "byteOffset": 27996,
       "componentType": 5126,
-      "count": 25,
-      "max": [
-        0.9966492652893066,
-        0.9938961863517761,
-        0.9999992847442627
-      ],
-      "min": [
-        -0.9966492652893066,
-        -0.9952237010002136,
-        -0.4667311906814575
-      ],
+      "count": 2333,
       "type": "VEC3"
+    },
+    {
+      "bufferView": 1,
+      "componentType": 5126,
+      "count": 2333,
+      "type": "VEC2"
     },
     {
       "bufferView": 0,
+      "componentType": 5125,
+      "count": 6618,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 2,
+      "byteOffset": 55992,
+      "componentType": 5126,
+      "count": 482,
+      "max": [
+        3.4009194374084473,
+        10.901067733764648,
+        5.849555969238281
+      ],
+      "min": [
+        -3.438873529434204,
+        -0.0012526512145996094,
+        2.0496275424957275
+      ],
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 2,
+      "byteOffset": 61776,
+      "componentType": 5126,
+      "count": 482,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 1,
+      "byteOffset": 18664,
+      "componentType": 5126,
+      "count": 482,
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 0,
+      "byteOffset": 26472,
+      "componentType": 5125,
+      "count": 1134,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 2,
+      "byteOffset": 67560,
+      "componentType": 5126,
+      "count": 62,
+      "max": [
+        0.7451909780502319,
+        9.025491714477539,
+        6.150196552276611
+      ],
+      "min": [
+        -0.6286447644233704,
+        8.03888988494873,
+        5.400827884674072
+      ],
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 2,
+      "byteOffset": 68304,
+      "componentType": 5126,
+      "count": 62,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 1,
+      "byteOffset": 22520,
+      "componentType": 5126,
+      "count": 62,
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 0,
+      "byteOffset": 31008,
       "componentType": 5125,
       "count": 120,
       "type": "SCALAR"
     },
     {
-      "bufferView": 1,
-      "byteOffset": 600,
+      "bufferView": 2,
+      "byteOffset": 69048,
       "componentType": 5126,
-      "count": 80,
+      "count": 30,
       "max": [
-        0.31486737728118896,
-        0.06580303609371185,
-        0.02028832584619522
+        1.6381028890609741,
+        12.656246185302734,
+        2.7496426105499268
       ],
       "min": [
-        -0.31486737728118896,
-        0.02049466222524643,
-        -0.05586039274930954
+        -1.6381028890609741,
+        11.215021133422852,
+        2.3927114009857178
       ],
       "type": "VEC3"
     },
     {
-      "bufferView": 1,
-      "byteOffset": 1560,
+      "bufferView": 2,
+      "byteOffset": 69408,
       "componentType": 5126,
-      "count": 80,
-      "max": [
-        0.9857466816902161,
-        0.9960768818855286,
-        0.6820638179779053
-      ],
-      "min": [
-        -0.9857466816902161,
-        -0.9877417087554932,
-        -0.6616045236587524
-      ],
+      "count": 30,
       "type": "VEC3"
+    },
+    {
+      "bufferView": 1,
+      "byteOffset": 23016,
+      "componentType": 5126,
+      "count": 30,
+      "type": "VEC2"
     },
     {
       "bufferView": 0,
-      "byteOffset": 480,
-      "componentType": 5125,
-      "count": 240,
-      "type": "SCALAR"
-    },
-    {
-      "bufferView": 1,
-      "byteOffset": 2520,
-      "componentType": 5126,
-      "count": 64,
-      "max": [
-        0.17244796454906464,
-        0.26909059286117554,
-        0.2774527668952942
-      ],
-      "min": [
-        -0.1740240454673767,
-        -0.2464955747127533,
-        -0.1394457072019577
-      ],
-      "type": "VEC3"
-    },
-    {
-      "bufferView": 1,
-      "byteOffset": 3288,
-      "componentType": 5126,
-      "count": 64,
-      "max": [
-        0.4065077602863312,
-        0.9829761981964111,
-        0.9755690097808838
-      ],
-      "min": [
-        -0.3921569287776947,
-        -0.9591290354728699,
-        -0.21699318289756775
-      ],
-      "type": "VEC3"
-    },
-    {
-      "bufferView": 0,
-      "byteOffset": 1440,
+      "byteOffset": 31488,
       "componentType": 5125,
       "count": 96,
       "type": "SCALAR"
     },
     {
-      "bufferView": 1,
-      "byteOffset": 4056,
+      "bufferView": 2,
+      "byteOffset": 69768,
       "componentType": 5126,
-      "count": 59,
+      "count": 68,
       "max": [
-        1.1392226219177246,
-        0.9824678897857666,
-        1.2299282550811768
+        0.7735283970832825,
+        7.62716007232666,
+        5.59286642074585
       ],
       "min": [
-        -1.1392226219177246,
-        -1.3195070028305054,
-        -1.1807831525802612
+        -0.7894896268844604,
+        7.042340278625488,
+        4.8874125480651855
       ],
       "type": "VEC3"
     },
     {
-      "bufferView": 1,
-      "byteOffset": 4764,
+      "bufferView": 2,
+      "byteOffset": 70584,
       "componentType": 5126,
-      "count": 59,
-      "max": [
-        0.9858025908470154,
-        0.9997352361679077,
-        0.9999279975891113
-      ],
-      "min": [
-        -0.9858025908470154,
-        -0.9999620914459229,
-        -0.9998303651809692
-      ],
+      "count": 68,
       "type": "VEC3"
+    },
+    {
+      "bufferView": 1,
+      "byteOffset": 23256,
+      "componentType": 5126,
+      "count": 68,
+      "type": "VEC2"
     },
     {
       "bufferView": 0,
-      "byteOffset": 1824,
+      "byteOffset": 31872,
       "componentType": 5125,
-      "count": 270,
+      "count": 126,
       "type": "SCALAR"
     },
     {
-      "bufferView": 1,
-      "byteOffset": 5472,
+      "bufferView": 2,
+      "byteOffset": 71400,
       "componentType": 5126,
-      "count": 23,
+      "count": 51,
       "max": [
-        3.612182140350342,
-        0.4963332712650299,
-        0.7055298686027527
+        -0.8924140334129333,
+        9.952948570251465,
+        4.622429847717285
       ],
       "min": [
-        -3.612182140350342,
-        -0.9965507388114929,
-        -0.6588054895401001
+        -1.4759057760238647,
+        9.238308906555176,
+        4.420319557189941
       ],
       "type": "VEC3"
     },
     {
-      "bufferView": 1,
-      "byteOffset": 5748,
+      "bufferView": 2,
+      "byteOffset": 72012,
       "componentType": 5126,
-      "count": 23,
-      "max": [
-        0.42367348074913025,
-        0.4217292070388794,
-        0.801651656627655
-      ],
-      "min": [
-        -0.42367348074913025,
-        -0.7279736399650574,
-        -0.999198317527771
-      ],
+      "count": 51,
       "type": "VEC3"
+    },
+    {
+      "bufferView": 1,
+      "byteOffset": 23800,
+      "componentType": 5126,
+      "count": 51,
+      "type": "VEC2"
     },
     {
       "bufferView": 0,
-      "byteOffset": 2904,
+      "byteOffset": 32376,
       "componentType": 5125,
-      "count": 48,
+      "count": 192,
       "type": "SCALAR"
     },
     {
-      "bufferView": 1,
-      "byteOffset": 6024,
+      "bufferView": 2,
+      "byteOffset": 72624,
       "componentType": 5126,
-      "count": 50,
+      "count": 34,
       "max": [
-        0.2988957464694977,
-        0.1859445869922638,
-        0.15563209354877472
+        -0.7971377968788147,
+        10.038488388061523,
+        4.59140682220459
       ],
       "min": [
-        -0.2988957464694977,
-        -0.06922091543674469,
-        -0.02044512704014778
+        -1.539781928062439,
+        9.128924369812012,
+        4.324918746948242
       ],
       "type": "VEC3"
     },
     {
-      "bufferView": 1,
-      "byteOffset": 6624,
+      "bufferView": 2,
+      "byteOffset": 73032,
       "componentType": 5126,
-      "count": 50,
-      "max": [
-        0.9955559372901917,
-        0.7853105068206787,
-        0.9602014422416687
-      ],
-      "min": [
-        -0.9955559372901917,
-        -0.955564022064209,
-        -0.9943363070487976
-      ],
+      "count": 34,
       "type": "VEC3"
+    },
+    {
+      "bufferView": 1,
+      "byteOffset": 24208,
+      "componentType": 5126,
+      "count": 34,
+      "type": "VEC2"
     },
     {
       "bufferView": 0,
-      "byteOffset": 3096,
-      "componentType": 5125,
-      "count": 66,
-      "type": "SCALAR"
-    },
-    {
-      "bufferView": 1,
-      "byteOffset": 7224,
-      "componentType": 5126,
-      "count": 40,
-      "max": [
-        0.198081836104393,
-        0.06264173239469528,
-        0.04461425915360451
-      ],
-      "min": [
-        -0.198081836104393,
-        -0.001976747065782547,
-        -0.00607709027826786
-      ],
-      "type": "VEC3"
-    },
-    {
-      "bufferView": 1,
-      "byteOffset": 7704,
-      "componentType": 5126,
-      "count": 40,
-      "max": [
-        0.8879444599151611,
-        0.5124112367630005,
-        0.9846621751785278
-      ],
-      "min": [
-        -0.8879444599151611,
-        -0.9713754653930664,
-        -0.9960995316505432
-      ],
-      "type": "VEC3"
-    },
-    {
-      "bufferView": 0,
-      "byteOffset": 3360,
-      "componentType": 5125,
-      "count": 60,
-      "type": "SCALAR"
-    },
-    {
-      "bufferView": 1,
-      "byteOffset": 8184,
-      "componentType": 5126,
-      "count": 40,
-      "max": [
-        0.1584235429763794,
-        0.09836038947105408,
-        0.0022967085242271423
-      ],
-      "min": [
-        -0.1584235429763794,
-        0.037627920508384705,
-        -0.06315121054649353
-      ],
-      "type": "VEC3"
-    },
-    {
-      "bufferView": 1,
-      "byteOffset": 8664,
-      "componentType": 5126,
-      "count": 40,
-      "max": [
-        0.9372060894966125,
-        0.0756087526679039,
-        0.6208208203315735
-      ],
-      "min": [
-        -0.9372060894966125,
-        -0.8435900807380676,
-        -0.9905614852905273
-      ],
-      "type": "VEC3"
-    },
-    {
-      "bufferView": 0,
-      "byteOffset": 3600,
-      "componentType": 5125,
-      "count": 60,
-      "type": "SCALAR"
-    },
-    {
-      "bufferView": 1,
-      "byteOffset": 9144,
-      "componentType": 5126,
-      "count": 67,
-      "max": [
-        0.6795989871025085,
-        1.1166845560073853,
-        3.2412872314453125
-      ],
-      "min": [
-        -0.7791378498077393,
-        -0.8157076239585876,
-        -1.2270489931106567
-      ],
-      "type": "VEC3"
-    },
-    {
-      "bufferView": 1,
-      "byteOffset": 9948,
-      "componentType": 5126,
-      "count": 67,
-      "max": [
-        0.999512255191803,
-        0.9437815546989441,
-        0.804340660572052
-      ],
-      "min": [
-        -0.998792290687561,
-        -0.9540849328041077,
-        -0.9677072167396545
-      ],
-      "type": "VEC3"
-    },
-    {
-      "bufferView": 0,
-      "byteOffset": 3840,
-      "componentType": 5125,
-      "count": 144,
-      "type": "SCALAR"
-    },
-    {
-      "bufferView": 1,
-      "byteOffset": 10752,
-      "componentType": 5126,
-      "count": 64,
-      "max": [
-        4.311642169952393,
-        1.5193055868148804,
-        -0.720501184463501
-      ],
-      "min": [
-        -4.311642169952393,
-        -1.5193055868148804,
-        -2.899183511734009
-      ],
-      "type": "VEC3"
-    },
-    {
-      "bufferView": 1,
-      "byteOffset": 11520,
-      "componentType": 5126,
-      "count": 64,
-      "max": [
-        0.9809622764587402,
-        0.9809622168540955,
-        -0.19419868290424347
-      ],
-      "min": [
-        -0.9809622764587402,
-        -0.9809622168540955,
-        -0.19419921934604645
-      ],
-      "type": "VEC3"
-    },
-    {
-      "bufferView": 0,
-      "byteOffset": 4416,
+      "byteOffset": 33144,
       "componentType": 5125,
       "count": 96,
       "type": "SCALAR"
     },
     {
-      "bufferView": 1,
-      "byteOffset": 12288,
+      "bufferView": 2,
+      "byteOffset": 73440,
       "componentType": 5126,
-      "count": 108,
+      "count": 253,
       "max": [
-        2.560189723968506,
-        2.0279369354248047,
-        5.996088981628418
+        -0.5395246148109436,
+        10.165420532226563,
+        4.622429847717285
       ],
       "min": [
-        -2.560189723968506,
-        -0.8993297815322876,
-        3.351461410522461
+        -1.6188595294952393,
+        8.866413116455078,
+        3.425628662109375
       ],
       "type": "VEC3"
     },
     {
-      "bufferView": 1,
-      "byteOffset": 13584,
+      "bufferView": 2,
+      "byteOffset": 76476,
       "componentType": 5126,
-      "count": 108,
-      "max": [
-        0.98222815990448,
-        0.9881714582443237,
-        1.0
-      ],
-      "min": [
-        -0.98222815990448,
-        -0.996441125869751,
-        -1.0
-      ],
+      "count": 253,
       "type": "VEC3"
+    },
+    {
+      "bufferView": 1,
+      "byteOffset": 24480,
+      "componentType": 5126,
+      "count": 253,
+      "type": "VEC2"
     },
     {
       "bufferView": 0,
-      "byteOffset": 4800,
+      "byteOffset": 33528,
       "componentType": 5125,
-      "count": 168,
+      "count": 1152,
       "type": "SCALAR"
     },
     {
-      "bufferView": 1,
-      "byteOffset": 14880,
+      "bufferView": 2,
+      "byteOffset": 79512,
       "componentType": 5126,
-      "count": 392,
+      "count": 51,
       "max": [
-        0.5013896226882935,
-        0.09074288606643677,
-        0.2004411816596985
+        1.4902300834655762,
+        9.951826095581055,
+        4.618844985961914
       ],
       "min": [
-        -0.5013896226882935,
-        -0.2497468888759613,
-        -0.2781682014465332
+        0.9149548411369324,
+        9.23718547821045,
+        4.401853561401367
       ],
       "type": "VEC3"
     },
     {
-      "bufferView": 1,
-      "byteOffset": 19584,
+      "bufferView": 2,
+      "byteOffset": 80124,
       "componentType": 5126,
-      "count": 392,
-      "max": [
-        0.9970583915710449,
-        0.9872387647628784,
-        0.9944507479667664
-      ],
-      "min": [
-        -0.9970583915710449,
-        -0.989295482635498,
-        -0.9933965802192688
-      ],
+      "count": 51,
       "type": "VEC3"
+    },
+    {
+      "bufferView": 1,
+      "byteOffset": 26504,
+      "componentType": 5126,
+      "count": 51,
+      "type": "VEC2"
     },
     {
       "bufferView": 0,
-      "byteOffset": 5472,
+      "byteOffset": 38136,
       "componentType": 5125,
-      "count": 840,
+      "count": 192,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 2,
+      "byteOffset": 80736,
+      "componentType": 5126,
+      "count": 34,
+      "max": [
+        1.5487933158874512,
+        10.037532806396484,
+        4.596302509307861
+      ],
+      "min": [
+        0.8166068196296692,
+        9.127968788146973,
+        4.304281711578369
+      ],
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 2,
+      "byteOffset": 81144,
+      "componentType": 5126,
+      "count": 34,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 1,
+      "byteOffset": 26912,
+      "componentType": 5126,
+      "count": 34,
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 0,
+      "byteOffset": 38904,
+      "componentType": 5125,
+      "count": 96,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 2,
+      "byteOffset": 81552,
+      "componentType": 5126,
+      "count": 253,
+      "max": [
+        1.6091312170028687,
+        10.165157318115234,
+        4.618528366088867
+      ],
+      "min": [
+        0.530059278011322,
+        8.866676330566406,
+        3.429213762283325
+      ],
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 2,
+      "byteOffset": 84588,
+      "componentType": 5126,
+      "count": 253,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 1,
+      "byteOffset": 27184,
+      "componentType": 5126,
+      "count": 253,
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 0,
+      "byteOffset": 39288,
+      "componentType": 5125,
+      "count": 1152,
       "type": "SCALAR"
     }
   ],
   "asset": {
-    "extras": {
-      "author": "Robert.Fraser (https://sketchfab.com/Robert.Fraser)",
-      "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
-      "source": "https://sketchfab.com/3d-models/trolling-around-stumpy-f140a3e939564836b99de4f4bec207c9",
-      "title": "Trolling Around - Stumpy"
-    },
-    "generator": "Sketchfab-12.66.0",
+    "generator": "fab-model-conversion",
     "version": "2.0"
   },
   "bufferViews": [
     {
       "buffer": 0,
-      "byteLength": 8832,
-      "name": "floatBufferViews",
+      "byteLength": 43896,
       "target": 34963
     },
     {
       "buffer": 0,
-      "byteLength": 24288,
-      "byteOffset": 8832,
+      "byteLength": 29208,
+      "byteOffset": 43896,
+      "byteStride": 8,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteLength": 87624,
+      "byteOffset": 73104,
       "byteStride": 12,
-      "name": "floatBufferViews",
       "target": 34962
     }
   ],
   "buffers": [
     {
-      "byteLength": 33120,
+      "byteLength": 160728,
       "uri": "scene.bin"
     }
+  ],
+  "extensionsUsed": [
+    "KHR_materials_specular"
   ],
   "materials": [
     {
       "doubleSided": true,
-      "name": "Troll_Skin",
+      "extensions": {
+        "KHR_materials_specular": {
+          "specularFactor": 0.2544769660250393
+        }
+      },
+      "name": "pifu",
       "pbrMetallicRoughness": {
         "baseColorFactor": [
-          0.5583403896342679,
-          0.7156935005064807,
-          0.24228112246555475,
+          0.21106000116120935,
+          0.11315853423762741,
+          0.0838039726437307,
           1.0
         ],
         "metallicFactor": 0.0,
-        "roughnessFactor": 0.9577051495
+        "roughnessFactor": 0.778669039753264
       }
     },
     {
       "doubleSided": true,
-      "name": "Gold",
+      "extensions": {
+        "KHR_materials_specular": {
+          "specularFactor": 0.29104850605258986
+        }
+      },
+      "name": "pifubai",
       "pbrMetallicRoughness": {
         "baseColorFactor": [
-          1.0,
-          0.8796223968878315,
-          0.003035269835488373,
+          0.715855893155135,
+          0.5153503899157768,
+          0.39376518970425267,
           1.0
         ],
         "metallicFactor": 0.0,
-        "roughnessFactor": 0.9577051495
+        "roughnessFactor": 0.7603832697394887
       }
     },
     {
       "doubleSided": true,
-      "name": "Dark_Clothes",
+      "extensions": {
+        "KHR_materials_specular": {
+          "specularFactor": 0.32152478940888196
+        }
+      },
+      "name": "bizi",
       "pbrMetallicRoughness": {
         "baseColorFactor": [
-          0.0024282158683907,
-          0.0024282158683907,
-          0.0024282158683907,
+          0.06725368186183119,
+          0.04382417921289889,
+          0.043947161819628454,
           1.0
         ],
         "metallicFactor": 0.0,
-        "roughnessFactor": 0.9577051495
+        "roughnessFactor": 0.7238117297119381
       }
     },
     {
       "doubleSided": true,
-      "name": "Dark_Hair_Dark_Hat",
+      "extensions": {
+        "KHR_materials_specular": {
+          "specularFactor": 0.30933427606636515
+        }
+      },
+      "name": "ermao",
       "pbrMetallicRoughness": {
         "baseColorFactor": [
-          0.021219010376003555,
-          0.021219010376003555,
-          0.021219010376003555,
+          0.7132800065338417,
+          0.5241239367680276,
+          0.44976802166443486,
           1.0
         ],
         "metallicFactor": 0.0,
-        "roughnessFactor": 0.9577051495
+        "roughnessFactor": 0.6
       }
     },
     {
       "doubleSided": true,
-      "name": "Black_Clothes_Dragon_Mouth",
+      "name": "yaci",
       "pbrMetallicRoughness": {
-        "baseColorFactor": [
-          0.0024282158683907,
-          0.0024282158683907,
-          0.0024282158683907,
-          1.0
-        ],
         "metallicFactor": 0.0,
-        "roughnessFactor": 0.9577051495
+        "roughnessFactor": 0.7360022430544549
       }
     },
     {
       "doubleSided": true,
-      "name": "Cream_Clothes.001",
+      "name": "yanhei",
       "pbrMetallicRoughness": {
         "baseColorFactor": [
-          0.768151147247507,
-          0.6375968739940326,
-          0.5271151257058131,
+          0.05729783433459911,
+          0.04593670911912277,
+          0.04593670911912277,
           1.0
         ],
         "metallicFactor": 0.0,
-        "roughnessFactor": 0.9577051495
+        "roughnessFactor": 0.6
       }
     },
     {
       "doubleSided": true,
-      "name": "Dark_Blue_Clothes",
+      "name": "yanhui",
       "pbrMetallicRoughness": {
         "baseColorFactor": [
-          0.019382360956935723,
-          0.019382360956935723,
-          0.019382360956935723,
+          0.2171914162190659,
+          0.15300828847692122,
+          0.2527695292606712,
           1.0
         ],
         "metallicFactor": 0.0,
-        "roughnessFactor": 0.9577051495
+        "roughnessFactor": 0.6
       }
     },
     {
       "doubleSided": true,
-      "name": "Brown_Clothes",
+      "name": "yanbai",
       "pbrMetallicRoughness": {
-        "baseColorFactor": [
-          0.1946178304415757,
-          0.14702726649759498,
-          0.11443537382697373,
-          1.0
-        ],
         "metallicFactor": 0.0,
-        "roughnessFactor": 0.9577051495
+        "roughnessFactor": 0.6
       }
     }
   ],
   "meshes": [
     {
-      "name": "Troll Body.001_Troll Skin_0",
+      "name": "Body_pifu_0",
       "primitives": [
         {
           "attributes": {
             "NORMAL": 1,
-            "POSITION": 0
+            "POSITION": 0,
+            "TEXCOORD_0": 2
           },
-          "indices": 2,
+          "indices": 3,
           "material": 0,
           "mode": 4
         }
       ]
     },
     {
-      "name": "Torus_Gold_0",
+      "name": "Body_pifubai_0",
       "primitives": [
         {
           "attributes": {
-            "NORMAL": 4,
-            "POSITION": 3
+            "NORMAL": 5,
+            "POSITION": 4,
+            "TEXCOORD_0": 6
           },
-          "indices": 5,
+          "indices": 7,
           "material": 1,
           "mode": 4
         }
       ]
     },
     {
-      "name": "Troll Strap_Dark Clothes_0",
+      "name": "Body_bizi_0",
       "primitives": [
         {
           "attributes": {
-            "NORMAL": 7,
-            "POSITION": 6
+            "NORMAL": 9,
+            "POSITION": 8,
+            "TEXCOORD_0": 10
           },
-          "indices": 8,
+          "indices": 11,
           "material": 2,
           "mode": 4
         }
       ]
     },
     {
-      "name": "Troll Head.001_Troll Skin_0",
-      "primitives": [
-        {
-          "attributes": {
-            "NORMAL": 10,
-            "POSITION": 9
-          },
-          "indices": 11,
-          "material": 0,
-          "mode": 4
-        }
-      ]
-    },
-    {
-      "name": "Troll Nose.001_Troll Skin_0",
+      "name": "Body_ermao_0",
       "primitives": [
         {
           "attributes": {
             "NORMAL": 13,
-            "POSITION": 12
+            "POSITION": 12,
+            "TEXCOORD_0": 14
           },
-          "indices": 14,
-          "material": 0,
-          "mode": 4
-        }
-      ]
-    },
-    {
-      "name": "Troll Ear.001_Troll Skin_0",
-      "primitives": [
-        {
-          "attributes": {
-            "NORMAL": 16,
-            "POSITION": 15
-          },
-          "indices": 17,
-          "material": 0,
-          "mode": 4
-        }
-      ]
-    },
-    {
-      "name": "Troll Eyebrow.001_Dark Hair, Dark Hat_0",
-      "primitives": [
-        {
-          "attributes": {
-            "NORMAL": 19,
-            "POSITION": 18
-          },
-          "indices": 20,
+          "indices": 15,
           "material": 3,
           "mode": 4
         }
       ]
     },
     {
-      "name": "Troll Eye.001_Black Clothes, Dragon Mouth_0",
+      "name": "Body_yaci_0",
       "primitives": [
         {
           "attributes": {
-            "NORMAL": 22,
-            "POSITION": 21
+            "NORMAL": 17,
+            "POSITION": 16,
+            "TEXCOORD_0": 18
           },
-          "indices": 23,
+          "indices": 19,
           "material": 4,
           "mode": 4
         }
       ]
     },
     {
-      "name": "Troll Pants.001_Cream Clothes.001_0",
+      "name": "Eyes1_yanhei_0",
       "primitives": [
         {
           "attributes": {
-            "NORMAL": 25,
-            "POSITION": 24
+            "NORMAL": 21,
+            "POSITION": 20,
+            "TEXCOORD_0": 22
           },
-          "indices": 26,
+          "indices": 23,
           "material": 5,
           "mode": 4
         }
       ]
     },
     {
-      "name": "Troll Legs.001_Dark Blue Clothes_0",
+      "name": "Eyes1_yanhui_0",
       "primitives": [
         {
           "attributes": {
-            "NORMAL": 28,
-            "POSITION": 27
+            "NORMAL": 25,
+            "POSITION": 24,
+            "TEXCOORD_0": 26
           },
-          "indices": 29,
+          "indices": 27,
           "material": 6,
           "mode": 4
         }
       ]
     },
     {
-      "name": "Troll Shoes.001_Brown Clothes_0",
+      "name": "Eyes1_yanbai_0",
       "primitives": [
         {
           "attributes": {
-            "NORMAL": 31,
-            "POSITION": 30
+            "NORMAL": 29,
+            "POSITION": 28,
+            "TEXCOORD_0": 30
           },
-          "indices": 32,
+          "indices": 31,
           "material": 7,
           "mode": 4
         }
       ]
     },
     {
-      "name": "Troll Arms Simple.001_Troll Skin_0",
+      "name": "Eyes2_yanhei_0",
       "primitives": [
         {
           "attributes": {
-            "NORMAL": 34,
-            "POSITION": 33
+            "NORMAL": 33,
+            "POSITION": 32,
+            "TEXCOORD_0": 34
           },
           "indices": 35,
-          "material": 0,
+          "material": 5,
+          "mode": 4
+        }
+      ]
+    },
+    {
+      "name": "Eyes2_yanhui_0",
+      "primitives": [
+        {
+          "attributes": {
+            "NORMAL": 37,
+            "POSITION": 36,
+            "TEXCOORD_0": 38
+          },
+          "indices": 39,
+          "material": 6,
+          "mode": 4
+        }
+      ]
+    },
+    {
+      "name": "Eyes2_yanbai_0",
+      "primitives": [
+        {
+          "attributes": {
+            "NORMAL": 41,
+            "POSITION": 40,
+            "TEXCOORD_0": 42
+          },
+          "indices": 43,
+          "material": 7,
           "mode": 4
         }
       ]
@@ -830,23 +762,23 @@
         0.0,
         1.0
       ],
-      "name": "Sketchfab_model"
+      "name": "FAB converted model"
     },
     {
       "children": [
         2
       ],
       "matrix": [
-        1.0,
+        0.009999999776482582,
         0.0,
         0.0,
         0.0,
         0.0,
         0.0,
-        1.0,
+        0.009999999776482582,
         0.0,
         0.0,
-        -1.0,
+        -0.009999999776482582,
         0.0,
         0.0,
         0.0,
@@ -854,11 +786,13 @@
         0.0,
         1.0
       ],
-      "name": "c33c7964b5b1402281fb3a7922482475.fbx"
+      "name": "Chipmunk_LowPoly.fbx"
     },
     {
       "children": [
-        3
+        3,
+        9,
+        13
       ],
       "name": "RootNode"
     },
@@ -866,354 +800,77 @@
       "children": [
         4,
         5,
+        6,
         7,
-        9,
-        11,
-        13,
-        15,
-        17,
-        19,
-        21,
-        23,
-        25
+        8
       ],
-      "matrix": [
-        18.716089248657227,
-        0.0,
-        0.0,
-        0.0,
-        -0.0,
-        -3.049237975949387e-06,
-        -18.716089248656978,
-        0.0,
-        0.0,
-        26.04428863525356,
-        -4.24315319873252e-06,
-        0.0,
-        -95.31428527832031,
-        68.18340301513672,
-        -1668.941162109375,
-        1.0
-      ],
-      "name": "Troll Body.001"
+      "name": "Body"
     },
     {
       "mesh": 0,
-      "name": "Troll Body.001_Troll Skin_0"
-    },
-    {
-      "children": [
-        6
-      ],
-      "matrix": [
-        5.342996120450207,
-        5.3448353999542235e-06,
-        4.161432189477843e-08,
-        0.0,
-        -5.3448358768975e-06,
-        5.342996597287366,
-        -7.450601517002215e-09,
-        0.0,
-        -2.9905119629703785e-08,
-        5.354162096948376e-09,
-        3.839613437652588,
-        0.0,
-        9.5367431640625e-07,
-        0.0,
-        1.896674394607544,
-        1.0
-      ],
-      "name": "Torus"
+      "name": "Body_pifu_0"
     },
     {
       "mesh": 1,
-      "name": "Torus_Gold_0"
-    },
-    {
-      "children": [
-        8
-      ],
-      "matrix": [
-        5.342996120450207,
-        5.3448353999542235e-06,
-        4.161432189477843e-08,
-        0.0,
-        -5.3448358768975e-06,
-        5.342996597287366,
-        -7.450601517002215e-09,
-        0.0,
-        -2.9905119629703785e-08,
-        5.354162096948376e-09,
-        3.839613437652588,
-        0.0,
-        0.0,
-        7.62939453125e-06,
-        -4.440892098500626e-16,
-        1.0
-      ],
-      "name": "Troll Strap"
+      "name": "Body_pifubai_0"
     },
     {
       "mesh": 2,
-      "name": "Troll Strap_Dark Clothes_0"
-    },
-    {
-      "children": [
-        10
-      ],
-      "matrix": [
-        1.2439476251595982,
-        1.2409066576143225e-06,
-        9.688580626494228e-09,
-        0.0,
-        -1.2524485881824352e-06,
-        1.2555178403848122,
-        1.7507611735225942e-09,
-        0.0,
-        -7.035646362247938e-09,
-        -1.2596574382388687e-09,
-        0.9033291339874268,
-        0.0,
-        4.76837158203125e-07,
-        0.0,
-        1.8966758251190186,
-        1.0
-      ],
-      "name": "Troll Head.001"
+      "name": "Body_bizi_0"
     },
     {
       "mesh": 3,
-      "name": "Troll Head.001_Troll Skin_0"
-    },
-    {
-      "children": [
-        12
-      ],
-      "matrix": [
-        0.12317568808787802,
-        1.2296787651270083e-07,
-        1.4175659318511855e-08,
-        0.0,
-        -6.551148901957603e-07,
-        0.6400663411366849,
-        0.14014364587973746,
-        0.0,
-        4.639884040196501e-08,
-        -0.09815802252000924,
-        0.44830891856160077,
-        0.0,
-        4.76837158203125e-07,
-        -1.5893936157226563,
-        1.8677089214324951,
-        1.0
-      ],
-      "name": "Troll Nose.001"
+      "name": "Body_ermao_0"
     },
     {
       "mesh": 4,
-      "name": "Troll Nose.001_Troll Skin_0"
+      "name": "Body_yaci_0"
     },
     {
       "children": [
-        14
+        10,
+        11,
+        12
       ],
-      "matrix": [
-        5.3429961204502225,
-        5.329934575520033e-06,
-        4.161433138584614e-08,
-        0.0,
-        -5.329935051249538e-06,
-        5.342996597287381,
-        7.450559993577424e-09,
-        0.0,
-        -2.8163602306018838e-08,
-        -5.042392597038086e-09,
-        3.6160149574279785,
-        0.0,
-        4.76837158203125e-07,
-        -1.52587890625e-05,
-        1.8966753482818604,
-        1.0
-      ],
-      "name": "Troll Ear.001"
+      "name": "Eyes1"
     },
     {
       "mesh": 5,
-      "name": "Troll Ear.001_Troll Skin_0"
-    },
-    {
-      "children": [
-        16
-      ],
-      "matrix": [
-        5.3429961204502225,
-        5.329934575520033e-06,
-        4.161433138584614e-08,
-        0.0,
-        -5.329935051249538e-06,
-        5.342996597287381,
-        7.450559993577424e-09,
-        0.0,
-        -2.8163602306018838e-08,
-        -5.042392597038086e-09,
-        3.6160149574279785,
-        0.0,
-        -4.76837158203125e-07,
-        -1.65667724609375,
-        2.1790549755096436,
-        1.0
-      ],
-      "name": "Troll Eyebrow.001"
+      "name": "Eyes1_yanhei_0"
     },
     {
       "mesh": 6,
-      "name": "Troll Eyebrow.001_Dark Hair, Dark Hat_0"
-    },
-    {
-      "children": [
-        18
-      ],
-      "matrix": [
-        5.3429961204502225,
-        5.329934575520033e-06,
-        4.161433138584614e-08,
-        0.0,
-        -5.329935051249538e-06,
-        5.342996597287381,
-        7.450559993577424e-09,
-        0.0,
-        -2.8163602306018838e-08,
-        -5.042392597038086e-09,
-        3.6160149574279785,
-        0.0,
-        2.384185791015625e-06,
-        -1.65667724609375,
-        2.1790530681610107,
-        1.0
-      ],
-      "name": "Troll Eye.001"
+      "name": "Eyes1_yanhui_0"
     },
     {
       "mesh": 7,
-      "name": "Troll Eye.001_Black Clothes, Dragon Mouth_0"
+      "name": "Eyes1_yanbai_0"
     },
     {
       "children": [
-        20
+        14,
+        15,
+        16
       ],
-      "matrix": [
-        2.1433792629079873,
-        -0.45172356742657194,
-        -0.026208771514476658,
-        0.0,
-        0.32265385051913936,
-        1.52949911377895,
-        0.025135716405690022,
-        0.0,
-        0.002261304558588631,
-        -0.004905733633172444,
-        0.26948492384384004,
-        0.0,
-        0.06953239440917969,
-        -0.058685302734375,
-        -1.1733951568603516,
-        1.0
-      ],
-      "name": "Troll Pants.001"
+      "name": "Eyes2"
     },
     {
       "mesh": 8,
-      "name": "Troll Pants.001_Cream Clothes.001_0"
-    },
-    {
-      "children": [
-        22
-      ],
-      "matrix": [
-        0.20758327841748397,
-        2.0707581813552183e-07,
-        1.6167781416052445e-09,
-        0.0,
-        -2.0707583300250997e-07,
-        0.20758329331864517,
-        2.894652147417577e-10,
-        0.0,
-        -3.3837320865341214e-09,
-        -6.058210906289604e-10,
-        0.4344481825828552,
-        0.0,
-        4.76837158203125e-07,
-        0.0,
-        -0.8321678638458252,
-        1.0
-      ],
-      "name": "Troll Legs.001"
+      "name": "Eyes2_yanhei_0"
     },
     {
       "mesh": 9,
-      "name": "Troll Legs.001_Dark Blue Clothes_0"
-    },
-    {
-      "children": [
-        24
-      ],
-      "matrix": [
-        -0.426760375499513,
-        -4.257171610806713e-07,
-        -3.3238560001226805e-09,
-        -0.0,
-        4.2571722054424763e-07,
-        -0.4267604351041578,
-        -5.950975100924268e-10,
-        -0.0,
-        2.249507739021307e-09,
-        4.027502891996327e-10,
-        -0.2888214588165283,
-        -0.0,
-        4.76837158203125e-07,
-        7.62939453125e-06,
-        -0.8321676254272461,
-        1.0
-      ],
-      "name": "Troll Shoes.001"
+      "name": "Eyes2_yanhui_0"
     },
     {
       "mesh": 10,
-      "name": "Troll Shoes.001_Brown Clothes_0"
-    },
-    {
-      "children": [
-        26
-      ],
-      "matrix": [
-        5.3429961204502225,
-        5.329934575520033e-06,
-        4.161433138584614e-08,
-        0.0,
-        -5.329935051249538e-06,
-        5.342996597287381,
-        7.450559993577424e-09,
-        0.0,
-        -2.8163602306018838e-08,
-        -5.042392597038086e-09,
-        3.6160149574279785,
-        0.0,
-        4.76837158203125e-07,
-        0.04095458984375,
-        0.19712018966674805,
-        1.0
-      ],
-      "name": "Troll Arms Simple.001"
-    },
-    {
-      "mesh": 11,
-      "name": "Troll Arms Simple.001_Troll Skin_0"
+      "name": "Eyes2_yanbai_0"
     }
   ],
   "scene": 0,
   "scenes": [
     {
-      "name": "Sketchfab_Scene",
+      "name": "FAB converted",
       "nodes": [
         0
       ]

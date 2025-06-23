@@ -65,6 +65,10 @@ namespace zappy::game {
         return std::nullopt;
     }
     
+    const std::unordered_map<core::PlayerId, interfaces::Player>& GameState::get_all_players() const {
+        return players_;
+    }
+    
     size_t GameState::get_player_count() const {
         return players_.size();
     }

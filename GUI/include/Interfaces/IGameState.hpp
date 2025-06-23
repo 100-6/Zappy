@@ -38,6 +38,7 @@ namespace zappy::interfaces {
         virtual void update_player(core::PlayerId id, const Player& player) = 0;
         virtual void remove_player(core::PlayerId id) = 0;
         virtual std::optional<Player> get_player(core::PlayerId id) const = 0;
+        virtual const std::unordered_map<core::PlayerId, Player>& get_all_players() const = 0;
         virtual size_t get_player_count() const = 0;
         virtual void set_time_unit(int time) = 0;
 

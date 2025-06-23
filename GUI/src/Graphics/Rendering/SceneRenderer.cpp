@@ -10,7 +10,7 @@
 namespace zappy::graphics {
     SceneRenderer::SceneRenderer(interfaces::IGameState* game_state) 
         : game_state_(game_state), background_loaded_(false), initialized_(false), 
-          model_loaded_(false), egg_model_loaded_(false) {
+          model_loaded_(false), egg_model_loaded_(false), player_model_loaded_(false) {
         background_texture_.id = 0;
     }
     
@@ -32,6 +32,11 @@ namespace zappy::graphics {
             UnloadModel(egg_model_);
             std::cout << "DEBUG: Modèle d'œuf libéré" << std::endl;
         }
+        if (player_model_loaded_) {
+            std::cout << "DEBUG: Libération du modèle de joueur..." << std::endl;
+            UnloadModel(player_model_);
+            std::cout << "DEBUG: Modèle de joueur libéré" << std::endl;
+        }
         std::cout << "DEBUG: SceneRenderer détruit" << std::endl;
     }
     
@@ -41,6 +46,7 @@ namespace zappy::graphics {
         load_background_texture();
         load_resource_model();
         load_egg_model();
+        load_player_model();
         initialized_ = true;
         return true;
     }
@@ -87,6 +93,31 @@ namespace zappy::graphics {
         } else {
             std::cout << "Warning: egg model not found, falling back to sphere geometry" << std::endl;
             egg_model_loaded_ = false;
+        }
+    }
+    
+    void SceneRenderer::load_player_model() {
+        if (FileExists("assets/player/scene.gltf")) {
+            player_model_ = LoadModel("assets/player/scene.gltf");
+            if (player_model_.meshCount > 0 && player_model_.meshes != nullptr) {
+                player_model_loaded_ = true;
+                std::cout << "Loaded player model from assets/player/scene.gltf" << std::endl;
+            } else {
+                std::cout << "Warning: player model loaded but invalid, falling back to cube geometry" << std::endl;
+                player_model_loaded_ = false;
+            }
+        } else if (FileExists("./assets/player/scene.gltf")) {
+            player_model_ = LoadModel("./assets/player/scene.gltf");
+            if (player_model_.meshCount > 0 && player_model_.meshes != nullptr) {
+                player_model_loaded_ = true;
+                std::cout << "Loaded player model from ./assets/player/scene.gltf" << std::endl;
+            } else {
+                std::cout << "Warning: player model loaded but invalid, falling back to cube geometry" << std::endl;
+                player_model_loaded_ = false;
+            }
+        } else {
+            std::cout << "Warning: player model not found, falling back to cube geometry" << std::endl;
+            player_model_loaded_ = false;
         }
     }
     
@@ -149,8 +180,52 @@ namespace zappy::graphics {
     }
     
     void SceneRenderer::render_players() {
+        if (!game_state_) {
+            std::cout << "DEBUG: game_state_ is null in render_players" << std::endl;
+            return;
+        }
 
+        const float player_scale = 5.0f;
+        const float player_height_offset = 0.1f;
+        
+        const auto& players = game_state_->get_all_players();
+        std::cout << "DEBUG: Number of players to render: " << players.size() << std::endl;
+        
+        for (const auto& [player_id, player] : players) {
+            std::cout << "DEBUG: Rendering player " << player_id 
+                      << " at position (" << player.position.x << ", " 
+                      << player.position.y << ", " << player.position.z 
+                      << ") team: " << player.team << std::endl;
+                      
+            Vector3 player_position = {
+                player.position.x * core::CELL_SIZE,
+                player.position.y + player_height_offset,
+                player.position.z * core::CELL_SIZE
+            };
 
+            Color player_color = WHITE;
+
+            if (player_model_loaded_ && player_model_.meshCount > 0) {
+                if (player_model_.meshes != nullptr) {
+                    std::cout << "DEBUG: Drawing 3D model for player " << player_id << std::endl;
+                    DrawModel(player_model_, player_position, player_scale, player_color);
+                } else {
+                    std::cout << "DEBUG: Model meshes null, using fallback cube for player " << player_id << std::endl;
+                    const float player_size = 0.4f;
+                    Color fallback_color = WHITE;
+                    
+                    DrawCube(player_position, player_size, player_size * 1.5f, player_size, fallback_color);
+                    DrawCubeWires(player_position, player_size, player_size * 1.5f, player_size, BLACK);
+                }
+            } else {
+                std::cout << "DEBUG: Model not loaded, using fallback cube for player " << player_id << std::endl;
+                const float player_size = 0.4f; 
+                Color fallback_color = WHITE;
+                
+                DrawCube(player_position, player_size, player_size * 1.5f, player_size, fallback_color);
+                DrawCubeWires(player_position, player_size, player_size * 1.5f, player_size, BLACK);
+            }
+        }
     }
 
     void SceneRenderer::render_eggs() {
@@ -247,4 +322,4 @@ namespace zappy::graphics {
             radius * sinf(angle)
         };
     }
-} 
+}

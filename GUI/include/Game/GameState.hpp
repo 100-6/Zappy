@@ -20,6 +20,7 @@ namespace zappy::game {
         void set_time_unit(int time) override;
 
         std::optional<interfaces::Player> get_player(core::PlayerId id) const override;
+        const std::unordered_map<core::PlayerId, interfaces::Player>& get_all_players() const override;
         size_t get_player_count() const override;
 
         void add_egg(const interfaces::Egg& egg) override;
