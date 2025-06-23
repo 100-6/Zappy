@@ -11,14 +11,21 @@
 
 static void update_pollfds_with_stdin(server_t *server, struct pollfd *pollfds)
 {
+    int i;
+
     pollfds[0].fd = STDIN_FILENO;
     pollfds[0].events = POLLIN;
     pollfds[0].revents = 0;
     pollfds[1].fd = server->socket_fd;
     pollfds[1].events = POLLIN;
     pollfds[1].revents = 0;
-    for (int i = 0; i < server->nb_clients; i++)
+    for (i = 0; i < server->nb_clients; i++)
         pollfds[i + 2] = server->clients[i]->pollfd;
+    for (i = server->nb_clients + 2; i < MAX_CLIENTS + 2; i++) {
+        pollfds[i].fd = -1;
+        pollfds[i].events = 0;
+        pollfds[i].revents = 0;
+    }
 }
 
 static bool handle_stdin_exit(void)
@@ -34,13 +41,11 @@ static bool handle_stdin_exit(void)
     return false;
 }
 
-static void handle_socket_events(server_t *server,
+static void handle_client_events(server_t *server,
     struct pollfd *pollfds, int client_count)
 {
-    if (pollfds[1].revents & POLLIN)
-        handle_new_connection(server);
     for (int i = 0; i < client_count; i++) {
-        if (pollfds[i + 2].revents & POLLIN)
+        if (server->clients[i] && pollfds[i + 2].revents & POLLIN)
             handle_client_message(server, i);
     }
 }
@@ -58,6 +63,7 @@ static bool handle_tick_if_needed(struct timeval *last_tick,
 
     gettimeofday(&now, NULL);
     if (time_diff_ms(last_tick, &now) >= tick_duration_ms) {
+        printf("Tick %d\n", server->tick);
         process_pending_connections(server);
         process_player_actions(server);
         process_player_life_consumption(server);
@@ -88,7 +94,9 @@ int run_server(server_t *server)
         handle_tick_if_needed(&last_tick, tick_duration_ms, server);
         if (pollfds[0].revents & POLLIN && handle_stdin_exit())
             break;
-        handle_socket_events(server, pollfds, server->nb_clients);
+        if (pollfds[1].revents & POLLIN)
+            handle_new_connection(server);
+        handle_client_events(server, pollfds, server->nb_clients);
     }
     cleanup_server(server);
     return 0;
