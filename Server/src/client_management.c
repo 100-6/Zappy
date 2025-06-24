@@ -38,6 +38,8 @@ static void initialize_player_from_egg(player_client_t *player, egg_t *egg,
     egg->id_player = player->base.id;
     player->ticks_since_last_life_loss = 0;
     player->next_food_consumption_tick = server->tick + 126;
+    send_gui_player_connection(server, player);
+    send_gui_player_inventory(server, player);
 }
 
 static player_client_t *create_player(server_t *server, int fd,
@@ -53,6 +55,7 @@ static player_client_t *create_player(server_t *server, int fd,
         if (node->is_available &&
             strcmp(node->team_name, server->config.teams[team_index]) == 0) {
             initialize_player_from_egg(player, node, &init, server);
+            pop_unavailable_eggs(&server->config.eggs, server);
             break;
         }
         node = node->next;
@@ -143,5 +146,4 @@ void start_game(server_t *server)
             player->is_in_egg = false;
         }
     }
-    free_eggs(&server->config.eggs, server);
 }

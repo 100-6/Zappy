@@ -16,10 +16,8 @@ int init_map_row(map_t *map, int y, int width)
     if (!map->tiles[y])
         return -1;
     for (int x = 0; x < width; x++) {
-        for (int r = 0; r < RESOURCE_TYPE_COUNT; r++) {
-            map->tiles[y][x].resources[r] =
-                get_random(MAX_RESOURCE_AMOUNT);
-        }
+        for (int r = 0; r < RESOURCE_TYPE_COUNT; r++)
+            map->tiles[y][x].resources[r] = 0;
     }
     return 0;
 }

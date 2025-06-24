@@ -180,8 +180,11 @@ bool player_can_act(player_client_t *player);
 
 egg_t *add_list_egg(egg_t *head, egg_info_t info);
 void free_eggs(egg_t **egg, server_t *server);
+void pop_unavailable_eggs(egg_t **egg_list, server_t *server);
 
 bool check_game_end(server_t *server);
 void send_game_end(server_t *server);
+
+int get_next_egg_id(void);
 
 #endif /* !SERVER_H_ */

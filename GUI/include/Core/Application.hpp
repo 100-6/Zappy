@@ -31,6 +31,6 @@ namespace zappy::core {
         
         
         std::chrono::steady_clock::time_point last_map_request_;
-        static constexpr std::chrono::seconds MAP_REFRESH_INTERVAL{5};
+        static constexpr std::chrono::seconds MAP_REFRESH_INTERVAL{10};
     };
 }

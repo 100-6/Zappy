@@ -14,8 +14,9 @@ namespace zappy::commands {
             interfaces::Player updated_player = player_opt.value();
             updated_player.level = level_;
             
-            std::cout << "DEBUG: Updating player " << player_id_ 
-                      << " level to " << level_ << std::endl;
+            // Debug output commented for performance
+            // std::cout << "DEBUG: Updating player " << player_id_ 
+            //           << " level to " << level_ << std::endl;
             
             game_state.update_player(player_id_, updated_player);
         } else {

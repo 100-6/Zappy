@@ -7,6 +7,7 @@
 
 #include "server.h"
 #include "tool.h"
+#include "resource_spawn.h"
 
 static int create_socket(void)
 {
@@ -51,19 +52,17 @@ static int start_listening(int fd)
 
 static void init_eggs(server_t *server)
 {
-    static int id_eggs = 1;
     egg_info_t info;
 
     server->config.eggs = NULL;
     for (int i = 0; i < server->config.nb_teams; i++) {
         for (int j = 0; j < server->available_slots[i]; j++) {
-            info.id = id_eggs;
+            info.id = get_next_egg_id();
             info.team_name = my_strdup(server->config.teams[i]);
             info.x = get_random(server->config.width);
             info.y = get_random(server->config.height);
             server->config.eggs = add_list_egg(server->config.eggs, info);
-            printf("New eggs laid: %d\n", id_eggs);
-            id_eggs++;
+            printf("New eggs laid: %d\n", info.id);
             free(info.team_name);
         }
     }
@@ -72,11 +71,12 @@ static void init_eggs(server_t *server)
 static void init_data_server(server_t *server)
 {
     server->nb_clients = 0;
-    server->config.state = START;
+    server->config.state = RUN;
     server->game_ended = false;
     server->tick = 0;
     server->pending_connections = NULL;
     init_eggs(server);
+    spawn_resources(server);
 }
 
 int init_server(server_t *server)

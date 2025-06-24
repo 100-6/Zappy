@@ -9,16 +9,20 @@
 #include "gui_protocol.h"
 
 static void handle_player_death_by_starvation(server_t *server,
-    player_client_t *player)
+    player_client_t *player, int index)
 {
     player->is_alive = false;
     send(player->base.fd, "dead\n", 5, 0);
     send_gui_player_death(server, player->base.id);
     close(player->base.fd);
-    server->clients[player->base.id] = NULL;
+    free(player);
+    for (int j = index; j < server->nb_clients - 1; j++)
+        server->clients[j] = server->clients[j + 1];
+    server->nb_clients--;
 }
 
-static void consume_player_food(server_t *server, player_client_t *player)
+static void consume_player_food(server_t *server, player_client_t *player,
+    int index)
 {
     if (player->inventory[FOOD] > 0) {
         player->inventory[FOOD]--;
@@ -26,7 +30,7 @@ static void consume_player_food(server_t *server, player_client_t *player)
             player->base.id, player->inventory[FOOD]);
     } else {
         printf("Player #%d has no food and dies\n", player->base.id);
-        handle_player_death_by_starvation(server, player);
+        handle_player_death_by_starvation(server, player, index);
     }
 }
 
@@ -41,10 +45,11 @@ void process_player_life_consumption(server_t *server)
         if (!player->is_alive ||
             server->tick < player->next_food_consumption_tick)
             continue;
-        consume_player_food(server, player);
-        if (player->is_alive) {
+        consume_player_food(server, player, i);
+        if (player->is_alive)
             player->next_food_consumption_tick = server->tick + 126;
-        }
+        else
+            i--;
     }
 }
 
