@@ -38,6 +38,8 @@ static void initialize_player_from_egg(player_client_t *player, egg_t *egg,
     egg->id_player = player->base.id;
     player->ticks_since_last_life_loss = 0;
     player->next_food_consumption_tick = server->tick + 126;
+    send_gui_player_connection(server, player);
+    send_gui_player_inventory(server, player);
 }
 
 static player_client_t *create_player(server_t *server, int fd,

@@ -11,7 +11,7 @@
 
 int get_next_egg_id(void)
 {
-    static int next_id = 0;
+    static int next_id = -1;
 
     next_id++;
     return next_id;

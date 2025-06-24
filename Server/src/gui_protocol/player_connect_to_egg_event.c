@@ -11,7 +11,7 @@ void send_player_connect_to_egg_event(server_t *server, egg_t *egg)
 {
     char msg[128];
 
-    snprintf(msg, sizeof(msg), "edi #%d\n",
+    snprintf(msg, sizeof(msg), "ebo #%d\n",
         egg->id);
     send_to_all_gui(server, msg);
 }
