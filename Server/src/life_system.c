@@ -46,10 +46,11 @@ void process_player_life_consumption(server_t *server)
             server->tick < player->next_food_consumption_tick)
             continue;
         consume_player_food(server, player, i);
-        if (player->is_alive)
-            player->next_food_consumption_tick = server->tick + 126;
-        else
+        if (!player->is_alive) {
             i--;
+            continue;
+        }
+        player->next_food_consumption_tick = server->tick + 126;
     }
 }
 
