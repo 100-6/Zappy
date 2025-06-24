@@ -62,6 +62,7 @@ TOOL		=	src/tool/my_str_to_word_array.c 			\
 				src/tool/movement.c 						\
 				src/tool/resource.c 						\
 				src/tool/look_utils.c 						\
+				src/tool/look_position.c					\
 				src/tool/eggs_handling.c					\
 				src/tool/incantation.c 						\
 				src/tool/server_utils.c 					\

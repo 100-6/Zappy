@@ -8,6 +8,7 @@
 #include "player_cmd.h"
 #include "direction.h"
 #include "look_utils.h"
+#include "look_position.h"
 
 static const char *get_resource_name(int resource_type)
 {
@@ -59,27 +60,53 @@ static void add_players_to_response(server_t *server, position_t pos,
     }
 }
 
+static bool validate_look_data(look_data_t *d)
+{
+    if (!d || !d->server || !d->player || !d->response)
+        return false;
+    if (!d->server->config.map.tiles)
+        return false;
+    return true;
+}
+
+static bool is_position_valid(look_data_t *d, int x, int y)
+{
+    if (x < 0 || x >= d->server->config.width
+        || y < 0 || y >= d->server->config.height)
+        return false;
+    if (!d->server->config.map.tiles[y])
+        return false;
+    return true;
+}
+
+static void process_single_tile(look_data_t *d, position_t pos)
+{
+    tile_t *tile = &d->server->config.map.tiles[pos.y][pos.x];
+
+    strcat(d->response, ",");
+    add_resources_to_response(tile, d->response);
+    add_players_to_response(d->server, pos, d->player, d->response);
+}
+
 void process_distance_range(look_data_t *d)
 {
     int start_x = d->player->x;
     int start_y = d->player->y;
-    int x = start_x;
-    int y = start_y;
-    tile_t *tile = NULL;
+    int x;
+    int y;
     position_t pos;
 
-    get_coordinates_at_distance_offset(d->server, &x, &y, d->distance);
+    if (!validate_look_data(d))
+        return;
     for (int offset = -d->distance; offset <= d->distance; offset++) {
-        x = start_x + offset;
-        y = start_y + offset;
-        get_coordinates_at_distance_offset(d->server, &x, &y,
-            d->distance - abs(offset));
-        pos.x = (x + d->server->config.width) % d->server->config.width;
-        pos.y = (y + d->server->config.height) % d->server->config.height;
-        strcat(d->response, ",");
-        tile = &d->server->config.map.tiles[pos.y][pos.x];
-        add_resources_to_response(tile, d->response);
-        add_players_to_response(d->server, pos, d->player, d->response);
+        x = start_x;
+        y = start_y;
+        calculate_position_by_orientation(d, &x, &y, offset);
+        pos.x = x;
+        pos.y = y;
+        if (!is_position_valid(d, x, y))
+            continue;
+        process_single_tile(d, pos);
     }
 }
 
@@ -90,6 +117,15 @@ void add_current_tile_content(server_t *server,
     int y = player->y;
     tile_t *tile = NULL;
 
+    if (!server || !player || !response)
+        return;
+    if (!server->config.map.tiles)
+        return;
+    if (x < 0 || x >= server->config.width || y < 0
+        || y >= server->config.height)
+        return;
+    if (!server->config.map.tiles[y])
+        return;
     tile = &server->config.map.tiles[y][x];
     strcat(response, "player");
     for (int i = 0; i < RESOURCE_TYPE_COUNT; i++) {

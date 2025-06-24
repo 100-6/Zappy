@@ -46,14 +46,22 @@ static int calculate_resource_quantity(server_t *server, int resource_type)
     return (int)(map_size * density);
 }
 
+static void clear_tile_resources(tile_t *tile)
+{
+    for (int r = 0; r < RESOURCE_TYPE_COUNT; r++)
+        tile->resources[r] = 0;
+}
+
+static void clear_row_resources(server_t *server, int y)
+{
+    for (int x = 0; x < server->config.width; x++)
+        clear_tile_resources(&server->config.map.tiles[y][x]);
+}
+
 static void clear_all_resources(server_t *server)
 {
-    for (int y = 0; y < server->config.height; y++) {
-        for (int x = 0; x < server->config.width; x++) {
-            for (int r = 0; r < RESOURCE_TYPE_COUNT; r++)
-                server->config.map.tiles[y][x].resources[r] = 0;
-        }
-    }
+    for (int y = 0; y < server->config.height; y++)
+        clear_row_resources(server, y);
 }
 
 static void spawn_single_resource(server_t *server, int resource_type, int qty)
@@ -88,5 +96,4 @@ void spawn_resources(server_t *server)
         spawn_single_resource(server, resource, quantity);
     }
     send_all_tiles_update(server);
-    //printf("Resources spawned at tick %d\n", server->tick);
 }
