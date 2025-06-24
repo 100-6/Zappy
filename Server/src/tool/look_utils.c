@@ -68,6 +68,10 @@ void process_distance_range(look_data_t *d)
     tile_t *tile = NULL;
     position_t pos;
 
+    if (!d || !d->server || !d->player || !d->response)
+        return;
+    if (!d->server->config.map.tiles)
+        return;
     for (int offset = -d->distance; offset <= d->distance; offset++) {
         x = start_x;
         y = start_y;
@@ -91,6 +95,10 @@ void process_distance_range(look_data_t *d)
         }
         pos.x = x;
         pos.y = y;
+        if (x < 0 || x >= d->server->config.width || y < 0 || y >= d->server->config.height)
+            continue;
+        if (!d->server->config.map.tiles[y])
+            continue;
         strcat(d->response, ",");
         tile = &d->server->config.map.tiles[pos.y][pos.x];
         add_resources_to_response(tile, d->response);
@@ -105,7 +113,13 @@ void add_current_tile_content(server_t *server,
     int y = player->y;
     tile_t *tile = NULL;
 
+    if (!server || !player || !response)
+        return;
+    if (!server->config.map.tiles)
+        return;
     if (x < 0 || x >= server->config.width || y < 0 || y >= server->config.height)
+        return;
+    if (!server->config.map.tiles[y])
         return;
     tile = &server->config.map.tiles[y][x];
     strcat(response, "player");
