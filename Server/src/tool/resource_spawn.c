@@ -88,5 +88,5 @@ void spawn_resources(server_t *server)
         spawn_single_resource(server, resource, quantity);
     }
     send_all_tiles_update(server);
-    printf("Resources spawned at tick %d\n", server->tick);
+    //printf("Resources spawned at tick %d\n", server->tick);
 }

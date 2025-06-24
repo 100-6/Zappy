@@ -78,7 +78,11 @@ void process_player_actions(server_t *srv)
         if (!srv->clients[i] || srv->clients[i]->type != CLIENT_PLAYER)
             continue;
         player = (player_client_t *)srv->clients[i];
-        if (player->action_queue && player->is_alive) {
+        if (!player->is_alive) {
+            i--;
+            continue;
+        }
+        if (player->action_queue) {
             player->action_queue->remaining_ticks--;
             pop_action_queue(srv, player);
         }

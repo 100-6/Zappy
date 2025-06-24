@@ -9,6 +9,7 @@
 #include "tool.h"
 #include "gui_cmd.h"
 #include "player_cmd.h"
+#include "gui_protocol.h"
 
 static int handle_disconnection(server_t *server, int index)
 {
@@ -18,6 +19,7 @@ static int handle_disconnection(server_t *server, int index)
     if (client->type == CLIENT_PLAYER) {
         player = (player_client_t *)client;
         server->available_slots[player->team_index]++;
+        send_gui_player_death(server, player->base.id);
     }
     printf("Client [%d] déconnecté.\n", client->fd);
     close(client->fd);
@@ -62,8 +64,11 @@ int handle_client_message(server_t *server, int index)
 {
     client_base_t *client = server->clients[index];
     char buffer[BUFFER_SIZE];
-    int bytes = recv(client->fd, buffer, BUFFER_SIZE - 1, 0);
+    int bytes;
 
+    if (!client)
+        return -1;
+    bytes = recv(client->fd, buffer, BUFFER_SIZE - 1, 0);
     if (bytes <= 0)
         return handle_disconnection(server, index);
     buffer[bytes] = '\0';
