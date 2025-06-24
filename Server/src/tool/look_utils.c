@@ -68,14 +68,29 @@ void process_distance_range(look_data_t *d)
     tile_t *tile = NULL;
     position_t pos;
 
-    get_coordinates_at_distance_offset(d->server, &x, &y, d->distance);
     for (int offset = -d->distance; offset <= d->distance; offset++) {
-        x = start_x + offset;
-        y = start_y + offset;
-        get_coordinates_at_distance_offset(d->server, &x, &y,
-            d->distance - abs(offset));
-        pos.x = (x + d->server->config.width) % d->server->config.width;
-        pos.y = (y + d->server->config.height) % d->server->config.height;
+        x = start_x;
+        y = start_y;
+        switch (d->player->orientation) {
+            case ORIENTATION_NORTH:
+                y = (y - d->distance + d->server->config.height) % d->server->config.height;
+                x = (x + offset + d->server->config.width) % d->server->config.width;
+                break;
+            case ORIENTATION_SOUTH:
+                y = (y + d->distance) % d->server->config.height;
+                x = (x - offset + d->server->config.width) % d->server->config.width;
+                break;
+            case ORIENTATION_EAST:
+                x = (x + d->distance) % d->server->config.width;
+                y = (y + offset + d->server->config.height) % d->server->config.height;
+                break;
+            case ORIENTATION_WEST:
+                x = (x - d->distance + d->server->config.width) % d->server->config.width;
+                y = (y - offset + d->server->config.height) % d->server->config.height;
+                break;
+        }
+        pos.x = x;
+        pos.y = y;
         strcat(d->response, ",");
         tile = &d->server->config.map.tiles[pos.y][pos.x];
         add_resources_to_response(tile, d->response);
@@ -90,6 +105,8 @@ void add_current_tile_content(server_t *server,
     int y = player->y;
     tile_t *tile = NULL;
 
+    if (x < 0 || x >= server->config.width || y < 0 || y >= server->config.height)
+        return;
     tile = &server->config.map.tiles[y][x];
     strcat(response, "player");
     for (int i = 0; i < RESOURCE_TYPE_COUNT; i++) {

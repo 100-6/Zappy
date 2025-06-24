@@ -11,31 +11,32 @@ void move_one_step(int *x, int *y, orientation_t orientation,
     server_t *server)
 {
     if (orientation == ORIENTATION_NORTH) {
-        *y = *y - 1 + server->config.height;
-        *y = *y % server->config.height;
+        *y = (*y - 1 + server->config.height) % server->config.height;
     }
     if (orientation == ORIENTATION_EAST) {
-        *x = *x + 1;
-        *x = *x % server->config.width;
+        *x = (*x + 1) % server->config.width;
     }
     if (orientation == ORIENTATION_SOUTH) {
-        *y = *y + 1;
-        *y = *y % server->config.height;
+        *y = (*y + 1) % server->config.height;
     }
     if (orientation == ORIENTATION_WEST) {
-        *x = *x - 1 + server->config.width;
-        *x = *x % server->config.width;
+        *x = (*x - 1 + server->config.width) % server->config.width;
     }
 }
 
 void get_coordinates_at_distance_offset(server_t *server,
     int *x, int *y, int distance)
 {
-    player_client_t *p;
+    player_client_t *p = NULL;
 
-    if (server->clients[0]->type != CLIENT_PLAYER)
+    for (int i = 0; i < server->nb_clients; i++) {
+        if (server->clients[i] && server->clients[i]->type == CLIENT_PLAYER) {
+            p = (player_client_t *)server->clients[i];
+            break;
+        }
+    }
+    if (!p)
         return;
-    p = (player_client_t *)server->clients[0];
     for (int i = 0; i < distance; i++)
         move_one_step(x, y, p->orientation, server);
 }
