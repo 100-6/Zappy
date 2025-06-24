@@ -17,7 +17,7 @@ void send_all_ressource_tile_start(server_t *server)
             tile = &server->config.map.tiles[i][j];
             snprintf(msg, sizeof(msg),
                 "bct %d %d %d %d %d %d %d %d %d\n",
-                i, j,
+                j, i,
                 tile->resources[FOOD],
                 tile->resources[LINEMATE],
                 tile->resources[DERAUMERE],

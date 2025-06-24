@@ -18,7 +18,7 @@ void cmd_mct(server_t *server, gui_client_t *client, char **args)
             tile = &server->config.map.tiles[i][j];
             snprintf(msg, sizeof(msg),
                 "bct %d %d %d %d %d %d %d %d %d\n",
-                i, j,
+                j, i,
                 tile->resources[FOOD],
                 tile->resources[LINEMATE],
                 tile->resources[DERAUMERE],

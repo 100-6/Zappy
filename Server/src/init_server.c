@@ -76,7 +76,7 @@ static void init_data_server(server_t *server)
     server->tick = 0;
     server->pending_connections = NULL;
     init_eggs(server);
-    spawn_resources(server);
+    //spawn_resources(server);
 }
 
 int init_server(server_t *server)
