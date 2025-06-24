@@ -23,6 +23,13 @@ int init_map_row(map_t *map, int y, int width)
     return 0;
 }
 
+static void cleanup_partial_map(map_t *map, int allocated_rows)
+{
+    for (int j = 0; j < allocated_rows; j++)
+        free(map->tiles[j]);
+    free(map->tiles);
+}
+
 int init_map(map_t *map, int width, int height)
 {
     if (!map || width <= 0 || height <= 0)
@@ -34,9 +41,7 @@ int init_map(map_t *map, int width, int height)
         return -1;
     for (int y = 0; y < height; y++) {
         if (init_map_row(map, y, width) == -1) {
-            for (int j = 0; j < y; j++)
-                free(map->tiles[j]);
-            free(map->tiles);
+            cleanup_partial_map(map, y);
             return -1;
         }
     }

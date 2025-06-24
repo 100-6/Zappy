@@ -28,15 +28,16 @@ static void consume_player_food(server_t *server, player_client_t *player,
         player->inventory[FOOD]--;
         printf("Player #%d consumed 1 food (%d remaining)\n",
             player->base.id, player->inventory[FOOD]);
-    } else {
-        printf("Player #%d has no food and dies\n", player->base.id);
-        handle_player_death_by_starvation(server, player, index);
+        return;
     }
+    printf("Player #%d has no food and dies\n", player->base.id);
+    handle_player_death_by_starvation(server, player, index);
 }
 
 void process_player_life_consumption(server_t *server)
 {
     player_client_t *player = NULL;
+    bool player_died = false;
 
     for (int i = 0; i < server->nb_clients; i++) {
         if (!server->clients[i] || server->clients[i]->type != CLIENT_PLAYER)
@@ -45,8 +46,9 @@ void process_player_life_consumption(server_t *server)
         if (!player->is_alive ||
             server->tick < player->next_food_consumption_tick)
             continue;
+        player_died = (player->inventory[FOOD] <= 0);
         consume_player_food(server, player, i);
-        if (!player->is_alive) {
+        if (player_died) {
             i--;
             continue;
         }
