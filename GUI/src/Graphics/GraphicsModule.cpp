@@ -153,4 +153,10 @@ namespace zappy::graphics {
             menu_manager_->get_player_list_popup().mark_player_as_alive(player_id);
         }
     }
+    
+    void GraphicsModule::add_level_up_effect(int x, int y) {
+        if (scene_renderer_) {
+            scene_renderer_->add_level_up_effect(x, y);
+        }
+    }
 } 

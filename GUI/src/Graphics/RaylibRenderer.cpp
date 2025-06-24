@@ -81,4 +81,10 @@ namespace zappy::graphics {
     void RaylibRenderer::notify_player_spawn(core::PlayerId player_id) {
         graphics_module_->notify_player_spawn(player_id);
     }
+    
+    void RaylibRenderer::add_level_up_effect(int x, int y) {
+        if (graphics_module_) {
+            graphics_module_->add_level_up_effect(x, y);
+        }
+    }
 }

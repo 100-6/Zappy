@@ -17,13 +17,13 @@ namespace zappy::commands {
     
     bool CommandModule::is_command_supported(const std::string& command_type) const {
         const std::vector<std::string> supported = {
-            "msz", "bct", "pnw", "ppo", "plv", "pin", "enw", "pdi", "edi", "ebo", "tna", "sgt"
+            "msz", "bct", "pnw", "ppo", "plv", "pin", "pic", "enw", "pdi", "edi", "ebo", "tna", "sgt"
         };
         
         return std::find(supported.begin(), supported.end(), command_type) != supported.end();
     }
     
     std::vector<std::string> CommandModule::get_supported_commands() const {
-        return {"msz", "bct", "pnw", "ppo", "plv", "pin", "enw", "pdi", "edi", "ebo", "tna", "sgt"};
+        return {"msz", "bct", "pnw", "ppo", "plv", "pin", "pic", "enw", "pdi", "edi", "ebo", "tna", "sgt"};
     }
 } 

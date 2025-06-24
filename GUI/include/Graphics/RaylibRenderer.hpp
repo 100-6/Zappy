@@ -29,6 +29,7 @@ namespace zappy::graphics {
         
         void notify_player_death(core::PlayerId player_id) override;
         void notify_player_spawn(core::PlayerId player_id) override;
+        void add_level_up_effect(int x, int y) override;
         
         void set_network_command_callback(std::function<void(const std::string&)> callback);
         

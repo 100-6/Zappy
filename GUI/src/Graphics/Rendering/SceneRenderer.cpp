@@ -12,7 +12,7 @@ namespace zappy::graphics {
     SceneRenderer::SceneRenderer(interfaces::IGameState* game_state) 
         : game_state_(game_state), background_loaded_(false), initialized_(false), 
           model_loaded_(false), egg_model_loaded_(false), player_model_loaded_(false), 
-          grass_model_loaded_(false), tree_model_loaded_(false), trees_enabled_(true) {
+          grass_model_loaded_(false), tree_model_loaded_(false), magic_ring_model_loaded_(false), trees_enabled_(true) {
         background_texture_.id = 0;
     }
     
@@ -49,6 +49,11 @@ namespace zappy::graphics {
             UnloadModel(tree_model_);
             std::cout << "DEBUG: Modèle d'arbre libéré" << std::endl;
         }
+        if (magic_ring_model_loaded_) {
+            std::cout << "DEBUG: Libération du modèle d'anneau magique..." << std::endl;
+            UnloadModel(magic_ring_model_);
+            std::cout << "DEBUG: Modèle d'anneau magique libéré" << std::endl;
+        }
         std::cout << "DEBUG: SceneRenderer détruit" << std::endl;
     }
     
@@ -61,6 +66,7 @@ namespace zappy::graphics {
         load_player_model();
         load_grass_model();
         load_tree_model();
+        load_magic_ring_model();
         initialized_ = true;
         return true;
     }
@@ -185,11 +191,49 @@ namespace zappy::graphics {
         }
     }
     
+    void SceneRenderer::load_magic_ring_model() {
+        if (FileExists("assets/magic_ring_yellow/scene.gltf")) {
+            magic_ring_model_ = LoadModel("assets/magic_ring_yellow/scene.gltf");
+            if (magic_ring_model_.meshCount > 0 && magic_ring_model_.meshes != nullptr) {
+                magic_ring_model_loaded_ = true;
+                if (FileExists("assets/magic_ring_yellow/textures/Material.001_diffuse.png")) {
+                    Texture2D ring_texture = LoadTexture("assets/magic_ring_yellow/textures/Material.001_diffuse.png");
+                    if (ring_texture.id > 0) {
+                        for (int i = 0; i < magic_ring_model_.materialCount; i++) {
+                            magic_ring_model_.materials[i].maps[MATERIAL_MAP_DIFFUSE].texture = ring_texture;
+                        }
+                    }
+                }
+            } else {
+                magic_ring_model_loaded_ = false;
+            }
+        } else if (FileExists("./assets/magic_ring_yellow/scene.gltf")) {
+            magic_ring_model_ = LoadModel("./assets/magic_ring_yellow/scene.gltf");
+            if (magic_ring_model_.meshCount > 0 && magic_ring_model_.meshes != nullptr) {
+                magic_ring_model_loaded_ = true;
+                if (FileExists("./assets/magic_ring_yellow/textures/Material.001_diffuse.png")) {
+                    Texture2D ring_texture = LoadTexture("./assets/magic_ring_yellow/textures/Material.001_diffuse.png");
+                    if (ring_texture.id > 0) {
+                        for (int i = 0; i < magic_ring_model_.materialCount; i++) {
+                            magic_ring_model_.materials[i].maps[MATERIAL_MAP_DIFFUSE].texture = ring_texture;
+                        }
+                    }
+                }
+            } else {
+                magic_ring_model_loaded_ = false;
+            }
+        } else {
+            magic_ring_model_loaded_ = false;
+        }
+    }
+    
     void SceneRenderer::render_scene(const Camera& camera, int grid_width, int grid_height) {
         
         if (!initialized_) {
             initialize();
         }
+        
+
         
         
         render_background();
@@ -203,6 +247,8 @@ namespace zappy::graphics {
             }
             render_players();
             render_eggs();
+            update_level_up_effects();
+            render_magic_rings();
         }
         EndMode3D();
     }
@@ -443,5 +489,84 @@ namespace zappy::graphics {
             stack_height,
             radius * sinf(angle)
         };
+    }
+    
+    void SceneRenderer::add_level_up_effect(int x, int y) {
+        LevelUpEffect effect;
+        effect.x = x;
+        effect.y = y;
+        effect.start_time = std::chrono::steady_clock::now();
+        effect.duration = 10.0f;
+        level_up_effects_.push_back(effect);
+    }
+    
+    void SceneRenderer::update_level_up_effects() {
+        auto current_time = std::chrono::steady_clock::now();
+        
+        level_up_effects_.erase(
+            std::remove_if(level_up_effects_.begin(), level_up_effects_.end(),
+                [current_time](const LevelUpEffect& effect) {
+                    auto elapsed = std::chrono::duration_cast<std::chrono::milliseconds>(
+                        current_time - effect.start_time).count() / 1000.0f;
+                    return elapsed >= effect.duration;
+                }),
+            level_up_effects_.end()
+        );
+    }
+    
+    void SceneRenderer::render_magic_rings() {
+        if (level_up_effects_.empty()) return;
+        
+        auto current_time = std::chrono::steady_clock::now();
+        const float ring_scale = 0.225f;  
+        const float ring_height_offset = 0.35f;  
+        
+        for (const auto& effect : level_up_effects_) {
+            
+            auto elapsed = std::chrono::duration_cast<std::chrono::milliseconds>(
+                current_time - effect.start_time).count() / 1000.0f;
+            
+            float animation_progress = elapsed / effect.duration; 
+            float rotation_speed = 25.0f; 
+            float rotation_angle = elapsed * rotation_speed;
+            
+            
+            float pulse_scale = 1.0f + 0.15f * sinf(elapsed * 1.5f * PI); 
+            float final_scale = ring_scale * pulse_scale;
+            
+            
+            float alpha = 1.0f;
+            if (animation_progress > 0.7f) {
+                alpha = 1.0f - ((animation_progress - 0.7f) / 0.3f);
+            }
+            
+            Vector3 ring_position = {
+                effect.x * core::CELL_SIZE,
+                ring_height_offset,
+                effect.y * core::CELL_SIZE
+            };
+            
+            Color ring_color = {255, 255, 255, (unsigned char)(255 * alpha)}; 
+            
+            if (magic_ring_model_loaded_ && magic_ring_model_.meshCount > 0) {
+                
+                DrawModelEx(magic_ring_model_, ring_position, {0, 1, 0}, rotation_angle, 
+                           {final_scale, final_scale, final_scale}, ring_color);
+            } else {
+                
+                Color fallback_color = {255, 215, 0, (unsigned char)(255 * alpha)}; 
+                DrawCylinderWires(ring_position, 0.12f * final_scale, 0.18f * final_scale, 0.015f, 16, fallback_color);
+                
+                for (int i = 0; i < 8; i++) {
+                    float particle_angle = (i * 2.0f * PI / 8.0f) + rotation_angle * PI / 180.0f;
+                    Vector3 particle_pos = {
+                        ring_position.x + 0.15f * final_scale * cosf(particle_angle),
+                        ring_position.y + 0.04f + 0.015f * sinf(elapsed * 3.0f + i), 
+                        ring_position.z + 0.15f * final_scale * sinf(particle_angle)
+                    };
+                    DrawCube(particle_pos, 0.008f, 0.008f, 0.008f, fallback_color);
+                }
+            }
+        }
     }
 }
