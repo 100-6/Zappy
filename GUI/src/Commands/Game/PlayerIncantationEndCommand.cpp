@@ -9,8 +9,6 @@ namespace zappy::commands {
     
     void PlayerIncantationEndCommand::execute(interfaces::IGameState& game_state, interfaces::IRenderer& renderer) {
         (void)game_state;
-        if (result_ == 1) {
-            renderer.add_level_up_effect(x_, y_);
-        }
+        renderer.remove_level_up_effect(x_, y_);
     }
 } 

@@ -45,5 +45,8 @@ namespace zappy::graphics {
         int level_column_width_;
         
         std::unordered_set<core::PlayerId> dead_players_;
+        
+        int scroll_offset_;
+        int max_visible_players_;
     };
 } 

@@ -10,6 +10,6 @@ namespace zappy::commands {
     
     void PlayerIncantationCompleteCommand::execute(interfaces::IGameState& game_state, interfaces::IRenderer& renderer) {
         (void)game_state;
-        (void)renderer;
+        renderer.add_level_up_effect(x_, y_);
     }
 } 

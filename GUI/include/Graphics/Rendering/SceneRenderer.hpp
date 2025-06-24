@@ -15,6 +15,7 @@ namespace zappy::graphics {
         void set_game_state(interfaces::IGameState* game_state);
         void set_trees_enabled(bool enabled) { trees_enabled_ = enabled; }
         void add_level_up_effect(int x, int y);
+        void remove_level_up_effect(int x, int y);
         
     private:
         void load_background_texture();

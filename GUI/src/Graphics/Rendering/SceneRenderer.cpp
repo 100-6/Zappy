@@ -496,8 +496,18 @@ namespace zappy::graphics {
         effect.x = x;
         effect.y = y;
         effect.start_time = std::chrono::steady_clock::now();
-        effect.duration = 10.0f;
+        effect.duration = 300.0f; 
         level_up_effects_.push_back(effect);
+    }
+    
+    void SceneRenderer::remove_level_up_effect(int x, int y) {
+        level_up_effects_.erase(
+            std::remove_if(level_up_effects_.begin(), level_up_effects_.end(),
+                [x, y](const LevelUpEffect& effect) {
+                    return effect.x == x && effect.y == y;
+                }),
+            level_up_effects_.end()
+        );
     }
     
     void SceneRenderer::update_level_up_effects() {

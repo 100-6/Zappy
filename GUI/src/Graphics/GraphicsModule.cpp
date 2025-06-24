@@ -155,8 +155,14 @@ namespace zappy::graphics {
     }
     
     void GraphicsModule::add_level_up_effect(int x, int y) {
-        if (scene_renderer_) {
-            scene_renderer_->add_level_up_effect(x, y);
-        }
+    if (scene_renderer_) {
+        scene_renderer_->add_level_up_effect(x, y);
     }
+}
+
+void GraphicsModule::remove_level_up_effect(int x, int y) {
+    if (scene_renderer_) {
+        scene_renderer_->remove_level_up_effect(x, y);
+    }
+}
 } 

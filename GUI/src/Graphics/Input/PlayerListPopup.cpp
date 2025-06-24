@@ -8,6 +8,8 @@ namespace zappy::graphics {
         id_column_width_ = 60;
         team_column_width_ = 120;
         level_column_width_ = 80;
+        scroll_offset_ = 0;
+        max_visible_players_ = 15;
     }
     
     void PlayerListPopup::render(interfaces::IGameState* game_state) {
@@ -34,6 +36,21 @@ namespace zappy::graphics {
             IsMouseButtonPressed(MOUSE_BUTTON_LEFT) || 
             IsKeyPressed(KEY_ESCAPE)) {
             state_.set_player_list_shown(false);
+            scroll_offset_ = 0; 
+        }
+        
+        
+        if (IsKeyPressed(KEY_UP) || IsKeyPressed(KEY_W)) {
+            scroll_offset_ = std::max(0, scroll_offset_ - 1);
+        }
+        if (IsKeyPressed(KEY_DOWN) || IsKeyPressed(KEY_S)) {
+            scroll_offset_++;
+        }
+        
+        
+        float wheel = GetMouseWheelMove();
+        if (wheel != 0.0f) {
+            scroll_offset_ = std::max(0, scroll_offset_ - static_cast<int>(wheel));
         }
         
         if (state_.is_player_list_just_opened()) {
@@ -82,14 +99,17 @@ namespace zappy::graphics {
         
         int header_height = 120;
         int player_row_height = 25;
-        int padding = 60;
-        int max_visible_players = 15;
+        int padding = 80; 
         
-        int visible_players = std::min(static_cast<int>(players.size()), max_visible_players);
+        int visible_players = std::min(static_cast<int>(players.size()), max_visible_players_);
         popup_height_ = header_height + (visible_players * player_row_height) + padding;
         
         popup_x_ = GetScreenWidth() / 2 - popup_width_ / 2;
         popup_y_ = GetScreenHeight() / 2 - popup_height_ / 2;
+        
+        
+        int max_scroll = std::max(0, static_cast<int>(players.size()) - max_visible_players_);
+        scroll_offset_ = std::min(scroll_offset_, max_scroll);
     }
     
     void PlayerListPopup::render_content() {
@@ -101,7 +121,7 @@ namespace zappy::graphics {
         
         renderer_.render_title_text(title, title_x, title_y, title_font_size, (Color){218, 165, 32, 255});
         
-        const char* instruction = "Appuyez sur TAB, ÉCHAP ou cliquez pour fermer";
+        const char* instruction = "TAB/ECHAP pour fermer - Fleches/WS/Molette pour defiler";
         int instruction_font_size = 14;
         int instruction_width = MeasureText(instruction, instruction_font_size);
         int instruction_x = popup_x_ + popup_width_ / 2 - instruction_width / 2;
@@ -138,17 +158,17 @@ namespace zappy::graphics {
         int row_height = 25;
         int start_x = popup_x_ + 40;
         
-        int max_visible = 15;
-        int count = 0;
+        int start_index = scroll_offset_;
+        int end_index = std::min(start_index + max_visible_players_, static_cast<int>(players.size()));
         
-        for (const auto& player : players) {
-            if (count >= max_visible) break;
-            
-            int current_y = start_y + (count * row_height);
+        for (int i = start_index; i < end_index; i++) {
+            const auto& player = players[i];
+            int display_row = i - start_index;
+            int current_y = start_y + (display_row * row_height);
             
             Color text_color = player.is_dead ? (Color){255, 80, 80, 255} : (Color){245, 235, 215, 255};
             
-            Color row_bg = (count % 2 == 0) ? (Color){20, 20, 20, 100} : (Color){30, 30, 30, 100};
+            Color row_bg = (display_row % 2 == 0) ? (Color){20, 20, 20, 100} : (Color){30, 30, 30, 100};
             DrawRectangle(start_x - 5, current_y - 2, popup_width_ - 70, row_height, row_bg);
             
             std::string id_str = "#" + std::to_string(player.id);
@@ -160,19 +180,34 @@ namespace zappy::graphics {
             int level_x = team_x + team_column_width_;
             std::string level_str = std::to_string(player.level);
             DrawText(level_str.c_str(), level_x, current_y, 16, text_color);
-            
-            count++;
         }
         
+        
         if (!players.empty()) {
-            std::string count_info = "Total: " + std::to_string(players.size()) + " joueurs";
-            if (static_cast<int>(players.size()) > max_visible) {
-                count_info += " (affichage limité à " + std::to_string(max_visible) + ")";
-            }
+            std::string count_info = "Joueurs " + std::to_string(start_index + 1) + "-" + 
+                                   std::to_string(end_index) + " sur " + std::to_string(players.size());
             
-            int info_y = popup_y_ + popup_height_ - 30;
+            int info_y = popup_y_ + popup_height_ - 50;
             int info_x = popup_x_ + popup_width_ / 2 - MeasureText(count_info.c_str(), 12) / 2;
             DrawText(count_info.c_str(), info_x, info_y, 12, (Color){160, 160, 160, 255});
+            
+            
+            if (static_cast<int>(players.size()) > max_visible_players_) {
+                int scroll_indicator_y = info_y + 15;
+                std::string scroll_hint = "";
+                
+                if (scroll_offset_ > 0) {
+                    scroll_hint += "^ ";
+                }
+                if (end_index < static_cast<int>(players.size())) {
+                    scroll_hint += "v";
+                }
+                
+                if (!scroll_hint.empty()) {
+                    int scroll_x = popup_x_ + popup_width_ / 2 - MeasureText(scroll_hint.c_str(), 10) / 2;
+                    DrawText(scroll_hint.c_str(), scroll_x, scroll_indicator_y, 10, (Color){100, 200, 100, 255});
+                }
+            }
         }
     }
 } 

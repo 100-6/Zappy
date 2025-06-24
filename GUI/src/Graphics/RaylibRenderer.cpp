@@ -87,4 +87,10 @@ namespace zappy::graphics {
             graphics_module_->add_level_up_effect(x, y);
         }
     }
+    
+    void RaylibRenderer::remove_level_up_effect(int x, int y) {
+        if (graphics_module_) {
+            graphics_module_->remove_level_up_effect(x, y);
+        }
+    }
 }

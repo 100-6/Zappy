@@ -41,6 +41,7 @@ namespace zappy::graphics {
         void notify_player_death(core::PlayerId player_id);
         void notify_player_spawn(core::PlayerId player_id);
         void add_level_up_effect(int x, int y);
+        void remove_level_up_effect(int x, int y);
         
         
         bool should_close() const;
