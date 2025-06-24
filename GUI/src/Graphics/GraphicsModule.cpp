@@ -94,7 +94,16 @@ namespace zappy::graphics {
         
         scene_renderer_->set_trees_enabled(menu_manager_->are_trees_enabled());
         
-        scene_renderer_->render_scene(camera_controller_->get_camera(), grid_width_, grid_height_);
+        scene_renderer_->render_scene(camera_controller_->get_camera(), grid_width_, grid_height_, menu_manager_->is_menu_open());
+        
+        
+        auto selected_tile = scene_renderer_->get_selected_tile();
+        if (selected_tile.has_value()) {
+            auto [x, y] = selected_tile.value();
+            ui_renderer_->set_selected_tile(x, y);
+        } else {
+            ui_renderer_->clear_selected_tile();
+        }
         
         
         const auto& team_names = game_state_->get_team_names();
@@ -155,14 +164,50 @@ namespace zappy::graphics {
     }
     
     void GraphicsModule::add_level_up_effect(int x, int y) {
-    if (scene_renderer_) {
-        scene_renderer_->add_level_up_effect(x, y);
+        if (scene_renderer_) {
+            scene_renderer_->add_level_up_effect(x, y);
+        }
     }
-}
 
-void GraphicsModule::remove_level_up_effect(int x, int y) {
-    if (scene_renderer_) {
-        scene_renderer_->remove_level_up_effect(x, y);
+    void GraphicsModule::remove_level_up_effect(int x, int y) {
+        if (scene_renderer_) {
+            scene_renderer_->remove_level_up_effect(x, y);
+        }
     }
-}
+
+    
+    void GraphicsModule::set_selected_tile(int x, int y) {
+        if (scene_renderer_) {
+            scene_renderer_->set_selected_tile(x, y);
+        }
+        if (ui_renderer_) {
+            ui_renderer_->set_selected_tile(x, y);
+        }
+    }
+
+    void GraphicsModule::clear_selected_tile() {
+        if (scene_renderer_) {
+            scene_renderer_->clear_selected_tile();
+        }
+        if (ui_renderer_) {
+            ui_renderer_->clear_selected_tile();
+        }
+    }
+
+    bool GraphicsModule::has_selected_tile() const {
+        if (scene_renderer_) {
+            return scene_renderer_->get_selected_tile().has_value();
+        }
+        return false;
+    }
+
+    std::pair<int, int> GraphicsModule::get_selected_tile() const {
+        if (scene_renderer_) {
+            auto selected = scene_renderer_->get_selected_tile();
+            if (selected.has_value()) {
+                return selected.value();
+            }
+        }
+        return {-1, -1};
+    }
 } 

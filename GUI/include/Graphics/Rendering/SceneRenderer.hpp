@@ -3,6 +3,7 @@
 #include <raylib.h>
 #include <unordered_map>
 #include <chrono>
+#include <optional>
 
 namespace zappy::graphics {
     class SceneRenderer {
@@ -11,11 +12,17 @@ namespace zappy::graphics {
         ~SceneRenderer();
         
         bool initialize();
-        void render_scene(const Camera& camera, int grid_width, int grid_height);
+        void render_scene(const Camera& camera, int grid_width, int grid_height, bool menu_open = false);
         void set_game_state(interfaces::IGameState* game_state);
         void set_trees_enabled(bool enabled) { trees_enabled_ = enabled; }
         void add_level_up_effect(int x, int y);
         void remove_level_up_effect(int x, int y);
+        
+        
+        void handle_mouse_input(const Camera& camera, int grid_width, int grid_height, bool menu_open = false);
+        std::optional<std::pair<int, int>> get_selected_tile() const;
+        void set_selected_tile(int x, int y);
+        void clear_selected_tile();
         
     private:
         void load_background_texture();
@@ -31,10 +38,15 @@ namespace zappy::graphics {
         void render_eggs();
         void render_trees(int grid_width, int grid_height);
         void render_magic_rings();
+        void render_tile_highlight();
         void render_resources_on_tile(Vector3 position, const interfaces::TileContent& content);
         Color get_resource_color(int resource_type);
         Vector3 get_resource_position_offset(int resource_type);
         void update_level_up_effects();
+        
+        
+        std::pair<int, int> screen_to_tile_coordinates(const Camera& camera, Vector2 mouse_pos, int grid_width, int grid_height);
+        bool is_valid_tile(int x, int y, int grid_width, int grid_height);
         
         interfaces::IGameState* game_state_;
         Texture2D background_texture_;
@@ -62,5 +74,8 @@ namespace zappy::graphics {
             float duration;
         };
         std::vector<LevelUpEffect> level_up_effects_;
+        
+        
+        std::optional<std::pair<int, int>> selected_tile_;
     };
 }

@@ -43,6 +43,10 @@ namespace zappy::graphics {
         void add_level_up_effect(int x, int y);
         void remove_level_up_effect(int x, int y);
         
+        void set_selected_tile(int x, int y);
+        void clear_selected_tile();
+        bool has_selected_tile() const;
+        std::pair<int, int> get_selected_tile() const;
         
         bool should_close() const;
         bool is_initialized() const { return initialized_; }

@@ -3,6 +3,7 @@
 #include <string>
 #include <vector>
 #include <memory>
+#include <optional>
 #include "Interfaces/IGameState.hpp"
 
 
@@ -12,6 +13,7 @@ namespace zappy::graphics {
     class DebugInfoPanel;
     class ResourceLegendPanel;
     class GameStatsPanel;
+    class TileInfoPanel;
 }
 
 namespace zappy::graphics {
@@ -28,6 +30,11 @@ namespace zappy::graphics {
                       bool show_numbers = true);
         void render_message(const std::string& message);
         
+        void set_selected_tile(int x, int y);
+        void clear_selected_tile();
+        bool has_selected_tile() const;
+        std::pair<int, int> get_selected_tile() const;
+        
     private:
         
         std::unique_ptr<InstructionCard> instruction_card;
@@ -35,5 +42,6 @@ namespace zappy::graphics {
         std::unique_ptr<DebugInfoPanel> debug_info_panel;
         std::unique_ptr<ResourceLegendPanel> resource_legend_panel;
         std::unique_ptr<GameStatsPanel> game_stats_panel;
+        std::unique_ptr<TileInfoPanel> tile_info_panel;
     };
 } 

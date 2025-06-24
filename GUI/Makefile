@@ -51,6 +51,7 @@ src/Commands/Game/PlayerIncantationEndCommand.cpp \
           src/Graphics/UI/DebugInfoPanel.cpp \
           src/Graphics/UI/ResourceLegendPanel.cpp \
           src/Graphics/UI/GameStatsPanel.cpp \
+          src/Graphics/UI/TileInfoPanel.cpp \
           src/Graphics/Rendering/SceneRenderer.cpp
 
 OBJECTS = $(SOURCES:.cpp=.o)

@@ -227,14 +227,14 @@ namespace zappy::graphics {
         }
     }
     
-    void SceneRenderer::render_scene(const Camera& camera, int grid_width, int grid_height) {
+    void SceneRenderer::render_scene(const Camera& camera, int grid_width, int grid_height, bool menu_open) {
         
         if (!initialized_) {
             initialize();
         }
         
-
         
+        handle_mouse_input(camera, grid_width, grid_height, menu_open);
         
         render_background();
         
@@ -242,6 +242,7 @@ namespace zappy::graphics {
         BeginMode3D(camera);
         {
             render_grid(grid_width, grid_height);
+            render_tile_highlight(); 
             if (trees_enabled_) {
                 render_trees(grid_width, grid_height);
             }
@@ -578,5 +579,176 @@ namespace zappy::graphics {
                 }
             }
         }
+    }
+
+    
+    void SceneRenderer::handle_mouse_input(const Camera& camera, int grid_width, int grid_height, bool menu_open) {
+        
+        if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) && !menu_open) {
+            Vector2 mouse_pos = GetMousePosition();
+            auto [tile_x, tile_y] = screen_to_tile_coordinates(camera, mouse_pos, grid_width, grid_height);
+            
+            if (is_valid_tile(tile_x, tile_y, grid_width, grid_height)) {
+                
+                if (selected_tile_.has_value() && selected_tile_.value().first == tile_x && selected_tile_.value().second == tile_y) {
+                    clear_selected_tile();
+                } else {
+                    set_selected_tile(tile_x, tile_y);
+                }
+            } else {
+                
+                clear_selected_tile();
+            }
+        }
+    }
+
+    std::optional<std::pair<int, int>> SceneRenderer::get_selected_tile() const {
+        return selected_tile_;
+    }
+
+    void SceneRenderer::set_selected_tile(int x, int y) {
+        selected_tile_ = std::make_pair(x, y);
+    }
+
+    void SceneRenderer::clear_selected_tile() {
+        selected_tile_.reset();
+    }
+
+    void SceneRenderer::render_tile_highlight() {
+        if (!selected_tile_.has_value()) return;
+        
+        auto [x, y] = selected_tile_.value();
+        Vector3 pos = {x * core::CELL_SIZE, 0.02f, y * core::CELL_SIZE};
+        
+        float time = GetTime();
+        
+        
+        float pulse = (sinf(time * 2.5f) + 1.0f) * 0.5f; 
+        float alpha = 0.8f + pulse * 0.2f; 
+        
+        
+        Color highlight_color = {255, 255, 0, static_cast<unsigned char>(alpha * 255)}; 
+        
+        
+        DrawCube(pos, core::CELL_SIZE, 0.12f, core::CELL_SIZE, highlight_color);
+        
+        
+        Vector3 second_pos = {pos.x, pos.y + 0.06f, pos.z};
+        Color second_color = {255, 215, 0, static_cast<unsigned char>(alpha * 180)}; 
+        DrawCube(second_pos, core::CELL_SIZE * 0.9f, 0.04f, core::CELL_SIZE * 0.9f, second_color);
+        
+        
+        Color border_bright = {255, 255, 255, 255}; 
+        Color border_medium = {255, 215, 0, 255};   
+        Color border_dark = {255, 140, 0, 255};     
+        
+        
+        DrawCubeWires(pos, core::CELL_SIZE, 0.12f, core::CELL_SIZE, border_bright);
+        
+        
+        Vector3 mid_pos = {pos.x, pos.y + 0.02f, pos.z};
+        DrawCubeWires(mid_pos, core::CELL_SIZE + 0.02f, 0.08f, core::CELL_SIZE + 0.02f, border_medium);
+        
+        
+        Vector3 outer_pos = {pos.x, pos.y + 0.04f, pos.z};
+        DrawCubeWires(outer_pos, core::CELL_SIZE + 0.08f, 0.04f, core::CELL_SIZE + 0.08f, border_dark);
+        
+        
+        float corner_height = 1.2f; 
+        float height_pulse = 0.2f + 0.3f * sinf(time * 3.0f); 
+        
+        Vector3 corners[4] = {
+            {pos.x - core::CELL_SIZE/2, pos.y, pos.z - core::CELL_SIZE/2},
+            {pos.x + core::CELL_SIZE/2, pos.y, pos.z - core::CELL_SIZE/2},
+            {pos.x - core::CELL_SIZE/2, pos.y, pos.z + core::CELL_SIZE/2},
+            {pos.x + core::CELL_SIZE/2, pos.y, pos.z + core::CELL_SIZE/2}
+        };
+        
+        for (int i = 0; i < 4; i++) {
+            Vector3 start = corners[i];
+            Vector3 end = {start.x, start.y + corner_height + height_pulse, start.z};
+            
+            
+            DrawLine3D(start, end, border_bright);
+            
+            Vector3 start2 = {start.x + 0.03f, start.y, start.z};
+            Vector3 end2 = {end.x + 0.03f, end.y, end.z};
+            DrawLine3D(start2, end2, border_medium);
+            
+            Vector3 start3 = {start.x, start.y, start.z + 0.03f};
+            Vector3 end3 = {end.x, end.y, end.z + 0.03f};
+            DrawLine3D(start3, end3, border_dark);
+        }
+        
+        
+        int num_particles = 12; 
+        float rotation_speed = time * 1.5f;
+        float particle_radius = core::CELL_SIZE * 0.45f;
+        
+        for (int i = 0; i < num_particles; i++) {
+            float angle = (i * 2.0f * PI / num_particles) + rotation_speed;
+            float particle_height = 0.4f + 0.3f * sinf(time * 2.5f + i);
+            
+            Vector3 particle_pos = {
+                pos.x + particle_radius * cosf(angle),
+                particle_height,
+                pos.z + particle_radius * sinf(angle)
+            };
+            
+            
+            Color particle_color = {255, 255, 255, static_cast<unsigned char>(200 + 55 * sinf(time * 4.0f + i))};
+            DrawCube(particle_pos, 0.05f, 0.05f, 0.05f, particle_color);
+            
+            
+            Color particle_halo = {255, 255, 100, static_cast<unsigned char>(100 + 50 * sinf(time * 4.0f + i))};
+            DrawCube(particle_pos, 0.08f, 0.08f, 0.08f, particle_halo);
+        }
+        
+        
+        
+        float halo_size1 = core::CELL_SIZE * 1.5f;
+        float halo_alpha1 = 0.3f + 0.2f * sinf(time * 2.0f);
+        Color halo_color1 = {255, 255, 150, static_cast<unsigned char>(halo_alpha1 * 150)};
+        
+        Vector3 halo_pos1 = {pos.x, 0.003f, pos.z};
+        DrawCube(halo_pos1, halo_size1, 0.015f, halo_size1, halo_color1);
+        
+        
+        float halo_size2 = core::CELL_SIZE * 1.1f;
+        float halo_alpha2 = 0.5f + 0.4f * sinf(time * 3.0f);
+        Color halo_color2 = {255, 255, 0, static_cast<unsigned char>(halo_alpha2 * 200)};
+        
+        Vector3 halo_pos2 = {pos.x, 0.007f, pos.z};
+        DrawCube(halo_pos2, halo_size2, 0.02f, halo_size2, halo_color2);
+    }
+
+    std::pair<int, int> SceneRenderer::screen_to_tile_coordinates(const Camera& camera, Vector2 mouse_pos, int, int) {
+        
+        Ray mouse_ray = GetScreenToWorldRay(mouse_pos, camera);
+        
+        
+        float t = -mouse_ray.position.y / mouse_ray.direction.y;
+        
+        if (t <= 0) {
+            return {-1, -1}; 
+        }
+        
+        Vector3 intersection = {
+            mouse_ray.position.x + t * mouse_ray.direction.x,
+            0.0f,
+            mouse_ray.position.z + t * mouse_ray.direction.z
+        };
+        
+        
+        
+        
+        int tile_x = static_cast<int>(floorf(intersection.x / core::CELL_SIZE + 0.5f));
+        int tile_y = static_cast<int>(floorf(intersection.z / core::CELL_SIZE + 0.5f));
+        
+        return {tile_x, tile_y};
+    }
+
+    bool SceneRenderer::is_valid_tile(int x, int y, int grid_width, int grid_height) {
+        return x >= 0 && x < grid_width && y >= 0 && y < grid_height;
     }
 }

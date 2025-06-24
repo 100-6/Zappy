@@ -4,6 +4,7 @@
 #include "Graphics/UI/DebugInfoPanel.hpp"
 #include "Graphics/UI/ResourceLegendPanel.hpp"
 #include "Graphics/UI/GameStatsPanel.hpp"
+#include "Graphics/UI/TileInfoPanel.hpp"
 
 namespace zappy::graphics {
     UIRenderer::UIRenderer() 
@@ -11,7 +12,8 @@ namespace zappy::graphics {
         , team_list_panel(std::make_unique<TeamListPanel>())
         , debug_info_panel(std::make_unique<DebugInfoPanel>())
         , resource_legend_panel(std::make_unique<ResourceLegendPanel>())
-        , game_stats_panel(std::make_unique<GameStatsPanel>()) {
+        , game_stats_panel(std::make_unique<GameStatsPanel>())
+        , tile_info_panel(std::make_unique<TileInfoPanel>()) {
     }
     
     UIRenderer::~UIRenderer() = default;
@@ -52,6 +54,11 @@ namespace zappy::graphics {
             game_stats_panel->render(panel_x, panel_y, panel_height, resource_panel_height, 
                                    player_count, egg_count, show_numbers);
         }
+        
+        
+        if (tile_info_panel) {
+            tile_info_panel->render(game_state);
+        }
     }
     
     void UIRenderer::render_message(const std::string& message) {
@@ -60,5 +67,29 @@ namespace zappy::graphics {
                  GetScreenHeight() / 2 - 15, 
                  30, 
                  LIGHTGRAY);
+    }
+    
+    
+    void UIRenderer::set_selected_tile(int x, int y) {
+        if (tile_info_panel) {
+            tile_info_panel->set_selected_tile(x, y);
+        }
+    }
+    
+    void UIRenderer::clear_selected_tile() {
+        if (tile_info_panel) {
+            tile_info_panel->clear_selection();
+        }
+    }
+    
+    bool UIRenderer::has_selected_tile() const {
+        return tile_info_panel && tile_info_panel->has_selection();
+    }
+    
+    std::pair<int, int> UIRenderer::get_selected_tile() const {
+        if (tile_info_panel) {
+            return tile_info_panel->get_selected_tile();
+        }
+        return {-1, -1};
     }
 } 
