@@ -46,54 +46,50 @@ static int calculate_resource_quantity(server_t *server, int resource_type)
     return (int)(map_size * density);
 }
 
-static void clear_tile_resources(tile_t *tile)
+static void spawn_resource_randomly(server_t *server, int resource, int count)
 {
-    for (int r = 0; r < RESOURCE_TYPE_COUNT; r++)
-        tile->resources[r] = 0;
-}
-
-static void clear_row_resources(server_t *server, int y)
-{
-    for (int x = 0; x < server->config.width; x++)
-        clear_tile_resources(&server->config.map.tiles[y][x]);
-}
-
-static void clear_all_resources(server_t *server)
-{
-    for (int y = 0; y < server->config.height; y++)
-        clear_row_resources(server, y);
-}
-
-static void spawn_single_resource(server_t *server, int resource_type, int qty)
-{
-    int x;
-    int y;
     tile_t *tile;
+    int x = -1;
+    int y = -1;
 
-    for (int i = 0; i < qty; i++) {
+    for (int i = 0; i < count; i++) {
         x = get_random(server->config.width - 1);
         y = get_random(server->config.height - 1);
         tile = &server->config.map.tiles[y][x];
-        tile->resources[resource_type]++;
+        tile->resources[resource]++;
+        send_tile_update_to_gui(server, x, y);
     }
 }
 
-static void send_all_tiles_update(server_t *server)
+static int count_resource_on_map(server_t *server, int resource)
 {
+    int total = 0;
+    tile_t *tile;
+
     for (int y = 0; y < server->config.height; y++) {
-        for (int x = 0; x < server->config.width; x++)
-            send_tile_update_to_gui(server, x, y);
+        for (int x = 0; x < server->config.width; x++) {
+            tile = &server->config.map.tiles[y][x];
+            total += tile->resources[resource];
+        }
     }
+    return total;
+}
+
+static void spawn_missing_resource(server_t *server, int resource)
+{
+    int expected_qty = calculate_resource_quantity(server, resource);
+    int current_qty = count_resource_on_map(server, resource);
+    int to_spawn = expected_qty - current_qty;
+
+    if (to_spawn <= 0)
+        return;
+
+    spawn_resource_randomly(server, resource, to_spawn);
 }
 
 void spawn_resources(server_t *server)
 {
-    int quantity;
-
-    clear_all_resources(server);
-    for (int resource = 0; resource < RESOURCE_TYPE_COUNT; resource++) {
-        quantity = calculate_resource_quantity(server, resource);
-        spawn_single_resource(server, resource, quantity);
-    }
-    send_all_tiles_update(server);
+    for (int resource = 0; resource < RESOURCE_TYPE_COUNT; resource++)
+        spawn_missing_resource(server, resource);
 }
+

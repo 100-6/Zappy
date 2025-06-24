@@ -59,8 +59,8 @@ static void init_eggs(server_t *server)
         for (int j = 0; j < server->available_slots[i]; j++) {
             info.id = get_next_egg_id();
             info.team_name = my_strdup(server->config.teams[i]);
-            info.x = get_random(server->config.width);
-            info.y = get_random(server->config.height);
+            info.x = get_random(server->config.width - 1);
+            info.y = get_random(server->config.height - 1);
             server->config.eggs = add_list_egg(server->config.eggs, info);
             printf("New eggs laid: %d\n", info.id);
             free(info.team_name);
@@ -76,7 +76,6 @@ static void init_data_server(server_t *server)
     server->tick = 0;
     server->pending_connections = NULL;
     init_eggs(server);
-    //spawn_resources(server);
 }
 
 int init_server(server_t *server)
