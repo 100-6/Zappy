@@ -16,11 +16,11 @@ namespace zappy::commands {
             updated_player.position = position_;
             updated_player.orientation = orientation_;
             
-            // Debug output commented for performance
-            // std::cout << "DEBUG: Updating player " << player_id_ 
-            //           << " position to (" << position_.x << ", " 
-            //           << position_.y << ", " << position_.z 
-            //           << ") orientation: " << static_cast<int>(orientation_) << std::endl;
+            
+            
+            
+            
+            
             
             game_state.update_player(player_id_, updated_player);
         } else {

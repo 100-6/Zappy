@@ -22,6 +22,7 @@ namespace zappy::commands {
         std::unique_ptr<interfaces::ICommand> create_plv_command(const std::vector<std::string>& tokens);
         std::unique_ptr<interfaces::ICommand> create_pin_command(const std::vector<std::string>& tokens);
         std::unique_ptr<interfaces::ICommand> create_pic_command(const std::vector<std::string>& tokens);
+        std::unique_ptr<interfaces::ICommand> create_pie_command(const std::vector<std::string>& tokens);
         std::unique_ptr<interfaces::ICommand> create_enw_command(const std::vector<std::string>& tokens);
         std::unique_ptr<interfaces::ICommand> create_pdi_command(const std::vector<std::string>& tokens);
         std::unique_ptr<interfaces::ICommand> create_edi_command(const std::vector<std::string>& tokens);

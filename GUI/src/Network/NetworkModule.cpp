@@ -31,7 +31,7 @@ namespace zappy::network {
     
     std::optional<std::string> NetworkModule::get_next_message() {
         auto message = tcp_client_->get_next_message();
-        // std::cout << "NetworkModule: Received message: " << (message ? *message : "None") << std::endl;
+        
         if (message) {
             messages_received_count_++;
         }
@@ -51,32 +51,32 @@ namespace zappy::network {
     }
     
     bool NetworkModule::send_graphic_mode_request() {
-        // std::cout << "NetworkModule: Sending GRAPHIC mode request" << std::endl;
+        
         return send_command("GRAPHIC");
     }
     
     bool NetworkModule::send_team_names_request() {
-        // std::cout << "NetworkModule: Sending team names request" << std::endl;
+        
         return send_command("tna");
     }
 
     bool NetworkModule::send_time_unit_request() {
-        // std::cout << "NetworkModule: Sending time unit request" << std::endl;
+        
         return send_command("sgt");
     }
     
     bool NetworkModule::send_time_unit_modification(int time) {
-        // std::cout << "NetworkModule: Sending time unit modification: " << time << std::endl;
+        
         return send_command("sst " + std::to_string(time));
     }
     
     bool NetworkModule::send_map_content_request() {
-        // std::cout << "NetworkModule: Sending map content request" << std::endl;
+        
         return send_command("mct");
     }
     
     bool NetworkModule::send_tile_content_request(int x, int y) {
-        // std::cout << "NetworkModule: Sending tile content request for (" << x << ", " << y << ")" << std::endl;
+        
         return send_command("bct " + std::to_string(x) + " " + std::to_string(y));
     }
     

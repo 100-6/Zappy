@@ -7,6 +7,7 @@
 #include "Commands/Game/PlayerLevelCommand.hpp"
 #include "Commands/Game/PlayerInventoryCommand.hpp"
 #include "Commands/Game/PlayerIncantationCompleteCommand.hpp"
+#include "Commands/Game/PlayerIncantationEndCommand.hpp"
 #include "Commands/Game/EggNewCommand.hpp"
 #include "Commands/Game/PlayerDeathCommand.hpp"
 #include "Commands/Game/EggDeathCommand.hpp"
@@ -27,6 +28,7 @@ namespace zappy::commands {
         command_creators_["plv"] = [this](const auto& tokens) { return create_plv_command(tokens); };
         command_creators_["pin"] = [this](const auto& tokens) { return create_pin_command(tokens); };
         command_creators_["pic"] = [this](const auto& tokens) { return create_pic_command(tokens); };
+        command_creators_["pie"] = [this](const auto& tokens) { return create_pie_command(tokens); };
         command_creators_["enw"] = [this](const auto& tokens) { return create_enw_command(tokens); };
         command_creators_["pdi"] = [this](const auto& tokens) { return create_pdi_command(tokens); };
         command_creators_["edi"] = [this](const auto& tokens) { return create_edi_command(tokens); };
@@ -214,6 +216,21 @@ namespace zappy::commands {
                 return std::make_unique<PlayerIncantationCompleteCommand>(x, y, level, player_ids);
             } catch (const std::exception& e) {
                 std::cerr << "Error parsing pic command: " << e.what() << std::endl;
+            }
+        }
+        return nullptr;
+    }
+
+    std::unique_ptr<interfaces::ICommand> CommandFactory::create_pie_command(const std::vector<std::string>& tokens) {
+        if (tokens.size() >= 4) {
+            try {
+                int x = std::stoi(tokens[1]);
+                int y = std::stoi(tokens[2]);
+                int result = std::stoi(tokens[3]);
+                
+                return std::make_unique<PlayerIncantationEndCommand>(x, y, result);
+            } catch (const std::exception& e) {
+                std::cerr << "Error parsing pie command: " << e.what() << std::endl;
             }
         }
         return nullptr;
