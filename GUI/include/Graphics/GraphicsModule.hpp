@@ -42,6 +42,7 @@ namespace zappy::graphics {
         void notify_player_spawn(core::PlayerId player_id);
         void add_level_up_effect(int x, int y);
         void remove_level_up_effect(int x, int y);
+        void notify_game_end(const core::TeamName& winning_team);
         
         void set_selected_tile(int x, int y);
         void clear_selected_tile();

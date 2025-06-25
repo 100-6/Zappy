@@ -5,6 +5,7 @@
 #include "Graphics/UI/ResourceLegendPanel.hpp"
 #include "Graphics/UI/GameStatsPanel.hpp"
 #include "Graphics/UI/TileInfoPanel.hpp"
+#include "Graphics/UI/VictoryScreen.hpp"
 
 namespace zappy::graphics {
     UIRenderer::UIRenderer() 
@@ -13,7 +14,8 @@ namespace zappy::graphics {
         , debug_info_panel(std::make_unique<DebugInfoPanel>())
         , resource_legend_panel(std::make_unique<ResourceLegendPanel>())
         , game_stats_panel(std::make_unique<GameStatsPanel>())
-        , tile_info_panel(std::make_unique<TileInfoPanel>()) {
+        , tile_info_panel(std::make_unique<TileInfoPanel>())
+        , victory_screen(std::make_unique<VictoryScreen>()) {
     }
     
     UIRenderer::~UIRenderer() = default;
@@ -59,6 +61,11 @@ namespace zappy::graphics {
         if (tile_info_panel) {
             tile_info_panel->render(game_state);
         }
+        
+        // Render victory screen (should be rendered last to be on top)
+        if (victory_screen) {
+            victory_screen->render();
+        }
     }
     
     void UIRenderer::render_message(const std::string& message) {
@@ -91,5 +98,17 @@ namespace zappy::graphics {
             return tile_info_panel->get_selected_tile();
         }
         return {-1, -1};
+    }
+    
+    void UIRenderer::show_victory(const std::string& winning_team) {
+        if (victory_screen) {
+            victory_screen->show_victory(winning_team);
+        }
+    }
+    
+    void UIRenderer::hide_victory() {
+        if (victory_screen) {
+            victory_screen->hide_victory();
+        }
     }
 } 

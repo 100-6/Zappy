@@ -14,6 +14,7 @@ namespace zappy::graphics {
     class ResourceLegendPanel;
     class GameStatsPanel;
     class TileInfoPanel;
+    class VictoryScreen;
 }
 
 namespace zappy::graphics {
@@ -35,6 +36,10 @@ namespace zappy::graphics {
         bool has_selected_tile() const;
         std::pair<int, int> get_selected_tile() const;
         
+        // Victory screen management
+        void show_victory(const std::string& winning_team);
+        void hide_victory();
+        
     private:
         
         std::unique_ptr<InstructionCard> instruction_card;
@@ -43,5 +48,6 @@ namespace zappy::graphics {
         std::unique_ptr<ResourceLegendPanel> resource_legend_panel;
         std::unique_ptr<GameStatsPanel> game_stats_panel;
         std::unique_ptr<TileInfoPanel> tile_info_panel;
+        std::unique_ptr<VictoryScreen> victory_screen;
     };
 } 

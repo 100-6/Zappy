@@ -15,6 +15,7 @@
 #include "Commands/Handlers/NameOfTeams.hpp"
 #include "Commands/Game/TimeUnitRequest.hpp"
 #include "Commands/Game/TimeUnitModification.hpp"
+#include "Commands/Game/GameEndCommand.hpp"
 #include <sstream>
 #include <iostream>
 
@@ -36,6 +37,7 @@ namespace zappy::commands {
         command_creators_["tna"] = [this](const auto& tokens) { return create_tna_command(tokens); };
         command_creators_["sgt"] = [this](const auto& tokens) { return create_sgt_command(tokens); };
         command_creators_["sst"] = [this](const auto& tokens) { return create_sst_command(tokens); };
+        command_creators_["seg"] = [this](const auto& tokens) { return create_seg_command(tokens); };
     }
     
     std::unique_ptr<interfaces::ICommand> CommandFactory::create_command(const std::string& message) {
@@ -303,6 +305,14 @@ namespace zappy::commands {
             } catch (const std::exception& e) {
                 std::cerr << "Error parsing ebo command: " << e.what() << std::endl;
             }
+        }
+        return nullptr;
+    }
+    
+    std::unique_ptr<interfaces::ICommand> CommandFactory::create_seg_command(const std::vector<std::string>& tokens) {
+        if (tokens.size() >= 2) {
+            const core::TeamName& winning_team = tokens[1];
+            return std::make_unique<GameEndCommand>(winning_team);
         }
         return nullptr;
     }

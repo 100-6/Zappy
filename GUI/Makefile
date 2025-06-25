@@ -35,6 +35,7 @@ src/Commands/Game/PlayerIncantationEndCommand.cpp \
           src/Commands/Game/EggHatchCommand.cpp \
           src/Commands/Game/TimeUnitRequest.cpp \
           src/Commands/Game/TimeUnitModification.cpp \
+          src/Commands/Game/GameEndCommand.cpp \
           src/Graphics/RaylibRenderer.cpp \
           src/Graphics/GraphicsModule.cpp \
           src/Graphics/Input/MenuManager.cpp \
@@ -52,6 +53,7 @@ src/Commands/Game/PlayerIncantationEndCommand.cpp \
           src/Graphics/UI/ResourceLegendPanel.cpp \
           src/Graphics/UI/GameStatsPanel.cpp \
           src/Graphics/UI/TileInfoPanel.cpp \
+          src/Graphics/UI/VictoryScreen.cpp \
           src/Graphics/Rendering/SceneRenderer.cpp \
           src/Graphics/Rendering/ModelManager.cpp \
           src/Graphics/Rendering/EntityRenderer.cpp \

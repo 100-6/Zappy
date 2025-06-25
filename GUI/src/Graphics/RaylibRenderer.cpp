@@ -93,4 +93,10 @@ namespace zappy::graphics {
             graphics_module_->remove_level_up_effect(x, y);
         }
     }
+    
+    void RaylibRenderer::notify_game_end(const core::TeamName& winning_team) {
+        if (graphics_module_) {
+            graphics_module_->notify_game_end(winning_team);
+        }
+    }
 }

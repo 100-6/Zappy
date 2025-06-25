@@ -31,6 +31,7 @@ namespace zappy::graphics {
         void notify_player_spawn(core::PlayerId player_id) override;
         void add_level_up_effect(int x, int y) override;
         void remove_level_up_effect(int x, int y) override;
+        void notify_game_end(const core::TeamName& winning_team) override;
         
         void set_network_command_callback(std::function<void(const std::string&)> callback);
         

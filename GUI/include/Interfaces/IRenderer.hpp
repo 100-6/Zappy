@@ -26,5 +26,6 @@ namespace zappy::interfaces {
         virtual void notify_player_spawn(core::PlayerId player_id) = 0;
         virtual void add_level_up_effect(int x, int y) = 0;
         virtual void remove_level_up_effect(int x, int y) = 0;
+        virtual void notify_game_end(const core::TeamName& winning_team) = 0;
     };
 }

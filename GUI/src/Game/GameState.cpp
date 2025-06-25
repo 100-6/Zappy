@@ -2,7 +2,7 @@
 #include <algorithm>
 
 namespace zappy::game {
-    GameState::GameState() : map_width_(0), map_height_(0) {}
+    GameState::GameState() : map_width_(0), map_height_(0), game_ended_(false), winning_team_("") {}
     
     void GameState::set_map_size(int width, int height) {
         map_width_ = width;
@@ -87,5 +87,21 @@ namespace zappy::game {
     
     const std::vector<core::TeamName>& GameState::get_team_names() const {
         return team_names_;
+    }
+    
+    void GameState::set_game_ended(bool ended) {
+        game_ended_ = ended;
+    }
+    
+    bool GameState::is_game_ended() const {
+        return game_ended_;
+    }
+    
+    void GameState::set_winning_team(const core::TeamName& team) {
+        winning_team_ = team;
+    }
+    
+    const core::TeamName& GameState::get_winning_team() const {
+        return winning_team_;
     }
 }

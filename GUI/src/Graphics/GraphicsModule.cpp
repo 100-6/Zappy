@@ -175,7 +175,17 @@ namespace zappy::graphics {
         }
     }
 
-    
+    void GraphicsModule::notify_game_end(const core::TeamName& winning_team) {
+        std::cout << "🎉 GAME ENDED! 🎉" << std::endl;
+        std::cout << "🏆 Winner: " << winning_team << " 🏆" << std::endl;
+        
+        // Show visual victory screen
+        if (ui_renderer_) {
+            ui_renderer_->show_victory(winning_team);
+        }
+    }
+
+    // Tile selection management
     void GraphicsModule::set_selected_tile(int x, int y) {
         if (scene_renderer_) {
             scene_renderer_->set_selected_tile(x, y);
