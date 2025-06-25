@@ -11,7 +11,7 @@
 
 namespace zappy::graphics {
     EntityRenderer::EntityRenderer(interfaces::IGameState* game_state, const ModelManager& model_manager)
-        : game_state_(game_state), model_manager_(model_manager), trees_enabled_(true), next_team_index_(0) {
+        : game_state_(game_state), model_manager_(model_manager), trees_enabled_(true), hitboxes_enabled_(false), next_team_index_(0) {
     }
     
     void EntityRenderer::render_players() {
@@ -243,7 +243,7 @@ namespace zappy::graphics {
     }
     
     void EntityRenderer::render_player_auras() {
-        if (!game_state_) return;
+        if (!game_state_ || !hitboxes_enabled_) return;
         
         const auto& players = game_state_->get_all_players();
         for (const auto& [player_id, player] : players) {

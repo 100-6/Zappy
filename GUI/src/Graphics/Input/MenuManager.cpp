@@ -118,6 +118,10 @@ namespace zappy::graphics {
         return state_->are_trees_enabled();
     }
     
+    bool MenuManager::are_hitboxes_enabled() const {
+        return state_->are_hitboxes_enabled();
+    }
+    
     void MenuManager::toggle_menu() {
         state_->set_menu_open(!state_->is_menu_open());
         update_cursor_state();
@@ -170,6 +174,10 @@ namespace zappy::graphics {
                     state_->set_player_list_just_opened(true);
                 }
             }
+        }
+        
+        if (IsKeyPressed(KEY_H) && !state_->is_menu_open() && !state_->is_keybinds_shown() && !state_->is_time_unit_editing()) {
+            state_->toggle_hitboxes();
         }
     }
     

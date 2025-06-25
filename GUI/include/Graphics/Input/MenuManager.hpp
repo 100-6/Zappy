@@ -38,6 +38,7 @@ namespace zappy::graphics {
         bool are_numbers_displayed() const;
         bool is_camera_locked() const;
         bool are_trees_enabled() const;
+        bool are_hitboxes_enabled() const;
         
         void toggle_menu();
         

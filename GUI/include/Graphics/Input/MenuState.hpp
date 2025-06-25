@@ -58,6 +58,9 @@ namespace zappy::graphics {
         bool are_trees_enabled() const { return trees_enabled_; }
         void toggle_trees() { trees_enabled_ = !trees_enabled_; }
         
+        bool are_hitboxes_enabled() const { return hitboxes_enabled_; }
+        void toggle_hitboxes() { hitboxes_enabled_ = !hitboxes_enabled_; }
+        
     private:
         bool menu_open_;
         bool show_keybinds_;
@@ -74,5 +77,6 @@ namespace zappy::graphics {
         bool show_player_list_;
         bool player_list_just_opened_;
         bool trees_enabled_;
+        bool hitboxes_enabled_;
     };
 } 

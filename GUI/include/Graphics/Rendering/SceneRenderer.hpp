@@ -23,6 +23,7 @@ namespace zappy::graphics {
         void render_scene(const Camera& camera, int grid_width, int grid_height, bool menu_open = false);
         void set_game_state(interfaces::IGameState* game_state);
         void set_trees_enabled(bool enabled);
+        void set_hitboxes_enabled(bool enabled);
         void add_level_up_effect(int x, int y);
         void remove_level_up_effect(int x, int y);
         void add_broadcast_effect(core::PlayerId player_id, const std::string& message);

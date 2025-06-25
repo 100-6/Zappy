@@ -34,6 +34,9 @@ namespace zappy::graphics {
         void set_game_state(interfaces::IGameState* game_state) { game_state_ = game_state; }
         void set_trees_enabled(bool enabled) { trees_enabled_ = enabled; }
         bool are_trees_enabled() const { return trees_enabled_; }
+        
+        void set_hitboxes_enabled(bool enabled) { hitboxes_enabled_ = enabled; }
+        bool are_hitboxes_enabled() const { return hitboxes_enabled_; }
 
     private:
         Color get_resource_color(int resource_type);
@@ -48,6 +51,7 @@ namespace zappy::graphics {
         interfaces::IGameState* game_state_;
         const ModelManager& model_manager_;
         bool trees_enabled_;
+        bool hitboxes_enabled_;
         
         
         std::unordered_map<std::string, int> team_indices_;

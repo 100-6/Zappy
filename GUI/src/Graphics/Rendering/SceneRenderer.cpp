@@ -67,6 +67,10 @@ namespace zappy::graphics {
         entity_renderer_->set_trees_enabled(enabled);
     }
     
+    void SceneRenderer::set_hitboxes_enabled(bool enabled) {
+        entity_renderer_->set_hitboxes_enabled(enabled);
+    }
+    
     void SceneRenderer::add_level_up_effect(int x, int y) {
         effect_renderer_->add_level_up_effect(x, y);
     }
