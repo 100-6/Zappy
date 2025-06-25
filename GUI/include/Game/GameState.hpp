@@ -30,6 +30,12 @@ namespace zappy::game {
         void add_team_name(const core::TeamName& team_name) override;
         const std::vector<core::TeamName>& get_team_names() const override;
         
+        
+        void set_game_ended(bool ended) override;
+        bool is_game_ended() const override;
+        void set_winning_team(const core::TeamName& team) override;
+        const core::TeamName& get_winning_team() const override;
+        
     private:
         bool is_valid_position(int x, int y) const;
         
@@ -42,5 +48,9 @@ namespace zappy::game {
         mutable interfaces::TileContent empty_tile_;
         std::vector<core::TeamName> team_names_;
         std::vector<interfaces::Egg> eggs_;
+        
+        
+        bool game_ended_;
+        core::TeamName winning_team_;
     };
 }

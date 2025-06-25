@@ -4,6 +4,7 @@
 #include "Graphics/Input/EscapeMenu.hpp"
 #include "Graphics/Input/KeybindsPopup.hpp"
 #include "Graphics/Input/PlayerListPopup.hpp"
+#include "Graphics/UI/PlayerInventoryPopup.hpp"
 #include "Interfaces/IGameState.hpp"
 #include <raylib.h>
 #include <memory>
@@ -14,6 +15,7 @@ namespace zappy::graphics {
     
     using TimeUnitEditCallback = std::function<void(int)>;
     using CameraLockCallback = std::function<void(bool)>;
+    using PlayerInventoryRequestCallback = std::function<void(core::PlayerId)>;
     
     class MenuManager {
     public:
@@ -36,6 +38,8 @@ namespace zappy::graphics {
         bool are_numbers_displayed() const;
         bool is_camera_locked() const;
         bool are_trees_enabled() const;
+        bool are_hitboxes_enabled() const;
+        bool is_grass_enabled() const;
         
         void toggle_menu();
         
@@ -44,8 +48,12 @@ namespace zappy::graphics {
         
         void set_time_unit_edit_callback(TimeUnitEditCallback callback) { time_unit_edit_callback_ = callback; }
         void set_camera_lock_callback(CameraLockCallback callback) { camera_lock_callback_ = callback; }
+        void set_player_inventory_request_callback(PlayerInventoryRequestCallback callback) { 
+            player_inventory_popup_->set_inventory_request_callback(callback); 
+        }
         
         PlayerListPopup& get_player_list_popup() { return *player_list_popup_; }
+        PlayerInventoryPopup& get_player_inventory_popup() { return *player_inventory_popup_; }
         
     private:
         void handle_global_input();
@@ -58,6 +66,7 @@ namespace zappy::graphics {
         std::unique_ptr<EscapeMenu> escape_menu_;
         std::unique_ptr<KeybindsPopup> keybinds_popup_;
         std::unique_ptr<PlayerListPopup> player_list_popup_;
+        std::unique_ptr<PlayerInventoryPopup> player_inventory_popup_;
         
         
         TimeUnitEditCallback time_unit_edit_callback_;

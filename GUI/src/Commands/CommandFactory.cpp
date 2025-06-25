@@ -12,11 +12,14 @@
 #include "Commands/Game/PlayerDeathCommand.hpp"
 #include "Commands/Game/EggDeathCommand.hpp"
 #include "Commands/Game/EggHatchCommand.hpp"
+#include "Commands/Game/PlayerBroadcastCommand.hpp"
 #include "Commands/Handlers/NameOfTeams.hpp"
 #include "Commands/Game/TimeUnitRequest.hpp"
 #include "Commands/Game/TimeUnitModification.hpp"
+#include "Commands/Game/GameEndCommand.hpp"
 #include <sstream>
 #include <iostream>
+#include <cctype>
 
 namespace zappy::commands {
     CommandFactory::CommandFactory() {
@@ -33,9 +36,11 @@ namespace zappy::commands {
         command_creators_["pdi"] = [this](const auto& tokens) { return create_pdi_command(tokens); };
         command_creators_["edi"] = [this](const auto& tokens) { return create_edi_command(tokens); };
         command_creators_["ebo"] = [this](const auto& tokens) { return create_ebo_command(tokens); };
+        command_creators_["pbc"] = [this](const auto& tokens) { return create_pbc_command(tokens); };
         command_creators_["tna"] = [this](const auto& tokens) { return create_tna_command(tokens); };
         command_creators_["sgt"] = [this](const auto& tokens) { return create_sgt_command(tokens); };
         command_creators_["sst"] = [this](const auto& tokens) { return create_sst_command(tokens); };
+        command_creators_["seg"] = [this](const auto& tokens) { return create_seg_command(tokens); };
     }
     
     std::unique_ptr<interfaces::ICommand> CommandFactory::create_command(const std::string& message) {
@@ -120,7 +125,7 @@ namespace zappy::commands {
                 auto id = static_cast<core::PlayerId>(std::stoul(tokens[1].substr(1)));
                 int x = std::stoi(tokens[2]);
                 int y = std::stoi(tokens[3]);
-                auto orientation = static_cast<core::Direction>(std::stoi(tokens[4]));
+                auto orientation = parse_orientation(tokens[4]);
                 int level = std::stoi(tokens[5]);
                 core::TeamName team = tokens[6];
                 
@@ -138,7 +143,7 @@ namespace zappy::commands {
                 auto id = static_cast<core::PlayerId>(std::stoul(tokens[1].substr(1)));
                 int x = std::stoi(tokens[2]);
                 int y = std::stoi(tokens[3]);
-                auto orientation = static_cast<core::Direction>(std::stoi(tokens[4]));
+                auto orientation = parse_orientation(tokens[4]);
                 
                 return std::make_unique<PlayerPositionCommand>(id, x, y, orientation);
             } catch (const std::exception& e) {
@@ -305,5 +310,62 @@ namespace zappy::commands {
             }
         }
         return nullptr;
+    }
+    
+    std::unique_ptr<interfaces::ICommand> CommandFactory::create_pbc_command(const std::vector<std::string>& tokens) {
+        if (tokens.size() >= 3) {
+            try {
+                auto player_id = static_cast<core::PlayerId>(std::stoul(tokens[1].substr(1)));
+                
+                
+                std::string message;
+                for (size_t i = 2; i < tokens.size(); ++i) {
+                    if (i > 2) message += " ";
+                    message += tokens[i];
+                }
+                
+                return std::make_unique<PlayerBroadcastCommand>(player_id, message);
+            } catch (const std::exception& e) {
+                std::cerr << "Error parsing pbc command: " << e.what() << std::endl;
+            }
+        }
+        return nullptr;
+    }
+    
+    std::unique_ptr<interfaces::ICommand> CommandFactory::create_seg_command(const std::vector<std::string>& tokens) {
+        if (tokens.size() >= 2) {
+            const core::TeamName& winning_team = tokens[1];
+            return std::make_unique<GameEndCommand>(winning_team);
+        }
+        return nullptr;
+    }
+
+    core::Direction CommandFactory::parse_orientation(const std::string& orientation_str) {
+        
+        if (orientation_str.length() == 1 && std::isdigit(orientation_str[0])) {
+            int orientation_int = std::stoi(orientation_str);
+            if (orientation_int >= 1 && orientation_int <= 4) {
+                return static_cast<core::Direction>(orientation_int);
+            }
+        }
+        
+        
+        if (orientation_str.length() == 1) {
+            char orientation_char = orientation_str[0];
+            switch (orientation_char) {
+                case 'N':
+                    return core::Direction::North;
+                case 'E':
+                    return core::Direction::East;
+                case 'S':
+                    return core::Direction::South;
+                case 'O':
+                    return core::Direction::West;
+                default:
+                    break;
+            }
+        }
+        
+        throw std::invalid_argument("Invalid orientation: " + orientation_str);
     }
 }

@@ -22,6 +22,13 @@ namespace zappy::graphics {
         menu_manager_->set_camera_lock_callback([this](bool locked) {
             camera_controller_->set_camera_locked(locked);
         });
+        
+        
+        scene_renderer_->set_player_click_callback([this](core::PlayerId player_id) {
+            if (menu_manager_) {
+                menu_manager_->get_player_inventory_popup().show_player_inventory(player_id);
+            }
+        });
     }
     
     bool GraphicsModule::initialize(int width, int height, const std::string& title) {
@@ -93,6 +100,8 @@ namespace zappy::graphics {
         
         
         scene_renderer_->set_trees_enabled(menu_manager_->are_trees_enabled());
+        scene_renderer_->set_hitboxes_enabled(menu_manager_->are_hitboxes_enabled());
+        scene_renderer_->set_grass_enabled(menu_manager_->is_grass_enabled());
         
         scene_renderer_->render_scene(camera_controller_->get_camera(), grid_width_, grid_height_, menu_manager_->is_menu_open());
         
@@ -151,6 +160,12 @@ namespace zappy::graphics {
         network_command_callback_ = callback;
     }
     
+    void GraphicsModule::set_player_inventory_request_callback(PlayerInventoryRequestCallback callback) {
+        if (menu_manager_) {
+            menu_manager_->set_player_inventory_request_callback(callback);
+        }
+    }
+    
     void GraphicsModule::notify_player_death(core::PlayerId player_id) {
         if (menu_manager_) {
             menu_manager_->get_player_list_popup().mark_player_as_dead(player_id);
@@ -172,6 +187,22 @@ namespace zappy::graphics {
     void GraphicsModule::remove_level_up_effect(int x, int y) {
         if (scene_renderer_) {
             scene_renderer_->remove_level_up_effect(x, y);
+        }
+    }
+
+    void GraphicsModule::notify_game_end(const core::TeamName& winning_team) {
+        std::cout << "🎉 GAME ENDED! 🎉" << std::endl;
+        std::cout << "🏆 Winner: " << winning_team << " 🏆" << std::endl;
+        
+        
+        if (ui_renderer_) {
+            ui_renderer_->show_victory(winning_team);
+        }
+    }
+    
+    void GraphicsModule::add_broadcast_effect(core::PlayerId player_id, const std::string& message) {
+        if (scene_renderer_) {
+            scene_renderer_->add_broadcast_effect(player_id, message);
         }
     }
 

@@ -8,6 +8,7 @@ namespace zappy::graphics {
         escape_menu_ = std::make_unique<EscapeMenu>(*state_, *renderer_);
         keybinds_popup_ = std::make_unique<KeybindsPopup>(*state_, *renderer_);
         player_list_popup_ = std::make_unique<PlayerListPopup>(*state_, *renderer_);
+        player_inventory_popup_ = std::make_unique<PlayerInventoryPopup>(*state_, *renderer_);
         
         
         current_time_unit_ = 100; 
@@ -29,6 +30,10 @@ namespace zappy::graphics {
         
         if (state_->is_player_list_shown()) {
             player_list_popup_->handle_input();
+        }
+        
+        if (player_inventory_popup_->is_shown()) {
+            player_inventory_popup_->handle_input();
         }
         
         if (state_->is_menu_open()) {
@@ -57,6 +62,10 @@ namespace zappy::graphics {
         
         if (state_->is_player_list_shown()) {
             player_list_popup_->render(game_state);
+        }
+        
+        if (player_inventory_popup_->is_shown()) {
+            player_inventory_popup_->render(game_state);
         }
         
         
@@ -107,6 +116,14 @@ namespace zappy::graphics {
     
     bool MenuManager::are_trees_enabled() const {
         return state_->are_trees_enabled();
+    }
+    
+    bool MenuManager::are_hitboxes_enabled() const {
+        return state_->are_hitboxes_enabled();
+    }
+    
+    bool MenuManager::is_grass_enabled() const {
+        return state_->is_grass_enabled();
     }
     
     void MenuManager::toggle_menu() {
@@ -161,6 +178,14 @@ namespace zappy::graphics {
                     state_->set_player_list_just_opened(true);
                 }
             }
+        }
+        
+        if (IsKeyPressed(KEY_H) && !state_->is_menu_open() && !state_->is_keybinds_shown() && !state_->is_time_unit_editing()) {
+            state_->toggle_hitboxes();
+        }
+        
+        if (IsKeyPressed(KEY_G) && !state_->is_menu_open() && !state_->is_keybinds_shown() && !state_->is_time_unit_editing()) {
+            state_->toggle_grass();
         }
     }
     

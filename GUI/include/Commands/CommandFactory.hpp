@@ -27,9 +27,14 @@ namespace zappy::commands {
         std::unique_ptr<interfaces::ICommand> create_pdi_command(const std::vector<std::string>& tokens);
         std::unique_ptr<interfaces::ICommand> create_edi_command(const std::vector<std::string>& tokens);
         std::unique_ptr<interfaces::ICommand> create_ebo_command(const std::vector<std::string>& tokens);
+        std::unique_ptr<interfaces::ICommand> create_pbc_command(const std::vector<std::string>& tokens);
         std::unique_ptr<interfaces::ICommand> create_tna_command(const std::vector<std::string>& tokens);
         std::unique_ptr<interfaces::ICommand> create_sgt_command(const std::vector<std::string>& tokens);
         std::unique_ptr<interfaces::ICommand> create_sst_command(const std::vector<std::string>& tokens);
+        std::unique_ptr<interfaces::ICommand> create_seg_command(const std::vector<std::string>& tokens);
+        
+        
+        core::Direction parse_orientation(const std::string& orientation_str);
         
         std::unordered_map<std::string, CommandCreator> command_creators_;
     };

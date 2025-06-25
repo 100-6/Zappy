@@ -13,6 +13,7 @@
 namespace zappy::graphics {
     using NetworkCommandCallback = std::function<void(const std::string&)>;
     using PlayerDeathCallback = std::function<void(core::PlayerId)>;
+    using PlayerInventoryRequestCallback = std::function<void(core::PlayerId)>;
     
     class GraphicsModule {
     public:
@@ -37,11 +38,14 @@ namespace zappy::graphics {
         
         
         void set_network_command_callback(NetworkCommandCallback callback);
+        void set_player_inventory_request_callback(PlayerInventoryRequestCallback callback);
         
         void notify_player_death(core::PlayerId player_id);
         void notify_player_spawn(core::PlayerId player_id);
         void add_level_up_effect(int x, int y);
         void remove_level_up_effect(int x, int y);
+        void notify_game_end(const core::TeamName& winning_team);
+        void add_broadcast_effect(core::PlayerId player_id, const std::string& message);
         
         void set_selected_tile(int x, int y);
         void clear_selected_tile();

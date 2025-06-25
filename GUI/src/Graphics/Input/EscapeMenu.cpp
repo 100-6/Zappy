@@ -63,6 +63,14 @@ namespace zappy::graphics {
         if (is_mouse_over_button(trees_button_)) {
             state_.toggle_trees();
         }
+        
+        if (is_mouse_over_button(hitboxes_button_)) {
+            state_.toggle_hitboxes();
+        }
+        
+        if (is_mouse_over_button(grass_button_)) {
+            state_.toggle_grass();
+        }
     }
     
     void EscapeMenu::calculate_layout() {
@@ -71,7 +79,7 @@ namespace zappy::graphics {
         
         
         panel_width_ = 400;
-        panel_height_ = 700;
+        panel_height_ = 760;
         panel_x_ = screen_width_ / 2 - panel_width_ / 2;
         panel_y_ = screen_height_ / 2 - panel_height_ / 2;
         
@@ -117,13 +125,23 @@ namespace zappy::graphics {
             state_.are_trees_enabled() ? "Arbres: ON" : "Arbres: OFF"
         };
         
-        keybinds_button_ = {
+        hitboxes_button_ = {
             screen_width_ / 2 - 140, first_button_y + 420, 280, 45,
+            state_.are_hitboxes_enabled() ? "Hitboxes: ON" : "Hitboxes: OFF"
+        };
+        
+        grass_button_ = {
+            screen_width_ / 2 - 140, first_button_y + 480, 280, 45,
+            state_.is_grass_enabled() ? "Herbe: ON" : "Herbe: OFF"
+        };
+        
+        keybinds_button_ = {
+            screen_width_ / 2 - 140, first_button_y + 540, 280, 45,
             "Raccourcis Clavier"
         };
         
         quit_button_ = {
-            screen_width_ / 2 - 110, first_button_y + 480, 220, 50,
+            screen_width_ / 2 - 110, first_button_y + 600, 220, 50,
             "Quitter le Jeu"
         };
     }
@@ -310,6 +328,38 @@ namespace zappy::graphics {
         
         renderer_.render_button(trees_button_.x, trees_button_.y, trees_button_.width, trees_button_.height,
                                trees_button_.text, trees_hovered, trees_base, trees_highlight, trees_border);
+        
+        bool hitboxes_hovered = is_mouse_over_button(hitboxes_button_);
+        Color hitboxes_base, hitboxes_highlight, hitboxes_border;
+        
+        if (state_.are_hitboxes_enabled()) {
+            hitboxes_base = hitboxes_hovered ? (Color){46, 125, 50, 255} : (Color){34, 139, 34, 255};
+            hitboxes_highlight = hitboxes_hovered ? (Color){66, 145, 70, 255} : (Color){54, 159, 54, 255};
+            hitboxes_border = (Color){107, 142, 35, 255}; 
+        } else {
+            hitboxes_base = hitboxes_hovered ? (Color){180, 102, 65, 255} : (Color){160, 82, 45, 255};
+            hitboxes_highlight = hitboxes_hovered ? (Color){200, 122, 85, 255} : (Color){180, 102, 65, 255};
+            hitboxes_border = (Color){139, 69, 19, 255}; 
+        }
+        
+        renderer_.render_button(hitboxes_button_.x, hitboxes_button_.y, hitboxes_button_.width, hitboxes_button_.height,
+                               hitboxes_button_.text, hitboxes_hovered, hitboxes_base, hitboxes_highlight, hitboxes_border);
+        
+        bool grass_hovered = is_mouse_over_button(grass_button_);
+        Color grass_base, grass_highlight, grass_border;
+        
+        if (state_.is_grass_enabled()) {
+            grass_base = grass_hovered ? (Color){46, 125, 50, 255} : (Color){34, 139, 34, 255};
+            grass_highlight = grass_hovered ? (Color){66, 145, 70, 255} : (Color){54, 159, 54, 255};
+            grass_border = (Color){107, 142, 35, 255}; 
+        } else {
+            grass_base = grass_hovered ? (Color){180, 102, 65, 255} : (Color){160, 82, 45, 255};
+            grass_highlight = grass_hovered ? (Color){200, 122, 85, 255} : (Color){180, 102, 65, 255};
+            grass_border = (Color){139, 69, 19, 255}; 
+        }
+        
+        renderer_.render_button(grass_button_.x, grass_button_.y, grass_button_.width, grass_button_.height,
+                               grass_button_.text, grass_hovered, grass_base, grass_highlight, grass_border);
     }
     
     bool EscapeMenu::is_mouse_over_button(const ButtonInfo& button) {

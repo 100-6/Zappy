@@ -74,6 +74,10 @@ namespace zappy::graphics {
         graphics_module_->set_network_command_callback(callback);
     }
     
+    void RaylibRenderer::set_player_inventory_request_callback(std::function<void(core::PlayerId)> callback) {
+        graphics_module_->set_player_inventory_request_callback(callback);
+    }
+    
     void RaylibRenderer::notify_player_death(core::PlayerId player_id) {
         graphics_module_->notify_player_death(player_id);
     }
@@ -91,6 +95,18 @@ namespace zappy::graphics {
     void RaylibRenderer::remove_level_up_effect(int x, int y) {
         if (graphics_module_) {
             graphics_module_->remove_level_up_effect(x, y);
+        }
+    }
+    
+    void RaylibRenderer::notify_game_end(const core::TeamName& winning_team) {
+        if (graphics_module_) {
+            graphics_module_->notify_game_end(winning_team);
+        }
+    }
+    
+    void RaylibRenderer::add_broadcast_effect(core::PlayerId player_id, const std::string& message) {
+        if (graphics_module_) {
+            graphics_module_->add_broadcast_effect(player_id, message);
         }
     }
 }
