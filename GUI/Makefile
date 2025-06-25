@@ -52,7 +52,11 @@ src/Commands/Game/PlayerIncantationEndCommand.cpp \
           src/Graphics/UI/ResourceLegendPanel.cpp \
           src/Graphics/UI/GameStatsPanel.cpp \
           src/Graphics/UI/TileInfoPanel.cpp \
-          src/Graphics/Rendering/SceneRenderer.cpp
+          src/Graphics/Rendering/SceneRenderer.cpp \
+          src/Graphics/Rendering/ModelManager.cpp \
+          src/Graphics/Rendering/EntityRenderer.cpp \
+          src/Graphics/Rendering/EffectRenderer.cpp \
+          src/Graphics/Rendering/InputHandler.cpp
 
 OBJECTS = $(SOURCES:.cpp=.o)
 TARGET = zappy_gui
