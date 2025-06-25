@@ -32,6 +32,9 @@ namespace zappy::commands {
         std::unique_ptr<interfaces::ICommand> create_sst_command(const std::vector<std::string>& tokens);
         std::unique_ptr<interfaces::ICommand> create_seg_command(const std::vector<std::string>& tokens);
         
+        
+        core::Direction parse_orientation(const std::string& orientation_str);
+        
         std::unordered_map<std::string, CommandCreator> command_creators_;
     };
 }

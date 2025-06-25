@@ -62,6 +62,7 @@ namespace zappy::graphics {
             tile_info_panel->render(game_state);
         }
         
+        
         if (victory_screen) {
             victory_screen->render();
         }

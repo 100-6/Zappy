@@ -30,14 +30,39 @@ namespace zappy::graphics {
                 player.position.z * core::CELL_SIZE
             };
 
+            
+            
+            
+            float rotation_angle = 0.0f;
+            const float model_base_offset = 180.0f; 
+            
+            switch (player.orientation) {
+                case core::Direction::North:
+                    rotation_angle = 0.0f + model_base_offset;      
+                    break;
+                case core::Direction::East:
+                    rotation_angle = -90.0f + model_base_offset;    
+                    break;
+                case core::Direction::South:
+                    rotation_angle = 180.0f + model_base_offset;    
+                    break;
+                case core::Direction::West:
+                    rotation_angle = 90.0f + model_base_offset;     
+                    break;
+            }
+
             Color player_color = WHITE;
 
             if (model_manager_.is_player_model_loaded() && model_manager_.get_player_model().meshCount > 0) {
                 if (model_manager_.get_player_model().meshes != nullptr) {
-                    DrawModel(model_manager_.get_player_model(), player_position, player_scale, player_color);
+                    
+                    Vector3 rotation_axis = {0.0f, 1.0f, 0.0f}; 
+                    DrawModelEx(model_manager_.get_player_model(), player_position, rotation_axis, rotation_angle, 
+                               {player_scale, player_scale, player_scale}, player_color);
                 } else {
                     const float player_size = 0.4f;
                     Color fallback_color = WHITE;
+                    
                     
                     DrawCube(player_position, player_size, player_size * 1.5f, player_size, fallback_color);
                     DrawCubeWires(player_position, player_size, player_size * 1.5f, player_size, BLACK);
@@ -45,6 +70,7 @@ namespace zappy::graphics {
             } else {
                 const float player_size = 0.4f; 
                 Color fallback_color = WHITE;
+                
                 
                 DrawCube(player_position, player_size, player_size * 1.5f, player_size, fallback_color);
                 DrawCubeWires(player_position, player_size, player_size * 1.5f, player_size, BLACK);
