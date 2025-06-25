@@ -1,4 +1,5 @@
 #include "Graphics/Rendering/EntityRenderer.hpp"
+#include "Graphics/UI/UIShapeUtils.hpp"
 #include "Core/Types.hpp"
 #include <iostream>
 #include <cmath>
@@ -221,21 +222,12 @@ namespace zappy::graphics {
     
     Color EntityRenderer::get_team_color(const std::string& team_name) {
         
-        static const Color team_colors[] = {
-            {255, 99, 71, 180},   
-            {60, 179, 113, 180},  
-            {255, 165, 0, 180},   
-            {147, 112, 219, 180}, 
-            {255, 20, 147, 180},  
-            {30, 144, 255, 180},  
-            {255, 215, 0, 180},   
-            {0, 206, 209, 180},   
-            {255, 69, 0, 180},    
-            {138, 43, 226, 180}   
-        };
-        
         int team_index = get_team_index(team_name);
-        return team_colors[team_index % 10];
+        Color base_color = UIShapeUtils::ClashTheme::team_colors[team_index % 10];
+        
+        
+        base_color.a = 120;
+        return base_color;
     }
     
     int EntityRenderer::get_team_index(const std::string& team_name) {
@@ -320,7 +312,7 @@ namespace zappy::graphics {
             player.position.z * core::CELL_SIZE
         };
         effect.start_time = std::chrono::steady_clock::now();
-        effect.duration = 3.0f; 
+        effect.duration = 2.0f; 
         effect.message = message;
         
         broadcast_effects_.push_back(effect);
@@ -341,55 +333,64 @@ namespace zappy::graphics {
         
         if (elapsed >= effect.duration) return;
         
-        float progress = elapsed / effect.duration;
+        
+        float alpha = (1.0f - (elapsed / effect.duration)) * 0.9f;
         
         
-        float max_radius = 8.0f; 
-        float current_radius = progress * max_radius;
-        
-        
-        float alpha = (1.0f - progress) * 0.8f;
-        
-        
-        Color wave_color = {255, 255, 255, 180}; 
+        Color laser_color = {255, 255, 255, 255}; 
         if (game_state_) {
             auto player_opt = game_state_->get_player(effect.player_id);
             if (player_opt.has_value()) {
-                wave_color = get_team_color(player_opt.value().team);
+                laser_color = get_team_color(player_opt.value().team);
+                laser_color.a = 255; 
             }
         }
-        wave_color.a = static_cast<unsigned char>(255 * alpha);
         
         
-        float ring_thickness = 0.15f;
-        DrawCylinderWiresEx(effect.position, 
-                           {effect.position.x, effect.position.y + 0.05f, effect.position.z}, 
-                           current_radius - ring_thickness, current_radius + ring_thickness, 
-                           32, wave_color);
+        Vector3 head_position = {
+            effect.position.x,
+            effect.position.y + 0.8f, 
+            effect.position.z
+        };
         
         
-        Color inner_color = wave_color;
-        inner_color.a = static_cast<unsigned char>(80 * alpha);
-        DrawCylinderEx(effect.position, 
-                      {effect.position.x, effect.position.y + 0.02f, effect.position.z}, 
-                      current_radius * 0.8f, current_radius * 0.8f, 
-                      16, inner_color);
+        Vector3 sky_position = {
+            effect.position.x,
+            effect.position.y + 15.0f, 
+            effect.position.z
+        };
         
         
-        int num_particles = 16;
-        for (int i = 0; i < num_particles; i++) {
-            float angle = (i * 2.0f * PI / num_particles) + elapsed * 2.0f;
-            
-            Vector3 particle_pos = {
-                effect.position.x + current_radius * cosf(angle),
-                effect.position.y + 0.1f + 0.05f * sinf(elapsed * 4.0f + i),
-                effect.position.z + current_radius * sinf(angle)
+        float pulse = 1.0f + 0.3f * sinf(elapsed * 8.0f);
+        
+        
+        laser_color.a = static_cast<unsigned char>(255 * alpha);
+        DrawLine3D(head_position, sky_position, laser_color);
+        
+        
+        float thickness = 0.05f * pulse;
+        for (int i = 0; i < 4; i++) {
+            float angle = (i * PI / 2.0f);
+            Vector3 offset_start = {
+                head_position.x + thickness * cosf(angle),
+                head_position.y,
+                head_position.z + thickness * sinf(angle)
+            };
+            Vector3 offset_end = {
+                sky_position.x + thickness * cosf(angle),
+                sky_position.y,
+                sky_position.z + thickness * sinf(angle)
             };
             
-            Color particle_color = wave_color;
-            particle_color.a = static_cast<unsigned char>(150 * alpha);
-            DrawCube(particle_pos, 0.08f, 0.08f, 0.08f, particle_color);
+            Color thick_color = laser_color;
+            thick_color.a = static_cast<unsigned char>(180 * alpha);
+            DrawLine3D(offset_start, offset_end, thick_color);
         }
+        
+        
+        Color glow_color = laser_color;
+        glow_color.a = static_cast<unsigned char>(100 * alpha * pulse);
+        DrawCylinder(head_position, 0.2f * pulse, 0.1f * pulse, 0.3f, 8, glow_color);
     }
     
     void EntityRenderer::cleanup_old_broadcast_effects() {
