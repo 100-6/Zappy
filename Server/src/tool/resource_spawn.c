@@ -83,7 +83,6 @@ static void spawn_missing_resource(server_t *server, int resource)
 
     if (to_spawn <= 0)
         return;
-
     spawn_resource_randomly(server, resource, to_spawn);
 }
 
@@ -92,4 +91,3 @@ void spawn_resources(server_t *server)
     for (int resource = 0; resource < RESOURCE_TYPE_COUNT; resource++)
         spawn_missing_resource(server, resource);
 }
-
