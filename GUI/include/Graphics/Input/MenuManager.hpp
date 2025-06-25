@@ -39,6 +39,7 @@ namespace zappy::graphics {
         bool is_camera_locked() const;
         bool are_trees_enabled() const;
         bool are_hitboxes_enabled() const;
+        bool is_grass_enabled() const;
         
         void toggle_menu();
         

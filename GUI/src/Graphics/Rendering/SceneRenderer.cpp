@@ -4,7 +4,7 @@
 
 namespace zappy::graphics {
     SceneRenderer::SceneRenderer(interfaces::IGameState* game_state) 
-        : game_state_(game_state), initialized_(false) {
+        : game_state_(game_state), initialized_(false), grass_enabled_(true) {
         
         model_manager_ = std::make_unique<ModelManager>();
         entity_renderer_ = std::make_unique<EntityRenderer>(game_state, *model_manager_);
@@ -71,6 +71,11 @@ namespace zappy::graphics {
         entity_renderer_->set_hitboxes_enabled(enabled);
     }
     
+    void SceneRenderer::set_grass_enabled(bool enabled) {
+        grass_enabled_ = enabled;
+        entity_renderer_->set_grass_enabled(enabled);
+    }
+    
     void SceneRenderer::add_level_up_effect(int x, int y) {
         effect_renderer_->add_level_up_effect(x, y);
     }
@@ -122,7 +127,7 @@ namespace zappy::graphics {
                 Vector3 pos = {x * core::CELL_SIZE, 0.0f, z * core::CELL_SIZE};
                 Color cell_color = ((x + z) % 2 == 0) ? (Color){34, 139, 34, 255} : (Color){0, 100, 0, 255};
                 
-                if (model_manager_->is_grass_model_loaded()) {
+                if (model_manager_->is_grass_model_loaded() && grass_enabled_) {
                     DrawCube(pos, core::CELL_SIZE, 0.2f, core::CELL_SIZE, cell_color);
                     
                     float grass_scale = 0.005f;

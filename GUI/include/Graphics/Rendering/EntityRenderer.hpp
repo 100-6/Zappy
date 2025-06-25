@@ -37,6 +37,9 @@ namespace zappy::graphics {
         
         void set_hitboxes_enabled(bool enabled) { hitboxes_enabled_ = enabled; }
         bool are_hitboxes_enabled() const { return hitboxes_enabled_; }
+        
+        void set_grass_enabled(bool enabled) { grass_enabled_ = enabled; }
+        bool is_grass_enabled() const { return grass_enabled_; }
 
     private:
         Color get_resource_color(int resource_type);
@@ -52,6 +55,7 @@ namespace zappy::graphics {
         const ModelManager& model_manager_;
         bool trees_enabled_;
         bool hitboxes_enabled_;
+        bool grass_enabled_;
         
         
         std::unordered_map<std::string, int> team_indices_;

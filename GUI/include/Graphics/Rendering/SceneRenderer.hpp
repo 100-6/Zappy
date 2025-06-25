@@ -24,6 +24,7 @@ namespace zappy::graphics {
         void set_game_state(interfaces::IGameState* game_state);
         void set_trees_enabled(bool enabled);
         void set_hitboxes_enabled(bool enabled);
+        void set_grass_enabled(bool enabled);
         void add_level_up_effect(int x, int y);
         void remove_level_up_effect(int x, int y);
         void add_broadcast_effect(core::PlayerId player_id, const std::string& message);
@@ -46,6 +47,7 @@ namespace zappy::graphics {
         
         interfaces::IGameState* game_state_;
         bool initialized_;
+        bool grass_enabled_;
         
         
         std::unique_ptr<ModelManager> model_manager_;

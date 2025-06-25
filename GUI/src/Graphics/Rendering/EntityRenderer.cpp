@@ -11,7 +11,8 @@
 
 namespace zappy::graphics {
     EntityRenderer::EntityRenderer(interfaces::IGameState* game_state, const ModelManager& model_manager)
-        : game_state_(game_state), model_manager_(model_manager), trees_enabled_(true), hitboxes_enabled_(false), next_team_index_(0) {
+        : game_state_(game_state), model_manager_(model_manager), trees_enabled_(true), hitboxes_enabled_(false), 
+          grass_enabled_(true), next_team_index_(0) {
     }
     
     void EntityRenderer::render_players() {
