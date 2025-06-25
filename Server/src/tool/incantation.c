@@ -71,17 +71,22 @@ static void collect_incantation_players(server_t *server,
     incantation->nb_players = player_idx;
 }
 
-static void level_up_players(server_t *server, player_client_t *player)
+static void level_up_players(server_t *server, player_client_t *player,
+    int original_level)
 {
     player_client_t *other = NULL;
+    char response[64];
 
     for (int i = 0; i < server->nb_clients; i++) {
         if (!server->clients[i] || server->clients[i]->type != CLIENT_PLAYER)
             continue;
         other = (player_client_t *)server->clients[i];
         if (other->x == player->x && other->y == player->y &&
-            other->level == player->level) {
+            other->level == original_level) {
             other->level++;
+            snprintf(response, sizeof(response),
+                "Elevation underway\nCurrent level: %d\n", other->level);
+            send(other->base.fd, response, strlen(response), 0);
             send_gui_player_level(server, other);
         }
     }
@@ -113,7 +118,7 @@ static bool check_elevation_requirements(server_t *server,
     const elevation_requirements_t *req = NULL;
     int nb_players_on_tile = 0;
 
-    if (player->level >= 8)
+    if (player->level > 7)
         return false;
     req = &elevation_table[player->level - 1];
     if (!check_tile_resources(server, player, req))
@@ -141,13 +146,10 @@ bool start_incantation(server_t *server, player_client_t *player)
 void complete_incantation(server_t *server, player_client_t *player)
 {
     const elevation_requirements_t *req = &elevation_table[player->level - 1];
+    int original_level = player->level;
 
-    if (!check_elevation_requirements(server, player)) {
-        send_incantation_failure(server, player);
-        return;
-    }
     consume_tile_resources(server, player, req);
-    level_up_players(server, player);
+    level_up_players(server, player, original_level);
     send_incantation_success(server, player);
     if (check_game_end(server)) {
         send_game_end(server);
