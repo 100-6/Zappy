@@ -27,6 +27,7 @@ SOURCES = src/main.cpp \
           src/Commands/Game/PlayerPositionCommand.cpp \
           src/Commands/Game/PlayerLevelCommand.cpp \
           src/Commands/Game/PlayerInventoryCommand.cpp \
+          src/Commands/Game/PlayerBroadcastCommand.cpp \
           src/Commands/Game/PlayerIncantationCompleteCommand.cpp \
 src/Commands/Game/PlayerIncantationEndCommand.cpp \
           src/Commands/Game/EggNewCommand.cpp \

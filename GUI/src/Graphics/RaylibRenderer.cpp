@@ -103,4 +103,10 @@ namespace zappy::graphics {
             graphics_module_->notify_game_end(winning_team);
         }
     }
+    
+    void RaylibRenderer::add_broadcast_effect(core::PlayerId player_id, const std::string& message) {
+        if (graphics_module_) {
+            graphics_module_->add_broadcast_effect(player_id, message);
+        }
+    }
 }

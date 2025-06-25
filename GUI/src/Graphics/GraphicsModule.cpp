@@ -197,6 +197,12 @@ namespace zappy::graphics {
             ui_renderer_->show_victory(winning_team);
         }
     }
+    
+    void GraphicsModule::add_broadcast_effect(core::PlayerId player_id, const std::string& message) {
+        if (scene_renderer_) {
+            scene_renderer_->add_broadcast_effect(player_id, message);
+        }
+    }
 
     
     void GraphicsModule::set_selected_tile(int x, int y) {

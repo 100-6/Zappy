@@ -10,7 +10,7 @@
 
 namespace zappy::graphics {
     EntityRenderer::EntityRenderer(interfaces::IGameState* game_state, const ModelManager& model_manager)
-        : game_state_(game_state), model_manager_(model_manager), trees_enabled_(true) {
+        : game_state_(game_state), model_manager_(model_manager), trees_enabled_(true), next_team_index_(0) {
     }
     
     void EntityRenderer::render_players() {
@@ -215,5 +215,194 @@ namespace zappy::graphics {
             stack_height,
             radius * sinf(angle)
         };
+    }
+    
+    
+    
+    Color EntityRenderer::get_team_color(const std::string& team_name) {
+        
+        static const Color team_colors[] = {
+            {255, 99, 71, 180},   
+            {60, 179, 113, 180},  
+            {255, 165, 0, 180},   
+            {147, 112, 219, 180}, 
+            {255, 20, 147, 180},  
+            {30, 144, 255, 180},  
+            {255, 215, 0, 180},   
+            {0, 206, 209, 180},   
+            {255, 69, 0, 180},    
+            {138, 43, 226, 180}   
+        };
+        
+        int team_index = get_team_index(team_name);
+        return team_colors[team_index % 10];
+    }
+    
+    int EntityRenderer::get_team_index(const std::string& team_name) {
+        auto it = team_indices_.find(team_name);
+        if (it != team_indices_.end()) {
+            return it->second;
+        }
+        
+        
+        int index = next_team_index_++;
+        team_indices_[team_name] = index;
+        return index;
+    }
+    
+    void EntityRenderer::render_player_auras() {
+        if (!game_state_) return;
+        
+        const auto& players = game_state_->get_all_players();
+        for (const auto& [player_id, player] : players) {
+            render_player_aura(player);
+        }
+    }
+    
+    void EntityRenderer::render_player_aura(const interfaces::Player& player) {
+        Vector3 player_position = {
+            player.position.x * core::CELL_SIZE,
+            0.05f, 
+            player.position.z * core::CELL_SIZE
+        };
+        
+        Color team_color = get_team_color(player.team);
+        
+        
+        float time = GetTime();
+        float pulse = 0.8f + 0.2f * sinf(time * 2.0f);
+        
+        
+        float aura_radius = 0.6f * pulse;
+        team_color.a = static_cast<unsigned char>(80 * pulse);
+        
+        
+        DrawCylinderEx(player_position, {player_position.x, player_position.y + 0.02f, player_position.z}, 
+                      aura_radius, aura_radius, 8, team_color);
+        
+        
+        float outer_radius = aura_radius * 1.3f;
+        team_color.a = static_cast<unsigned char>(40 * pulse);
+        DrawCylinderWiresEx(player_position, {player_position.x, player_position.y + 0.02f, player_position.z}, 
+                           outer_radius, outer_radius, 16, team_color);
+        
+        
+        int num_particles = 8;
+        for (int i = 0; i < num_particles; i++) {
+            float angle = (i * 2.0f * PI / num_particles) + time * 1.5f;
+            float particle_radius = aura_radius * 0.7f;
+            
+            Vector3 particle_pos = {
+                player_position.x + particle_radius * cosf(angle),
+                player_position.y + 0.08f + 0.03f * sinf(time * 3.0f + i),
+                player_position.z + particle_radius * sinf(angle)
+            };
+            
+            Color particle_color = team_color;
+            particle_color.a = static_cast<unsigned char>(120 + 60 * sinf(time * 4.0f + i));
+            DrawCube(particle_pos, 0.03f, 0.03f, 0.03f, particle_color);
+        }
+    }
+    
+    void EntityRenderer::add_broadcast_effect(core::PlayerId player_id, const std::string& message) {
+        if (!game_state_) return;
+        
+        auto player_opt = game_state_->get_player(player_id);
+        if (!player_opt.has_value()) return;
+        
+        const auto& player = player_opt.value();
+        
+        BroadcastEffect effect;
+        effect.player_id = player_id;
+        effect.position = {
+            player.position.x * core::CELL_SIZE,
+            0.1f,
+            player.position.z * core::CELL_SIZE
+        };
+        effect.start_time = std::chrono::steady_clock::now();
+        effect.duration = 3.0f; 
+        effect.message = message;
+        
+        broadcast_effects_.push_back(effect);
+    }
+    
+    void EntityRenderer::render_broadcast_effects() {
+        cleanup_old_broadcast_effects();
+        
+        for (const auto& effect : broadcast_effects_) {
+            render_single_broadcast_effect(effect);
+        }
+    }
+    
+    void EntityRenderer::render_single_broadcast_effect(const BroadcastEffect& effect) {
+        auto current_time = std::chrono::steady_clock::now();
+        float elapsed = std::chrono::duration_cast<std::chrono::milliseconds>(
+            current_time - effect.start_time).count() / 1000.0f;
+        
+        if (elapsed >= effect.duration) return;
+        
+        float progress = elapsed / effect.duration;
+        
+        
+        float max_radius = 8.0f; 
+        float current_radius = progress * max_radius;
+        
+        
+        float alpha = (1.0f - progress) * 0.8f;
+        
+        
+        Color wave_color = {255, 255, 255, 180}; 
+        if (game_state_) {
+            auto player_opt = game_state_->get_player(effect.player_id);
+            if (player_opt.has_value()) {
+                wave_color = get_team_color(player_opt.value().team);
+            }
+        }
+        wave_color.a = static_cast<unsigned char>(255 * alpha);
+        
+        
+        float ring_thickness = 0.15f;
+        DrawCylinderWiresEx(effect.position, 
+                           {effect.position.x, effect.position.y + 0.05f, effect.position.z}, 
+                           current_radius - ring_thickness, current_radius + ring_thickness, 
+                           32, wave_color);
+        
+        
+        Color inner_color = wave_color;
+        inner_color.a = static_cast<unsigned char>(80 * alpha);
+        DrawCylinderEx(effect.position, 
+                      {effect.position.x, effect.position.y + 0.02f, effect.position.z}, 
+                      current_radius * 0.8f, current_radius * 0.8f, 
+                      16, inner_color);
+        
+        
+        int num_particles = 16;
+        for (int i = 0; i < num_particles; i++) {
+            float angle = (i * 2.0f * PI / num_particles) + elapsed * 2.0f;
+            
+            Vector3 particle_pos = {
+                effect.position.x + current_radius * cosf(angle),
+                effect.position.y + 0.1f + 0.05f * sinf(elapsed * 4.0f + i),
+                effect.position.z + current_radius * sinf(angle)
+            };
+            
+            Color particle_color = wave_color;
+            particle_color.a = static_cast<unsigned char>(150 * alpha);
+            DrawCube(particle_pos, 0.08f, 0.08f, 0.08f, particle_color);
+        }
+    }
+    
+    void EntityRenderer::cleanup_old_broadcast_effects() {
+        auto current_time = std::chrono::steady_clock::now();
+        
+        broadcast_effects_.erase(
+            std::remove_if(broadcast_effects_.begin(), broadcast_effects_.end(),
+                [current_time](const BroadcastEffect& effect) {
+                    float elapsed = std::chrono::duration_cast<std::chrono::milliseconds>(
+                        current_time - effect.start_time).count() / 1000.0f;
+                    return elapsed >= effect.duration;
+                }),
+            broadcast_effects_.end()
+        );
     }
 }

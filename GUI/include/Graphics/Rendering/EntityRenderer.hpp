@@ -1,28 +1,59 @@
 #pragma once
 #include "Interfaces/IGameState.hpp"
-#include "ModelManager.hpp"
+#include "Graphics/Rendering/ModelManager.hpp"
+#include "Core/Types.hpp"
 #include <raylib.h>
+#include <unordered_map>
+#include <chrono>
 
 namespace zappy::graphics {
+    struct BroadcastEffect {
+        core::PlayerId player_id;
+        Vector3 position;
+        std::chrono::steady_clock::time_point start_time;
+        float duration;
+        std::string message;
+    };
+    
     class EntityRenderer {
     public:
         EntityRenderer(interfaces::IGameState* game_state, const ModelManager& model_manager);
-        
+        ~EntityRenderer() = default;
+
         void render_players();
         void render_eggs();
         void render_trees(int grid_width, int grid_height);
         void render_resources_on_tile(Vector3 position, const interfaces::TileContent& content);
         
+        
+        void render_player_auras();
+        void render_broadcast_effects();
+        void add_broadcast_effect(core::PlayerId player_id, const std::string& message);
+        void cleanup_old_broadcast_effects();
+        
         void set_game_state(interfaces::IGameState* game_state) { game_state_ = game_state; }
         void set_trees_enabled(bool enabled) { trees_enabled_ = enabled; }
         bool are_trees_enabled() const { return trees_enabled_; }
-        
+
     private:
         Color get_resource_color(int resource_type);
         Vector3 get_resource_position_offset(int resource_type);
         
+        
+        Color get_team_color(const std::string& team_name);
+        int get_team_index(const std::string& team_name);
+        void render_player_aura(const interfaces::Player& player);
+        void render_single_broadcast_effect(const BroadcastEffect& effect);
+
         interfaces::IGameState* game_state_;
         const ModelManager& model_manager_;
         bool trees_enabled_;
+        
+        
+        std::unordered_map<std::string, int> team_indices_;
+        int next_team_index_;
+        
+        
+        std::vector<BroadcastEffect> broadcast_effects_;
     };
 }
