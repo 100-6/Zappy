@@ -12,7 +12,7 @@ namespace zappy::graphics {
         : visible_(false), title_scale_(1.0f), title_rotation_(0.0f),
           background_overlay_{0, 0, 0, 0} {
         
-        // Reserve space for particles
+        
         confetti_.reserve(MAX_CONFETTI);
         fireworks_.reserve(MAX_FIREWORKS);
     }
@@ -22,12 +22,12 @@ namespace zappy::graphics {
         winning_team_ = winning_team;
         start_time_ = std::chrono::steady_clock::now();
         
-        // Reset animations
+        
         title_scale_ = 0.1f;
         title_rotation_ = 0.0f;
         background_overlay_ = {0, 0, 0, 0};
         
-        // Clear particles
+        
         confetti_.clear();
         fireworks_.clear();
     }
@@ -55,7 +55,7 @@ namespace zappy::graphics {
         float elapsed = std::chrono::duration_cast<std::chrono::milliseconds>(
             current_time - start_time_).count() / 1000.0f;
         
-        // Animate title scale (bounce effect)
+        
         if (elapsed < 2.0f) {
             float progress = elapsed / 2.0f;
             title_scale_ = 0.1f + 1.2f * (1.0f - powf(1.0f - progress, 3.0f));
@@ -66,36 +66,36 @@ namespace zappy::graphics {
             title_scale_ = 1.0f + 0.05f * sinf(elapsed * 2.0f);
         }
         
-        // Animate title rotation
+        
         title_rotation_ = 2.0f * sinf(elapsed * 0.8f);
         
-        // Animate background overlay
+        
         float alpha_progress = std::min(elapsed / 1.0f, 1.0f);
         background_overlay_.a = (unsigned char)(120 * alpha_progress);
         
-        // Spawn confetti
+        
         static float last_confetti_spawn = 0.0f;
         if (elapsed - last_confetti_spawn > 1.0f / CONFETTI_SPAWN_RATE && confetti_.size() < MAX_CONFETTI) {
             spawn_confetti();
             last_confetti_spawn = elapsed;
         }
         
-        // Spawn fireworks
+        
         static float last_firework_spawn = 0.0f;
         if (elapsed - last_firework_spawn > 1.0f / FIREWORK_SPAWN_RATE && fireworks_.size() < MAX_FIREWORKS) {
             spawn_firework();
             last_firework_spawn = elapsed;
         }
         
-        // Update confetti
+        
         for (auto& particle : confetti_) {
             particle.position.x += particle.velocity.x * GetFrameTime();
             particle.position.y += particle.velocity.y * GetFrameTime();
-            particle.velocity.y += 300.0f * GetFrameTime(); // Gravity
+            particle.velocity.y += 300.0f * GetFrameTime(); 
             particle.rotation += particle.rotation_speed * GetFrameTime();
         }
         
-        // Remove confetti that fell off screen
+        
         confetti_.erase(
             std::remove_if(confetti_.begin(), confetti_.end(),
                 [](const ConfettiParticle& p) {
@@ -104,17 +104,17 @@ namespace zappy::graphics {
             confetti_.end()
         );
         
-        // Update fireworks
+        
         for (auto& firework : fireworks_) {
             firework.life_time += GetFrameTime();
             for (size_t i = 0; i < firework.particles.size(); ++i) {
                 firework.particles[i].x += firework.velocities[i].x * GetFrameTime();
                 firework.particles[i].y += firework.velocities[i].y * GetFrameTime();
-                firework.velocities[i].y += 200.0f * GetFrameTime(); // Gravity
+                firework.velocities[i].y += 200.0f * GetFrameTime(); 
             }
         }
         
-        // Remove expired fireworks
+        
         fireworks_.erase(
             std::remove_if(fireworks_.begin(), fireworks_.end(),
                 [](const Firework& f) {
@@ -125,10 +125,10 @@ namespace zappy::graphics {
     }
     
     void VictoryScreen::render_background() {
-        // Semi-transparent overlay
+        
         DrawRectangle(0, 0, GetScreenWidth(), GetScreenHeight(), background_overlay_);
         
-        // Animated gradient background
+        
         auto current_time = std::chrono::steady_clock::now();
         float elapsed = std::chrono::duration_cast<std::chrono::milliseconds>(
             current_time - start_time_).count() / 1000.0f;
@@ -150,7 +150,7 @@ namespace zappy::graphics {
             80
         };
         
-        // Draw gradient rectangles
+        
         for (int i = 0; i < GetScreenHeight(); i += 20) {
             float t = (float)i / GetScreenHeight();
             Color blend = {
@@ -173,7 +173,7 @@ namespace zappy::graphics {
             GetScreenHeight() / 4.0f
         };
         
-        // Draw title with glow effect
+        
         for (int i = 0; i < 5; i++) {
             float offset = (5 - i) * 3.0f;
             Color glow_color = {255, 215, 0, (unsigned char)(100 - i * 20)};
@@ -184,7 +184,7 @@ namespace zappy::graphics {
                        title_rotation_, font_size * title_scale_, 1.0f, glow_color);
         }
         
-        // Main title
+        
         Color main_color = {255, 255, 255, 255};
         DrawTextPro(GetFontDefault(), title_text, position, 
                    {text_size.x / 2, text_size.y / 2}, 
@@ -201,27 +201,27 @@ namespace zappy::graphics {
             GetScreenHeight() / 2.0f
         };
         
-        // Pulsing effect
+        
         auto current_time = std::chrono::steady_clock::now();
         float elapsed = std::chrono::duration_cast<std::chrono::milliseconds>(
             current_time - start_time_).count() / 1000.0f;
         
         float pulse = 1.0f + 0.2f * sinf(elapsed * 4.0f);
         
-        // Shadow
+        
         DrawTextEx(GetFontDefault(), team_text.c_str(), 
                   {position.x + 3, position.y + 3}, 
                   font_size * pulse, 1.0f, {0, 0, 0, 150});
         
-        // Main text with rainbow effect
+        
         Color rainbow_colors[] = {
-            {255, 0, 0, 255},    // Red
-            {255, 127, 0, 255},  // Orange
-            {255, 255, 0, 255},  // Yellow
-            {0, 255, 0, 255},    // Green
-            {0, 0, 255, 255},    // Blue
-            {75, 0, 130, 255},   // Indigo
-            {148, 0, 211, 255}   // Violet
+            {255, 0, 0, 255},    
+            {255, 127, 0, 255},  
+            {255, 255, 0, 255},  
+            {0, 255, 0, 255},    
+            {0, 0, 255, 255},    
+            {75, 0, 130, 255},   
+            {148, 0, 211, 255}   
         };
         
         for (size_t i = 0; i < team_text.length(); ++i) {
@@ -244,7 +244,7 @@ namespace zappy::graphics {
                 {particle.position.x - particle.size, particle.position.y + particle.size}
             };
             
-            // Rotate points
+            
             float cos_rot = cosf(particle.rotation);
             float sin_rot = sinf(particle.rotation);
             
@@ -255,7 +255,7 @@ namespace zappy::graphics {
                 points[i].y = particle.position.y + x * sin_rot + y * cos_rot;
             }
             
-            // Draw confetti piece
+            
             DrawTriangle(points[0], points[1], points[2], particle.color);
             DrawTriangle(points[0], points[2], points[3], particle.color);
         }
@@ -271,7 +271,7 @@ namespace zappy::graphics {
                 
                 DrawCircleV(firework.particles[i], 3.0f, color);
                 
-                // Trail effect
+                
                 if (i > 0) {
                     color.a = (unsigned char)(color.a * 0.5f);
                     DrawLineV(firework.particles[i], 
@@ -322,7 +322,7 @@ namespace zappy::graphics {
         firework.life_time = 0.0f;
         firework.max_life_time = 3.0f;
         
-        // Create particles in a circle
+        
         int particle_count = 20;
         for (int i = 0; i < particle_count; ++i) {
             float angle = (2.0f * PI * i) / particle_count;

@@ -18,6 +18,7 @@
 #include "Commands/Game/GameEndCommand.hpp"
 #include <sstream>
 #include <iostream>
+#include <cctype>
 
 namespace zappy::commands {
     CommandFactory::CommandFactory() {
@@ -122,7 +123,7 @@ namespace zappy::commands {
                 auto id = static_cast<core::PlayerId>(std::stoul(tokens[1].substr(1)));
                 int x = std::stoi(tokens[2]);
                 int y = std::stoi(tokens[3]);
-                auto orientation = static_cast<core::Direction>(std::stoi(tokens[4]));
+                auto orientation = parse_orientation(tokens[4]);
                 int level = std::stoi(tokens[5]);
                 core::TeamName team = tokens[6];
                 
@@ -140,7 +141,7 @@ namespace zappy::commands {
                 auto id = static_cast<core::PlayerId>(std::stoul(tokens[1].substr(1)));
                 int x = std::stoi(tokens[2]);
                 int y = std::stoi(tokens[3]);
-                auto orientation = static_cast<core::Direction>(std::stoi(tokens[4]));
+                auto orientation = parse_orientation(tokens[4]);
                 
                 return std::make_unique<PlayerPositionCommand>(id, x, y, orientation);
             } catch (const std::exception& e) {
@@ -315,5 +316,34 @@ namespace zappy::commands {
             return std::make_unique<GameEndCommand>(winning_team);
         }
         return nullptr;
+    }
+
+    core::Direction CommandFactory::parse_orientation(const std::string& orientation_str) {
+        
+        if (orientation_str.length() == 1 && std::isdigit(orientation_str[0])) {
+            int orientation_int = std::stoi(orientation_str);
+            if (orientation_int >= 1 && orientation_int <= 4) {
+                return static_cast<core::Direction>(orientation_int);
+            }
+        }
+        
+        
+        if (orientation_str.length() == 1) {
+            char orientation_char = orientation_str[0];
+            switch (orientation_char) {
+                case 'N':
+                    return core::Direction::North;
+                case 'E':
+                    return core::Direction::East;
+                case 'S':
+                    return core::Direction::South;
+                case 'O':
+                    return core::Direction::West;
+                default:
+                    break;
+            }
+        }
+        
+        throw std::invalid_argument("Invalid orientation: " + orientation_str);
     }
 }

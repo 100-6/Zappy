@@ -48,16 +48,16 @@ namespace zappy::graphics {
         std::string winning_team_;
         std::chrono::steady_clock::time_point start_time_;
         
-        // Animation properties
+        
         float title_scale_;
         float title_rotation_;
         Color background_overlay_;
         
-        // Particle effects
+        
         std::vector<ConfettiParticle> confetti_;
         std::vector<Firework> fireworks_;
         
-        // Constants
+        
         static constexpr int MAX_CONFETTI = 200;
         static constexpr int MAX_FIREWORKS = 5;
         static constexpr float CONFETTI_SPAWN_RATE = 10.0f;

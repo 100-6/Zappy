@@ -29,13 +29,13 @@ namespace zappy::graphics {
             initialize();
         }
         
-        // Handle input
+        
         input_handler_->handle_mouse_input(camera, grid_width, grid_height, menu_open);
         
-        // Render background
+        
         render_background();
         
-        // Render 3D scene
+        
         BeginMode3D(camera);
         {
             render_grid(grid_width, grid_height);
