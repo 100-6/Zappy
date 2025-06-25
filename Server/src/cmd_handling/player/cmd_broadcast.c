@@ -22,10 +22,24 @@ static void send_broadcast_to_player(server_t *server, player_client_t *sender,
     send(receiver->base.fd, response, strlen(response), 0);
 }
 
+static void broadcast_to_all_players(server_t *server, player_client_t *sender,
+    const char *message)
+{
+    player_client_t *receiver = NULL;
+
+    for (int i = 0; i < server->nb_clients; i++) {
+        if (!server->clients[i] || server->clients[i]->type != CLIENT_PLAYER)
+            continue;
+        receiver = (player_client_t *)server->clients[i];
+        if (receiver->base.id != sender->base.id)
+            send_broadcast_to_player(server, sender, receiver, message);
+    }
+}
+
 void cmd_broadcast(server_t *server, player_client_t *player, char **args)
 {
     char msg[512] = "";
-    int of = 0;
+    int offset = 0;
 
     if (!args[1]) {
         send(player->base.fd, "ko\n", 3, 0);
@@ -33,15 +47,10 @@ void cmd_broadcast(server_t *server, player_client_t *player, char **args)
     }
     for (int i = 1; args[i] != NULL; i++) {
         if (i > 1)
-            of += snprintf(msg + of, sizeof(msg) - of, " ");
-        of += snprintf(msg + of, sizeof(msg) - of, "%s", args[i]);
+            offset += snprintf(msg + offset, sizeof(msg) - offset, " ");
+        offset += snprintf(msg + offset, sizeof(msg) - offset, "%s", args[i]);
     }
-    for (int i = 0; i < server->nb_clients; i++) {
-        if (!server->clients[i] || server->clients[i]->type != CLIENT_PLAYER)
-            continue;
-        send_broadcast_to_player(server, player,
-            (player_client_t *)server->clients[i], msg);
-    }
+    broadcast_to_all_players(server, player, msg);
     send_gui_player_broadcast(server, player, msg);
     send(player->base.fd, "ok\n", 3, 0);
 }
