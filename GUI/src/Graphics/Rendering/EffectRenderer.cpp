@@ -49,7 +49,7 @@ namespace zappy::graphics {
         if (level_up_effects_.empty()) return;
         
         auto current_time = std::chrono::steady_clock::now();
-        const float ring_scale = 0.225f;  
+        const float ring_scale = 2.0f;  // Increased by x5 (0.225f * 5)
         const float ring_height_offset = 0.35f;  
         
         for (const auto& effect : level_up_effects_) {
