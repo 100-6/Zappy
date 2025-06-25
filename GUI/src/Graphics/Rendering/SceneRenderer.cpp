@@ -29,13 +29,13 @@ namespace zappy::graphics {
             initialize();
         }
         
-        // Handle input
-        input_handler_->handle_mouse_input(camera, grid_width, grid_height, menu_open);
         
-        // Render background
+        input_handler_->handle_mouse_input(camera, grid_width, grid_height, menu_open, game_state_);
+        
+        
         render_background();
         
-        // Render 3D scene
+        
         BeginMode3D(camera);
         {
             render_grid(grid_width, grid_height);
@@ -69,7 +69,7 @@ namespace zappy::graphics {
     }
     
     void SceneRenderer::handle_mouse_input(const Camera& camera, int grid_width, int grid_height, bool menu_open) {
-        input_handler_->handle_mouse_input(camera, grid_width, grid_height, menu_open);
+        input_handler_->handle_mouse_input(camera, grid_width, grid_height, menu_open, game_state_);
     }
 
     std::optional<std::pair<int, int>> SceneRenderer::get_selected_tile() const {

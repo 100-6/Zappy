@@ -10,6 +10,10 @@
 #include <utility>
 
 namespace zappy::graphics {
+    using PlayerClickCallback = std::function<void(core::PlayerId)>;
+}
+
+namespace zappy::graphics {
     class SceneRenderer {
     public:
         SceneRenderer(interfaces::IGameState* game_state = nullptr);
@@ -22,11 +26,17 @@ namespace zappy::graphics {
         void add_level_up_effect(int x, int y);
         void remove_level_up_effect(int x, int y);
         
-        // Input handling
+        
         void handle_mouse_input(const Camera& camera, int grid_width, int grid_height, bool menu_open = false);
         std::optional<std::pair<int, int>> get_selected_tile() const;
         void set_selected_tile(int x, int y);
         void clear_selected_tile();
+        
+        void set_player_click_callback(PlayerClickCallback callback) {
+            if (input_handler_) {
+                input_handler_->set_player_click_callback(callback);
+            }
+        }
         
     private:
         void render_background();
@@ -35,7 +45,7 @@ namespace zappy::graphics {
         interfaces::IGameState* game_state_;
         bool initialized_;
         
-        // Component managers
+        
         std::unique_ptr<ModelManager> model_manager_;
         std::unique_ptr<EntityRenderer> entity_renderer_;
         std::unique_ptr<EffectRenderer> effect_renderer_;

@@ -53,6 +53,7 @@ src/Commands/Game/PlayerIncantationEndCommand.cpp \
           src/Graphics/UI/ResourceLegendPanel.cpp \
           src/Graphics/UI/GameStatsPanel.cpp \
           src/Graphics/UI/TileInfoPanel.cpp \
+          src/Graphics/UI/PlayerInventoryPopup.cpp \
           src/Graphics/UI/VictoryScreen.cpp \
           src/Graphics/Rendering/SceneRenderer.cpp \
           src/Graphics/Rendering/ModelManager.cpp \

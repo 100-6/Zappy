@@ -36,7 +36,6 @@ namespace zappy::graphics {
         bool has_selected_tile() const;
         std::pair<int, int> get_selected_tile() const;
         
-        // Victory screen management
         void show_victory(const std::string& winning_team);
         void hide_victory();
         

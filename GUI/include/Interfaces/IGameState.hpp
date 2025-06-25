@@ -50,7 +50,6 @@ namespace zappy::interfaces {
         virtual void add_team_name(const core::TeamName& team_name) = 0;
         virtual const std::vector<core::TeamName>& get_team_names() const = 0;
         
-        // Game end functionality
         virtual void set_game_ended(bool ended) = 0;
         virtual bool is_game_ended() const = 0;
         virtual void set_winning_team(const core::TeamName& team) = 0;

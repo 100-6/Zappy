@@ -80,6 +80,11 @@ namespace zappy::network {
         return send_command("bct " + std::to_string(x) + " " + std::to_string(y));
     }
     
+    bool NetworkModule::send_player_inventory_request(core::PlayerId player_id) {
+        
+        return send_command("pin #" + std::to_string(player_id));
+    }
+    
     void NetworkModule::start_listening() {
         tcp_client_->start_listening();
     }

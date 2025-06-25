@@ -22,6 +22,13 @@ namespace zappy::graphics {
         menu_manager_->set_camera_lock_callback([this](bool locked) {
             camera_controller_->set_camera_locked(locked);
         });
+        
+        
+        scene_renderer_->set_player_click_callback([this](core::PlayerId player_id) {
+            if (menu_manager_) {
+                menu_manager_->get_player_inventory_popup().show_player_inventory(player_id);
+            }
+        });
     }
     
     bool GraphicsModule::initialize(int width, int height, const std::string& title) {
@@ -151,6 +158,12 @@ namespace zappy::graphics {
         network_command_callback_ = callback;
     }
     
+    void GraphicsModule::set_player_inventory_request_callback(PlayerInventoryRequestCallback callback) {
+        if (menu_manager_) {
+            menu_manager_->set_player_inventory_request_callback(callback);
+        }
+    }
+    
     void GraphicsModule::notify_player_death(core::PlayerId player_id) {
         if (menu_manager_) {
             menu_manager_->get_player_list_popup().mark_player_as_dead(player_id);
@@ -179,13 +192,13 @@ namespace zappy::graphics {
         std::cout << "🎉 GAME ENDED! 🎉" << std::endl;
         std::cout << "🏆 Winner: " << winning_team << " 🏆" << std::endl;
         
-        // Show visual victory screen
+        
         if (ui_renderer_) {
             ui_renderer_->show_victory(winning_team);
         }
     }
 
-    // Tile selection management
+    
     void GraphicsModule::set_selected_tile(int x, int y) {
         if (scene_renderer_) {
             scene_renderer_->set_selected_tile(x, y);

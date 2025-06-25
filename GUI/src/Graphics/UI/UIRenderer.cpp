@@ -62,7 +62,6 @@ namespace zappy::graphics {
             tile_info_panel->render(game_state);
         }
         
-        // Render victory screen (should be rendered last to be on top)
         if (victory_screen) {
             victory_screen->render();
         }

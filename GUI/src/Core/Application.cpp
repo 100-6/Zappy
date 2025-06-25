@@ -31,6 +31,10 @@ namespace zappy::core {
             network_module_->send_command(command);
         });
         
+        raylib_renderer->set_player_inventory_request_callback([this](core::PlayerId player_id) {
+            network_module_->send_player_inventory_request(player_id);
+        });
+        
         renderer_ = std::move(raylib_renderer);
         
 

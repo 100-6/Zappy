@@ -34,6 +34,7 @@ namespace zappy::graphics {
         void notify_game_end(const core::TeamName& winning_team) override;
         
         void set_network_command_callback(std::function<void(const std::string&)> callback);
+        void set_player_inventory_request_callback(std::function<void(core::PlayerId)> callback);
         
     private:
         

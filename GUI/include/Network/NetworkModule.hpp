@@ -3,6 +3,7 @@
 
 #include "Network/TcpClient.hpp"
 #include "Interfaces/INetworkClient.hpp"
+#include "Core/Types.hpp"
 #include <memory>
 #include <string>
 #include <queue>
@@ -32,6 +33,7 @@ namespace zappy::network {
         bool send_time_unit_modification(int time);
         bool send_map_content_request();
         bool send_tile_content_request(int x, int y);
+        bool send_player_inventory_request(core::PlayerId player_id);
         
         
         void start_listening();

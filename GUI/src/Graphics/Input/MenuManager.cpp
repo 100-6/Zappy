@@ -8,6 +8,7 @@ namespace zappy::graphics {
         escape_menu_ = std::make_unique<EscapeMenu>(*state_, *renderer_);
         keybinds_popup_ = std::make_unique<KeybindsPopup>(*state_, *renderer_);
         player_list_popup_ = std::make_unique<PlayerListPopup>(*state_, *renderer_);
+        player_inventory_popup_ = std::make_unique<PlayerInventoryPopup>(*state_, *renderer_);
         
         
         current_time_unit_ = 100; 
@@ -29,6 +30,10 @@ namespace zappy::graphics {
         
         if (state_->is_player_list_shown()) {
             player_list_popup_->handle_input();
+        }
+        
+        if (player_inventory_popup_->is_shown()) {
+            player_inventory_popup_->handle_input();
         }
         
         if (state_->is_menu_open()) {
@@ -57,6 +62,10 @@ namespace zappy::graphics {
         
         if (state_->is_player_list_shown()) {
             player_list_popup_->render(game_state);
+        }
+        
+        if (player_inventory_popup_->is_shown()) {
+            player_inventory_popup_->render(game_state);
         }
         
         

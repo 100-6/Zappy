@@ -30,7 +30,7 @@ namespace zappy::game {
         void add_team_name(const core::TeamName& team_name) override;
         const std::vector<core::TeamName>& get_team_names() const override;
         
-        // Game end functionality
+        
         void set_game_ended(bool ended) override;
         bool is_game_ended() const override;
         void set_winning_team(const core::TeamName& team) override;
@@ -49,7 +49,7 @@ namespace zappy::game {
         std::vector<core::TeamName> team_names_;
         std::vector<interfaces::Egg> eggs_;
         
-        // Game end state
+        
         bool game_ended_;
         core::TeamName winning_team_;
     };
