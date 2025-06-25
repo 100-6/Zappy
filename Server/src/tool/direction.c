@@ -19,9 +19,9 @@ static void calculate_shortest_distance(int *dx, int *dy,
 static int get_direction_from_delta(int dx, int dy)
 {
     static const int direction_map[3][3] = {
-        {8, 1, 2},
-        {7, 0, 3},
-        {6, 5, 4}
+        {2, 1, 8},
+        {3, 0, 7},
+        {4, 5, 6}
     };
     int x_index = 1;
     int y_index = 1;
@@ -59,17 +59,16 @@ int adjust_direction_for_orientation(int direction,
     if (direction == 0)
         return 0;
     switch (orientation) {
+        case ORIENTATION_NORTH:
+            break;
         case ORIENTATION_EAST:
-            adjusted_direction = ((direction - 1 + 6) % 8) + 1;
+            adjusted_direction = ((direction - 1 + 2) % 8) + 1;
             break;
         case ORIENTATION_SOUTH:
             adjusted_direction = ((direction - 1 + 4) % 8) + 1;
             break;
         case ORIENTATION_WEST:
-            adjusted_direction = ((direction - 1 + 2) % 8) + 1;
-            break;
-        case ORIENTATION_NORTH:
-        default:
+            adjusted_direction = ((direction - 1 + 6) % 8) + 1;
             break;
     }
     return adjusted_direction;
