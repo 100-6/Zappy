@@ -254,45 +254,50 @@ namespace zappy::graphics {
     void EntityRenderer::render_player_aura(const interfaces::Player& player) {
         Vector3 player_position = {
             player.position.x * core::CELL_SIZE,
-            0.05f, 
+            player.position.y + 0.4f, 
             player.position.z * core::CELL_SIZE
         };
         
+        
         Color team_color = get_team_color(player.team);
+        team_color.a = 200; 
         
         
-        float time = GetTime();
-        float pulse = 0.8f + 0.2f * sinf(time * 2.0f);
+        float player_width = 0.6f;  
+        float player_height = 1.2f; 
+        float line_thickness = 0.03f;
         
         
-        float aura_radius = 0.6f * pulse;
-        team_color.a = static_cast<unsigned char>(80 * pulse);
+        Vector3 corners[4] = {
+            {player_position.x - player_width/2, player_position.y - player_height/2, player_position.z - player_width/2},
+            {player_position.x + player_width/2, player_position.y - player_height/2, player_position.z - player_width/2},
+            {player_position.x + player_width/2, player_position.y - player_height/2, player_position.z + player_width/2},
+            {player_position.x - player_width/2, player_position.y - player_height/2, player_position.z + player_width/2}
+        };
         
         
-        DrawCylinderEx(player_position, {player_position.x, player_position.y + 0.02f, player_position.z}, 
-                      aura_radius, aura_radius, 8, team_color);
-        
-        
-        float outer_radius = aura_radius * 1.3f;
-        team_color.a = static_cast<unsigned char>(40 * pulse);
-        DrawCylinderWiresEx(player_position, {player_position.x, player_position.y + 0.02f, player_position.z}, 
-                           outer_radius, outer_radius, 16, team_color);
-        
-        
-        int num_particles = 8;
-        for (int i = 0; i < num_particles; i++) {
-            float angle = (i * 2.0f * PI / num_particles) + time * 1.5f;
-            float particle_radius = aura_radius * 0.7f;
+        for (int i = 0; i < 4; i++) {
+            Vector3 bottom = corners[i];
+            Vector3 top = {corners[i].x, corners[i].y + player_height, corners[i].z};
             
-            Vector3 particle_pos = {
-                player_position.x + particle_radius * cosf(angle),
-                player_position.y + 0.08f + 0.03f * sinf(time * 3.0f + i),
-                player_position.z + particle_radius * sinf(angle)
-            };
             
-            Color particle_color = team_color;
-            particle_color.a = static_cast<unsigned char>(120 + 60 * sinf(time * 4.0f + i));
-            DrawCube(particle_pos, 0.03f, 0.03f, 0.03f, particle_color);
+            DrawCylinderEx(bottom, top, line_thickness, line_thickness, 6, team_color);
+        }
+        
+        
+        for (int i = 0; i < 4; i++) {
+            Vector3 start = {corners[i].x, corners[i].y + player_height, corners[i].z};
+            Vector3 end = {corners[(i + 1) % 4].x, corners[(i + 1) % 4].y + player_height, corners[(i + 1) % 4].z};
+            
+            DrawCylinderEx(start, end, line_thickness, line_thickness, 6, team_color);
+        }
+        
+        
+        for (int i = 0; i < 4; i++) {
+            Vector3 start = corners[i];
+            Vector3 end = corners[(i + 1) % 4];
+            
+            DrawCylinderEx(start, end, line_thickness, line_thickness, 6, team_color);
         }
     }
     
@@ -334,63 +339,47 @@ namespace zappy::graphics {
         if (elapsed >= effect.duration) return;
         
         
-        float alpha = (1.0f - (elapsed / effect.duration)) * 0.9f;
+        float alpha = (1.0f - (elapsed / effect.duration));
         
         
-        Color laser_color = {255, 255, 255, 255}; 
+        Color beam_color = {255, 255, 255, 255}; 
         if (game_state_) {
             auto player_opt = game_state_->get_player(effect.player_id);
             if (player_opt.has_value()) {
-                laser_color = get_team_color(player_opt.value().team);
-                laser_color.a = 255; 
+                beam_color = get_team_color(player_opt.value().team);
             }
         }
         
         
-        Vector3 head_position = {
+        Vector3 start_pos = {
             effect.position.x,
-            effect.position.y + 0.8f, 
+            effect.position.y + 0.7f, 
             effect.position.z
         };
         
         
-        Vector3 sky_position = {
+        Vector3 end_pos = {
             effect.position.x,
-            effect.position.y + 15.0f, 
+            effect.position.y + 12.0f, 
             effect.position.z
         };
         
         
-        float pulse = 1.0f + 0.3f * sinf(elapsed * 8.0f);
+        float pulse = 1.0f + 0.2f * sinf(elapsed * 6.0f);
         
         
-        laser_color.a = static_cast<unsigned char>(255 * alpha);
-        DrawLine3D(head_position, sky_position, laser_color);
+        beam_color.a = static_cast<unsigned char>(200 * alpha * pulse);
+        DrawCylinderEx(start_pos, end_pos, 0.08f, 0.04f, 8, beam_color);
         
         
-        float thickness = 0.05f * pulse;
-        for (int i = 0; i < 4; i++) {
-            float angle = (i * PI / 2.0f);
-            Vector3 offset_start = {
-                head_position.x + thickness * cosf(angle),
-                head_position.y,
-                head_position.z + thickness * sinf(angle)
-            };
-            Vector3 offset_end = {
-                sky_position.x + thickness * cosf(angle),
-                sky_position.y,
-                sky_position.z + thickness * sinf(angle)
-            };
-            
-            Color thick_color = laser_color;
-            thick_color.a = static_cast<unsigned char>(180 * alpha);
-            DrawLine3D(offset_start, offset_end, thick_color);
-        }
+        Color glow_color = beam_color;
+        glow_color.a = static_cast<unsigned char>(60 * alpha);
+        DrawCylinderEx(start_pos, end_pos, 0.15f, 0.08f, 8, glow_color);
         
         
-        Color glow_color = laser_color;
-        glow_color.a = static_cast<unsigned char>(100 * alpha * pulse);
-        DrawCylinder(head_position, 0.2f * pulse, 0.1f * pulse, 0.3f, 8, glow_color);
+        Color base_glow = beam_color;
+        base_glow.a = static_cast<unsigned char>(150 * alpha * pulse);
+        DrawSphere(start_pos, 0.12f * pulse, base_glow);
     }
     
     void EntityRenderer::cleanup_old_broadcast_effects() {
