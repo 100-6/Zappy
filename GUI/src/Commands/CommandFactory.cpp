@@ -196,8 +196,6 @@ namespace zappy::commands {
     }
 
     std::unique_ptr<interfaces::ICommand> CommandFactory::create_pic_command(const std::vector<std::string>& tokens) {
-        
-        
         if (tokens.size() >= 4) {
             try {
                 int x = std::stoi(tokens[1]);

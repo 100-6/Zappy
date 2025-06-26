@@ -17,7 +17,7 @@ namespace zappy::graphics {
         effect.x = x;
         effect.y = y;
         effect.start_time = std::chrono::steady_clock::now();
-        effect.duration = 300.0f; 
+        effect.duration = 5.0f; // Reduced to 5 seconds
         level_up_effects_.push_back(effect);
     }
     
@@ -49,8 +49,8 @@ namespace zappy::graphics {
         if (level_up_effects_.empty()) return;
         
         auto current_time = std::chrono::steady_clock::now();
-        const float ring_scale = 2.0f;
-        const float ring_height_offset = 0.35f;  
+        const float ring_scale = 0.3f; // Smaller, more realistic size
+        const float ring_height_offset = 0.4f; // Moderate elevation  
         
         for (const auto& effect : level_up_effects_) {
             auto elapsed = std::chrono::duration_cast<std::chrono::milliseconds>(
@@ -81,16 +81,20 @@ namespace zappy::graphics {
                            {final_scale, final_scale, final_scale}, ring_color);
             } else {
                 Color fallback_color = {255, 215, 0, (unsigned char)(255 * alpha)}; 
-                DrawCylinderWires(ring_position, 0.12f * final_scale, 0.18f * final_scale, 0.015f, 16, fallback_color);
                 
+                // Simple ring
+                DrawCylinder(ring_position, 0.06f * final_scale, 0.08f * final_scale, 0.016f, 16, fallback_color);
+                DrawCylinderWires(ring_position, 0.06f * final_scale, 0.08f * final_scale, 0.016f, 16, WHITE);
+                
+                // Floating particles around the ring
                 for (int i = 0; i < 8; i++) {
                     float particle_angle = (i * 2.0f * PI / 8.0f) + rotation_angle * PI / 180.0f;
                     Vector3 particle_pos = {
-                        ring_position.x + 0.15f * final_scale * cosf(particle_angle),
-                        ring_position.y + 0.04f + 0.015f * sinf(elapsed * 3.0f + i), 
-                        ring_position.z + 0.15f * final_scale * sinf(particle_angle)
+                        ring_position.x + 0.1f * final_scale * cosf(particle_angle),
+                        ring_position.y + 0.1f + 0.05f * sinf(elapsed * 3.0f + i), 
+                        ring_position.z + 0.1f * final_scale * sinf(particle_angle)
                     };
-                    DrawCube(particle_pos, 0.008f, 0.008f, 0.008f, fallback_color);
+                    DrawCube(particle_pos, 0.04f, 0.04f, 0.04f, fallback_color);
                 }
             }
         }
