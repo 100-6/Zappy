@@ -34,6 +34,7 @@ bool take_resource_from_tile(server_t *server, player_client_t *player,
     if (tile->resources[resource_id] > 0) {
         tile->resources[resource_id]--;
         player->inventory[resource_id]++;
+        send_ressource_tile(server, player);
         return true;
     }
     return false;
