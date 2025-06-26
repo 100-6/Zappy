@@ -26,7 +26,7 @@ static void add_in_queue_player_action(player_client_t *player,
 
     action = calloc(1, sizeof(queued_action_t));
     action->command = strdup(args[0]);
-    action->args = args;
+    action->args = copy_double_char(args);
     action->handler = player_commands[i].handler;
     action->remaining_ticks = get_tick_duration(args[0]);
     action->next = NULL;
@@ -46,11 +46,13 @@ void handle_player_command(server_t *srv,
     (void)srv;
     if (!player_can_act(player)) {
         send(player->base.fd, "dead\n", 5, 0);
+        free_double_char(args);
         return;
     }
     for (int i = 0; player_commands[i].cmd != NULL; i++) {
         if (strcmp(player_commands[i].cmd, args[0]) == 0) {
             add_in_queue_player_action(player, args, i);
+            free_double_char(args);
             return;
         }
     }

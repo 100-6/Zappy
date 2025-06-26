@@ -18,6 +18,7 @@ static int handle_disconnection(server_t *server, int index)
 
     if (client->type == CLIENT_PLAYER) {
         player = (player_client_t *)client;
+        clear_player_action_queue(player);
         server->available_slots[player->team_index]++;
         send_gui_player_death(server, player->base.id);
     }
@@ -44,20 +45,25 @@ static void dispatch_client_command(server_t *server,
     client_base_t *client, char *buffer)
 {
     char **arg = my_str_to_word_array(buffer, ' ', DELETE_ALL_SPACE);
+    bool arg_consumed = false;
 
-    if (arg == NULL)
+    if (!arg)
         return;
     switch (client->type) {
         case CLIENT_GUI:
             printf("GUI: |%s|\n", buffer);
             handle_gui_command(server, (gui_client_t *)client, arg);
-            free_double_char(arg);
             break;
         case CLIENT_PLAYER:
             printf("Player[%d]: |%s|\n", client->id, buffer);
             handle_player_command(server, (player_client_t *)client, arg);
+            arg_consumed = true;
+            break;
+        default:
             break;
     }
+    if (!arg_consumed)
+        free_double_char(arg);
 }
 
 int handle_client_message(server_t *server, int index)
