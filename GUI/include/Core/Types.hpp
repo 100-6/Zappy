@@ -34,4 +34,18 @@ namespace zappy::core {
     };
     
     constexpr float CELL_SIZE = 1.0f;
+    
+    
+    inline Color get_resource_color(int resource_type) {
+        switch (resource_type) {
+            case 0: return (Color){255, 215, 0, 255};   
+            case 1: return (Color){128, 128, 128, 255}; 
+            case 2: return (Color){139, 69, 19, 255};   
+            case 3: return (Color){0, 255, 255, 255};   
+            case 4: return (Color){255, 0, 255, 255};   
+            case 5: return (Color){0, 0, 255, 255};     
+            case 6: return (Color){255, 0, 0, 255};     
+            default: return (Color){255, 255, 255, 255}; 
+        }
+    }
 }
