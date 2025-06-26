@@ -8,7 +8,7 @@
 #include "server.h"
 #include "tool.h"
 
-static void clear_player_action_queue(player_client_t *player)
+void clear_player_action_queue(player_client_t *player)
 {
     queued_action_t *action = player->action_queue;
     queued_action_t *next = NULL;
@@ -16,7 +16,8 @@ static void clear_player_action_queue(player_client_t *player)
     while (action) {
         next = action->next;
         free(action->command);
-        free_double_char(action->args);
+        if (action->args)
+            free_double_char(action->args);
         free(action);
         action = next;
     }
@@ -79,6 +80,7 @@ void process_player_actions(server_t *srv)
             continue;
         player = (player_client_t *)srv->clients[i];
         if (!player->is_alive) {
+            clear_player_action_queue(player);
             i--;
             continue;
         }

@@ -23,5 +23,6 @@ char **my_str_to_word_array(char *str, char const separator,
 void free_double_char(char **str);
 char *my_strdup(char const *src);
 int get_random(int max);
+char **copy_double_char(char **args);
 
 #endif /* !TOOL_H_ */
