@@ -17,7 +17,7 @@ namespace zappy::graphics {
         effect.x = x;
         effect.y = y;
         effect.start_time = std::chrono::steady_clock::now();
-        effect.duration = 5.0f; // Reduced to 5 seconds
+        effect.duration = 5.0f; 
         level_up_effects_.push_back(effect);
     }
     
@@ -49,8 +49,8 @@ namespace zappy::graphics {
         if (level_up_effects_.empty()) return;
         
         auto current_time = std::chrono::steady_clock::now();
-        const float ring_scale = 0.3f; // Smaller, more realistic size
-        const float ring_height_offset = 0.4f; // Moderate elevation  
+        const float ring_scale = 0.3f; 
+        const float ring_height_offset = 0.4f; 
         
         for (const auto& effect : level_up_effects_) {
             auto elapsed = std::chrono::duration_cast<std::chrono::milliseconds>(
@@ -82,11 +82,11 @@ namespace zappy::graphics {
             } else {
                 Color fallback_color = {255, 215, 0, (unsigned char)(255 * alpha)}; 
                 
-                // Simple ring
+                
                 DrawCylinder(ring_position, 0.06f * final_scale, 0.08f * final_scale, 0.016f, 16, fallback_color);
                 DrawCylinderWires(ring_position, 0.06f * final_scale, 0.08f * final_scale, 0.016f, 16, WHITE);
                 
-                // Floating particles around the ring
+                
                 for (int i = 0; i < 8; i++) {
                     float particle_angle = (i * 2.0f * PI / 8.0f) + rotation_angle * PI / 180.0f;
                     Vector3 particle_pos = {

@@ -41,7 +41,7 @@ namespace zappy::graphics {
         
         
         KeybindEntry camera_keys_[8];
-        KeybindEntry interface_keys_[5];
+        KeybindEntry interface_keys_[6];
         KeybindSection sections_[2];
     };
 } 

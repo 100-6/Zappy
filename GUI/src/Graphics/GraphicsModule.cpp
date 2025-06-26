@@ -98,10 +98,25 @@ namespace zappy::graphics {
     
     void GraphicsModule::render_complete_scene() {
         
+        bool is_2d_mode = menu_manager_->is_2d_mode_enabled();
+        if (is_2d_mode && !camera_controller_->is_2d_mode()) {
+            
+            camera_controller_->switch_to_2d_view(grid_width_, grid_height_);
+            scene_renderer_->set_trees_enabled(false);
+            scene_renderer_->set_grass_enabled(false);
+        } else if (!is_2d_mode && camera_controller_->is_2d_mode()) {
+            
+            camera_controller_->switch_to_3d_view();
+            scene_renderer_->set_trees_enabled(menu_manager_->are_trees_enabled());
+            scene_renderer_->set_grass_enabled(menu_manager_->is_grass_enabled());
+        } else if (!is_2d_mode) {
+            
+            scene_renderer_->set_trees_enabled(menu_manager_->are_trees_enabled());
+            scene_renderer_->set_grass_enabled(menu_manager_->is_grass_enabled());
+        }
         
-        scene_renderer_->set_trees_enabled(menu_manager_->are_trees_enabled());
+        
         scene_renderer_->set_hitboxes_enabled(menu_manager_->are_hitboxes_enabled());
-        scene_renderer_->set_grass_enabled(menu_manager_->is_grass_enabled());
         
         scene_renderer_->render_scene(camera_controller_->get_camera(), grid_width_, grid_height_, menu_manager_->is_menu_open());
         

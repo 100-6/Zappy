@@ -64,6 +64,9 @@ namespace zappy::graphics {
         bool is_grass_enabled() const { return grass_enabled_; }
         void toggle_grass() { grass_enabled_ = !grass_enabled_; }
         
+        bool is_2d_mode_enabled() const { return mode_2d_enabled_; }
+        void toggle_2d_mode() { mode_2d_enabled_ = !mode_2d_enabled_; }
+        
     private:
         bool menu_open_;
         bool show_keybinds_;
@@ -82,5 +85,6 @@ namespace zappy::graphics {
         bool trees_enabled_;
         bool hitboxes_enabled_;
         bool grass_enabled_;
+        bool mode_2d_enabled_;
     };
 } 

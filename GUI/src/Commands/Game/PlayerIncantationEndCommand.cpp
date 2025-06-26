@@ -11,7 +11,7 @@ namespace zappy::commands {
         (void)game_state;
         (void)renderer;
         printf("DEBUG: PlayerIncantationEndCommand executed at (%d, %d) - keeping effect visible\n", x_, y_);
-        // Don't remove the effect immediately, let it fade out naturally after 10 seconds
-        // renderer.remove_level_up_effect(x_, y_);
+        
+        
     }
 } 
