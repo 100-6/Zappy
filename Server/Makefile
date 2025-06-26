@@ -52,6 +52,7 @@ EVENT		=	src/gui_protocol/broadcast_event.c					\
 				src/gui_protocol/fork_event.c						\
 				src/gui_protocol/death_egg_event.c					\
 				src/gui_protocol/player_connect_to_egg_event.c		\
+				src/gui_protocol/ressource_tile_event.c				\
 
 
 TOOL		=	src/tool/my_str_to_word_array.c 			\
