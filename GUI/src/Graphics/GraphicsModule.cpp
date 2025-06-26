@@ -221,6 +221,11 @@ namespace zappy::graphics {
         }
     }
 
+    void GraphicsModule::add_ejection_effect(core::PlayerId ejector_player_id) {
+        if (scene_renderer_) {
+            scene_renderer_->add_ejection_effect(ejector_player_id);
+        }
+    }
     
     void GraphicsModule::set_selected_tile(int x, int y) {
         if (scene_renderer_) {

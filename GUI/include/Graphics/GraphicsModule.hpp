@@ -46,6 +46,7 @@ namespace zappy::graphics {
         void remove_level_up_effect(int x, int y);
         void notify_game_end(const core::TeamName& winning_team);
         void add_broadcast_effect(core::PlayerId player_id, const std::string& message);
+        void add_ejection_effect(core::PlayerId ejector_player_id);
         
         void set_selected_tile(int x, int y);
         void clear_selected_tile();

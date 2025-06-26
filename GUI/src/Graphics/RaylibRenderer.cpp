@@ -109,4 +109,10 @@ namespace zappy::graphics {
             graphics_module_->add_broadcast_effect(player_id, message);
         }
     }
+    
+    void RaylibRenderer::add_ejection_effect(core::PlayerId ejector_player_id) {
+        if (graphics_module_) {
+            graphics_module_->add_ejection_effect(ejector_player_id);
+        }
+    }
 }

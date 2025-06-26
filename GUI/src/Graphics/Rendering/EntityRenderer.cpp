@@ -396,4 +396,117 @@ namespace zappy::graphics {
             broadcast_effects_.end()
         );
     }
+    
+    void EntityRenderer::add_ejection_effect(core::PlayerId ejector_player_id) {
+        if (!game_state_) return;
+        
+        auto player_opt = game_state_->get_player(ejector_player_id);
+        if (!player_opt.has_value()) return;
+        
+        const auto& player = player_opt.value();
+        
+        EjectionEffect effect;
+        effect.ejector_player_id = ejector_player_id;
+        effect.position = {
+            player.position.x * core::CELL_SIZE,
+            0.1f,
+            player.position.z * core::CELL_SIZE
+        };
+        effect.start_time = std::chrono::steady_clock::now();
+        effect.duration = 1.5f; 
+        
+        ejection_effects_.push_back(effect);
+    }
+    
+    void EntityRenderer::render_ejection_effects() {
+        cleanup_old_ejection_effects();
+        
+        for (const auto& effect : ejection_effects_) {
+            render_single_ejection_effect(effect);
+        }
+    }
+    
+    void EntityRenderer::render_single_ejection_effect(const EjectionEffect& effect) {
+        auto current_time = std::chrono::steady_clock::now();
+        float elapsed = std::chrono::duration_cast<std::chrono::milliseconds>(
+            current_time - effect.start_time).count() / 1000.0f;
+        
+        if (elapsed >= effect.duration) return;
+        
+        
+        float alpha = (1.0f - (elapsed / effect.duration));
+        
+        
+        Color shock_color = {255, 100, 0, 255}; 
+        if (game_state_) {
+            auto player_opt = game_state_->get_player(effect.ejector_player_id);
+            if (player_opt.has_value()) {
+                
+                Color team_color = get_team_color(player_opt.value().team);
+                shock_color.r = (team_color.r + 255) / 2;
+                shock_color.g = (team_color.g + 100) / 2;
+                shock_color.b = (team_color.b + 0) / 2;
+            }
+        }
+        
+        
+        Vector3 center_pos = {
+            effect.position.x,
+            effect.position.y + 0.5f,
+            effect.position.z
+        };
+        
+        
+        float shock_radius = elapsed * 2.0f; 
+        float pulse = 1.0f + 0.5f * sinf(elapsed * 10.0f); 
+        
+        
+        shock_color.a = static_cast<unsigned char>(180 * alpha);
+        DrawCircle3D(center_pos, shock_radius, {1, 0, 0}, 90.0f, shock_color);
+        
+        
+        for (int i = 0; i < 8; i++) {
+            float angle = (i * 2.0f * PI) / 8.0f;
+            float particle_distance = elapsed * 1.5f;
+            
+            Vector3 particle_pos = {
+                center_pos.x + cosf(angle) * particle_distance,
+                center_pos.y + 0.3f,
+                center_pos.z + sinf(angle) * particle_distance
+            };
+            
+            Color particle_color = shock_color;
+            particle_color.a = static_cast<unsigned char>(200 * alpha * pulse);
+            DrawSphere(particle_pos, 0.05f * pulse, particle_color);
+        }
+        
+        
+        Color center_glow = shock_color;
+        center_glow.a = static_cast<unsigned char>(220 * alpha * pulse);
+        DrawSphere(center_pos, 0.2f * pulse, center_glow);
+        
+        
+        Vector3 lightning_top = {
+            center_pos.x,
+            center_pos.y + 1.0f * alpha,
+            center_pos.z
+        };
+        
+        Color lightning_color = {255, 255, 200, static_cast<unsigned char>(150 * alpha)};
+        DrawCylinderEx(center_pos, lightning_top, 0.02f, 0.01f, 6, lightning_color);
+    }
+    
+    void EntityRenderer::cleanup_old_ejection_effects() {
+        auto current_time = std::chrono::steady_clock::now();
+        
+        ejection_effects_.erase(
+            std::remove_if(ejection_effects_.begin(), ejection_effects_.end(),
+                [current_time](const EjectionEffect& effect) {
+                    float elapsed = std::chrono::duration_cast<std::chrono::milliseconds>(
+                        current_time - effect.start_time).count() / 1000.0f;
+                    return elapsed >= effect.duration;
+                }),
+            ejection_effects_.end()
+        );
+    }
 }

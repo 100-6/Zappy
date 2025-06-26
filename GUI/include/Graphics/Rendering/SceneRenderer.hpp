@@ -28,6 +28,7 @@ namespace zappy::graphics {
         void add_level_up_effect(int x, int y);
         void remove_level_up_effect(int x, int y);
         void add_broadcast_effect(core::PlayerId player_id, const std::string& message);
+        void add_ejection_effect(core::PlayerId ejector_player_id);
         
         
         void handle_mouse_input(const Camera& camera, int grid_width, int grid_height, bool menu_open = false);
