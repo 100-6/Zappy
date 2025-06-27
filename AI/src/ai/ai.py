@@ -1,4 +1,5 @@
 import json
+import random
 
 from utils.constants import LVLS
 from client.inventory import InventoryManager
@@ -7,10 +8,11 @@ from client.vision import VisionManager
 
 class IA:
     """The IA class encapsulates the intelligence of the player"""
-    def __init__(self, name):
+    def __init__(self, name, client_id="1"):
         """The IA class encapsulates the intelligence of the player
         Args:
-            client (Client): the client which helps you to communicate with the server.
+            name: team name
+            client_id: client identifier
         """
         self.inventory = {"food": 0, "linemate": 0, "deraumere": 0, "sibur": 0, "mendiane": 0, "phiras": 0, "thystame": 0}
         self.look = ""
@@ -34,9 +36,24 @@ class IA:
         self.clear_read = 0
         self.clear_broadcast = 0
         self.fork = 1
+        self.startup_fork_needed = (int(client_id) == 1)
+        self.max_clients_per_team = 6
+        self.should_fork_next = False
+        self.forks_created = 0
         self.inventory_manager = InventoryManager()
         self.communication_manager = CommunicationManager(name)
         self.vision_manager = VisionManager()
+
+    def should_startup_fork(self) -> bool:
+        """Détermine si on doit fork au démarrage pour compléter l'équipe à 6 joueurs"""
+        total_players = 1 + self.forks_created
+        can_fork = (self.startup_fork_needed and total_players < 6 and self.fork == 1)
+        
+        return can_fork
+
+    def should_request_fork(self) -> bool:
+        """Détermine si l'IA veut fork - DECISION SEULEMENT (pour plus tard dans le jeu)"""
+        return (self.useless_slot > 0 and self.inventory.get("food", 0) > 50 and self.client_num < 6 and self.fork == 1 and not self.startup_fork_needed)
 
     def check_incantation(self) -> bool:
         return self.inventory_manager.check_incantation(self.level, self.shared_inventory, self.to_search)
@@ -87,7 +104,7 @@ class IA:
 
     def start_incantation(self):
         data = self.look.split(",")[0]
-
+        
         while True:
             if len(data) == 0 or data[0].isalpha():
                 break
@@ -110,10 +127,11 @@ class IA:
             self.data_to_write = "Connect_nbr\n"
             self.step += 1
         elif self.step == -1:
-            if self.client_num < 6 and self.useless_slot == 0:
+            if self.should_startup_fork():
+                self.should_fork_next = True
                 self.data_to_write = "Fork\n"
-                self.fork = 1
             else:
+                self.startup_fork_needed = False
                 self.data_to_write = "Look\n"
             self.step += 1
         elif self.step == 0:
@@ -121,8 +139,17 @@ class IA:
                 self.data_to_write = self.commands_list[0]
                 self.commands_list = self.commands_list[1:]
             else:
-                self.data_to_write = "Inventory\n"
-                self.step += 1
+                if not self.startup_fork_needed:
+                    if (not self.should_fork_next and 
+                        self.should_request_fork() and 
+                        random.randint(1, 100) <= 5):
+                        self.data_to_write = "Connect_nbr\n"
+                    else:
+                        self.data_to_write = "Inventory\n"
+                        self.step += 1
+                else:
+                    self.data_to_write = "Inventory\n"
+                    self.step += 1
         elif self.step == 1:
             if self.new_object:
                 if not self.check_incantation(): 
@@ -180,9 +207,13 @@ class IA:
             self.step += 1
         elif self.step == 6:
             self.clear_broadcast = 0
+            incantation_launched = False
             if self.master_incantation >= 6:
+                old_step = self.step
                 self.start_incantation()
-            if self.step != 7:
+                if self.step > old_step:
+                    incantation_launched = True
+            if not incantation_launched:
                 self.drop_object_incantation()
                 if self.commands_list:
                     self.data_to_write = self.commands_list[0]
