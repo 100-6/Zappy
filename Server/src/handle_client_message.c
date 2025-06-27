@@ -27,6 +27,7 @@ static int handle_disconnection(server_t *server, int index)
     free(client);
     for (int j = index; j < server->nb_clients - 1; j++)
         server->clients[j] = server->clients[j + 1];
+    server->clients[server->nb_clients - 1] = NULL;
     server->nb_clients--;
     return -1;
 }
@@ -45,7 +46,6 @@ static void dispatch_client_command(server_t *server,
     client_base_t *client, char *buffer)
 {
     char **arg = my_str_to_word_array(buffer, ' ', DELETE_ALL_SPACE);
-    bool arg_consumed = false;
 
     if (!arg)
         return;
@@ -53,17 +53,16 @@ static void dispatch_client_command(server_t *server,
         case CLIENT_GUI:
             printf("GUI: |%s|\n", buffer);
             handle_gui_command(server, (gui_client_t *)client, arg);
+            free_double_char(arg);
             break;
         case CLIENT_PLAYER:
             printf("Player[%d]: |%s|\n", client->id, buffer);
             handle_player_command(server, (player_client_t *)client, arg);
-            arg_consumed = true;
             break;
         default:
+            free_double_char(arg);
             break;
     }
-    if (!arg_consumed)
-        free_double_char(arg);
 }
 
 int handle_client_message(server_t *server, int index)

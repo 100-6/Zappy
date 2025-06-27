@@ -15,7 +15,11 @@ char *my_strdup(char const *src)
     int size = strlen(src);
     int i = 0;
 
+    if (!src)
+        return NULL;
     copy = malloc(sizeof(char) * (size + 1));
+    if (!copy)
+        return NULL;
     while (i < size) {
         copy[i] = src[i];
         i++;

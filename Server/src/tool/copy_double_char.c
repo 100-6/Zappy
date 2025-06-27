@@ -17,8 +17,17 @@ char **copy_double_char(char **args)
     while (args[count])
         count++;
     copy = calloc(count + 1, sizeof(char *));
-    for (int i = 0; i < count; i++)
+    if (!copy)
+        return NULL;
+    for (int i = 0; i < count; i++) {
         copy[i] = strdup(args[i]);
+        if (!copy[i]) {
+            for (int j = 0; j < i; j++)
+                free(copy[j]);
+            free(copy);
+            return NULL;
+        }
+    }
     copy[count] = NULL;
     return copy;
 }

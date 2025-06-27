@@ -18,15 +18,35 @@ int get_tick_duration(const char *cmd)
     return 0;
 }
 
+static void cleanup_action(queued_action_t *action)
+{
+    if (!action)
+        return;
+    if (action->command)
+        free(action->command);
+    if (action->args)
+        free_double_char(action->args);
+    free(action);
+}
+
 static void add_in_queue_player_action(player_client_t *player,
     char **args, int i)
 {
-    queued_action_t *action = NULL;
+    queued_action_t *action = calloc(1, sizeof(queued_action_t));
     queued_action_t *tmp = NULL;
 
-    action = calloc(1, sizeof(queued_action_t));
+    if (!action)
+        return;
     action->command = strdup(args[0]);
+    if (!action->command) {
+        free(action);
+        return;
+    }
     action->args = copy_double_char(args);
+    if (!action->args) {
+        cleanup_action(action);
+        return;
+    }
     action->handler = player_commands[i].handler;
     action->remaining_ticks = get_tick_duration(args[0]);
     action->next = NULL;

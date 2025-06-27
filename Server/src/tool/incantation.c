@@ -52,13 +52,12 @@ static void consume_tile_resources(server_t *server, player_client_t *player,
 }
 
 static void collect_incantation_players(server_t *server,
-    player_client_t *player,
-    incantation_start_t *incantation)
+    player_client_t *player, incantation_start_t *incantation, int max_players)
 {
     player_client_t *other = NULL;
     int player_idx = 0;
 
-    for (int i = 0; i < server->nb_clients; i++) {
+    for (int i = 0; i < server->nb_clients && player_idx < max_players; i++) {
         if (!server->clients[i] || server->clients[i]->type != CLIENT_PLAYER)
             continue;
         other = (player_client_t *)server->clients[i];
@@ -92,16 +91,6 @@ static void level_up_players(server_t *server, player_client_t *player,
     }
 }
 
-static void send_incantation_failure(server_t *server, player_client_t *player)
-{
-    incantation_end_t end = {0};
-
-    end.x = player->x;
-    end.y = player->y;
-    end.result = 0;
-    send_gui_incantation_end(server, &end);
-}
-
 static void send_incantation_success(server_t *server, player_client_t *player)
 {
     incantation_end_t end = {0};
@@ -130,14 +119,17 @@ static bool check_elevation_requirements(server_t *server,
 bool start_incantation(server_t *server, player_client_t *player)
 {
     incantation_start_t incantation = {0};
+    int nb_players_on_tile = count_players_same_level_tile(server, player);
 
     if (!check_elevation_requirements(server, player))
         return false;
     incantation.x = player->x;
     incantation.y = player->y;
     incantation.level = player->level;
-    incantation.players = malloc(sizeof(int) * 10);
-    collect_incantation_players(server, player, &incantation);
+    incantation.players = malloc(sizeof(int) * nb_players_on_tile);
+    if (!incantation.players)
+        return false;
+    collect_incantation_players(server, player, &incantation, nb_players_on_tile);
     send_gui_incantation_start(server, &incantation);
     free(incantation.players);
     return true;
