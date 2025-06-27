@@ -42,8 +42,9 @@ static int calculate_resource_quantity(server_t *server, int resource_type)
 {
     int map_size = server->config.width * server->config.height;
     double density = resource_density[resource_type];
+    int quantity = (int)(map_size * density);
 
-    return (int)(map_size * density);
+    return (quantity < 1) ? 1 : quantity;
 }
 
 static void spawn_resource_randomly(server_t *server, int resource, int count)
@@ -80,9 +81,17 @@ static void spawn_missing_resource(server_t *server, int resource)
     int expected_qty = calculate_resource_quantity(server, resource);
     int current_qty = count_resource_on_map(server, resource);
     int to_spawn = expected_qty - current_qty;
+    int max_spawn_per_cycle;
+    int divisor;
+    int calculated_spawn;
 
     if (to_spawn <= 0)
         return;
+    divisor = (resource == FOOD) ? 10 : 20;
+    calculated_spawn = expected_qty / divisor;
+    max_spawn_per_cycle = (calculated_spawn > 0) ? calculated_spawn : 1;
+    if (to_spawn > max_spawn_per_cycle)
+        to_spawn = max_spawn_per_cycle;
     spawn_resource_randomly(server, resource, to_spawn);
 }
 
@@ -90,4 +99,14 @@ void spawn_resources(server_t *server)
 {
     for (int resource = 0; resource < RESOURCE_TYPE_COUNT; resource++)
         spawn_missing_resource(server, resource);
+}
+
+void spawn_initial_resources(server_t *server)
+{
+    int quantity = 0;
+
+    for (int resource = 0; resource < RESOURCE_TYPE_COUNT; resource++) {
+        quantity = calculate_resource_quantity(server, resource);
+        spawn_resource_randomly(server, resource, quantity);
+    }
 }

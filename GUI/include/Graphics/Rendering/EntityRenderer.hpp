@@ -15,6 +15,13 @@ namespace zappy::graphics {
         std::string message;
     };
     
+    struct EjectionEffect {
+        core::PlayerId ejector_player_id;
+        Vector3 position;
+        std::chrono::steady_clock::time_point start_time;
+        float duration;
+    };
+    
     class EntityRenderer {
     public:
         EntityRenderer(interfaces::IGameState* game_state, const ModelManager& model_manager);
@@ -28,8 +35,11 @@ namespace zappy::graphics {
         
         void render_player_auras();
         void render_broadcast_effects();
+        void render_ejection_effects();
         void add_broadcast_effect(core::PlayerId player_id, const std::string& message);
+        void add_ejection_effect(core::PlayerId ejector_player_id);
         void cleanup_old_broadcast_effects();
+        void cleanup_old_ejection_effects();
         
         void set_game_state(interfaces::IGameState* game_state) { game_state_ = game_state; }
         void set_trees_enabled(bool enabled) { trees_enabled_ = enabled; }
@@ -50,6 +60,7 @@ namespace zappy::graphics {
         int get_team_index(const std::string& team_name);
         void render_player_aura(const interfaces::Player& player);
         void render_single_broadcast_effect(const BroadcastEffect& effect);
+        void render_single_ejection_effect(const EjectionEffect& effect);
 
         interfaces::IGameState* game_state_;
         const ModelManager& model_manager_;
@@ -63,5 +74,6 @@ namespace zappy::graphics {
         
         
         std::vector<BroadcastEffect> broadcast_effects_;
+        std::vector<EjectionEffect> ejection_effects_;
     };
 }

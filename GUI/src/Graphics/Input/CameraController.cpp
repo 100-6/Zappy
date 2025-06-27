@@ -3,7 +3,7 @@
 #include <raymath.h>
 
 namespace zappy::graphics {
-    CameraController::CameraController() : camera_yaw_(0.0f), camera_pitch_(0.0f), camera_locked_(false) {
+    CameraController::CameraController() : camera_yaw_(0.0f), camera_pitch_(0.0f), camera_locked_(false), mode_2d_enabled_(false) {
         init_camera();
     }
     
@@ -53,6 +53,62 @@ namespace zappy::graphics {
         return camera_locked_;
     }
     
+    void CameraController::set_2d_mode(bool enabled) {
+        mode_2d_enabled_ = enabled;
+    }
+    
+    bool CameraController::is_2d_mode() const {
+        return mode_2d_enabled_;
+    }
+    
+    void CameraController::switch_to_2d_view(int grid_width, int grid_height) {
+        if (!mode_2d_enabled_) {
+            save_3d_state();
+            mode_2d_enabled_ = true;
+        }
+        
+        
+        float center_x = (grid_width * core::CELL_SIZE) / 2.0f - (core::CELL_SIZE / 2.0f);
+        float center_z = (grid_height * core::CELL_SIZE) / 2.0f - (core::CELL_SIZE / 2.0f);
+        
+        
+        float max_dimension = fmax(grid_width, grid_height) * core::CELL_SIZE;
+        float optimal_height = max_dimension * 0.8f;
+        if (optimal_height < 15.0f) optimal_height = 15.0f;
+        if (optimal_height > 50.0f) optimal_height = 50.0f;
+        
+        
+        camera_.position = {center_x, optimal_height, center_z};
+        camera_.target = {center_x, 0.0f, center_z};
+        camera_.up = {0.0f, 0.0f, -1.0f}; 
+        
+        
+        camera_yaw_ = 0.0f;
+        camera_pitch_ = -PI/2.0f + 0.1f; 
+    }
+    
+    void CameraController::switch_to_3d_view() {
+        if (mode_2d_enabled_) {
+            restore_3d_state();
+            mode_2d_enabled_ = false;
+        }
+    }
+    
+    void CameraController::save_3d_state() {
+        saved_3d_position_ = camera_.position;
+        saved_3d_target_ = camera_.target;
+        saved_3d_yaw_ = camera_yaw_;
+        saved_3d_pitch_ = camera_pitch_;
+    }
+    
+    void CameraController::restore_3d_state() {
+        camera_.position = saved_3d_position_;
+        camera_.target = saved_3d_target_;
+        camera_.up = {0.0f, 1.0f, 0.0f}; 
+        camera_yaw_ = saved_3d_yaw_;
+        camera_pitch_ = saved_3d_pitch_;
+    }
+    
     void CameraController::init_camera() {
         camera_ = {};
         camera_.up = {0.0f, 1.0f, 0.0f};
@@ -70,7 +126,7 @@ namespace zappy::graphics {
     }
     
     void CameraController::update_controls() {
-        if (camera_locked_) {
+        if (camera_locked_ || mode_2d_enabled_) {
             return;
         }
         

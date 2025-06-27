@@ -65,8 +65,8 @@ namespace zappy::graphics {
     }
     
     void ModelManager::load_background_texture() {
-        if (FileExists("test.png")) {
-            background_texture_ = LoadTexture("test.png");
+        if (FileExists("assets/test.png")) {
+            background_texture_ = LoadTexture("assets/test.png");
             background_loaded_ = true;
         } else {
             int width = 1920, height = 1080; 

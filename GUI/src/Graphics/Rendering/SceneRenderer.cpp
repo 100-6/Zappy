@@ -46,6 +46,9 @@ namespace zappy::graphics {
             
             entity_renderer_->render_broadcast_effects();
             
+            
+            entity_renderer_->render_ejection_effects();
+            
             effect_renderer_->render_tile_highlight(input_handler_->get_selected_tile()); 
             if (entity_renderer_->are_trees_enabled()) {
                 entity_renderer_->render_trees(grid_width, grid_height);
@@ -86,6 +89,10 @@ namespace zappy::graphics {
     
     void SceneRenderer::add_broadcast_effect(core::PlayerId player_id, const std::string& message) {
         entity_renderer_->add_broadcast_effect(player_id, message);
+    }
+    
+    void SceneRenderer::add_ejection_effect(core::PlayerId ejector_player_id) {
+        entity_renderer_->add_ejection_effect(ejector_player_id);
     }
     
     void SceneRenderer::handle_mouse_input(const Camera& camera, int grid_width, int grid_height, bool menu_open) {

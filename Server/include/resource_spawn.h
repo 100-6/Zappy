@@ -16,5 +16,6 @@
 typedef struct server_s server_t;
 
 void spawn_resources(server_t *server);
+void spawn_initial_resources(server_t *server);
 
 #endif /* !RESOURCE_SPAWN_H_ */

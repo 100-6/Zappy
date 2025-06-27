@@ -13,6 +13,7 @@
 #include "Commands/Game/EggDeathCommand.hpp"
 #include "Commands/Game/EggHatchCommand.hpp"
 #include "Commands/Game/PlayerBroadcastCommand.hpp"
+#include "Commands/Game/PlayerExpulsionCommand.hpp"
 #include "Commands/Handlers/NameOfTeams.hpp"
 #include "Commands/Game/TimeUnitRequest.hpp"
 #include "Commands/Game/TimeUnitModification.hpp"
@@ -37,6 +38,7 @@ namespace zappy::commands {
         command_creators_["edi"] = [this](const auto& tokens) { return create_edi_command(tokens); };
         command_creators_["ebo"] = [this](const auto& tokens) { return create_ebo_command(tokens); };
         command_creators_["pbc"] = [this](const auto& tokens) { return create_pbc_command(tokens); };
+        command_creators_["pex"] = [this](const auto& tokens) { return create_pex_command(tokens); };
         command_creators_["tna"] = [this](const auto& tokens) { return create_tna_command(tokens); };
         command_creators_["sgt"] = [this](const auto& tokens) { return create_sgt_command(tokens); };
         command_creators_["sst"] = [this](const auto& tokens) { return create_sst_command(tokens); };
@@ -196,8 +198,6 @@ namespace zappy::commands {
     }
 
     std::unique_ptr<interfaces::ICommand> CommandFactory::create_pic_command(const std::vector<std::string>& tokens) {
-        
-        
         if (tokens.size() >= 4) {
             try {
                 int x = std::stoi(tokens[1]);
@@ -327,6 +327,18 @@ namespace zappy::commands {
                 return std::make_unique<PlayerBroadcastCommand>(player_id, message);
             } catch (const std::exception& e) {
                 std::cerr << "Error parsing pbc command: " << e.what() << std::endl;
+            }
+        }
+        return nullptr;
+    }
+    
+    std::unique_ptr<interfaces::ICommand> CommandFactory::create_pex_command(const std::vector<std::string>& tokens) {
+        if (tokens.size() >= 2) {
+            try {
+                auto ejector_player_id = static_cast<core::PlayerId>(std::stoul(tokens[1].substr(1)));
+                return std::make_unique<PlayerExpulsionCommand>(ejector_player_id);
+            } catch (const std::exception& e) {
+                std::cerr << "Error parsing pex command: " << e.what() << std::endl;
             }
         }
         return nullptr;

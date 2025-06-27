@@ -186,5 +186,6 @@ bool check_game_end(server_t *server);
 void send_game_end(server_t *server);
 
 int get_next_egg_id(void);
+void clear_player_action_queue(player_client_t *player);
 
 #endif /* !SERVER_H_ */

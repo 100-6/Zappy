@@ -40,6 +40,7 @@ namespace zappy::graphics {
         bool are_trees_enabled() const;
         bool are_hitboxes_enabled() const;
         bool is_grass_enabled() const;
+        bool is_2d_mode_enabled() const;
         
         void toggle_menu();
         

@@ -52,7 +52,7 @@ EVENT		=	src/gui_protocol/broadcast_event.c					\
 				src/gui_protocol/fork_event.c						\
 				src/gui_protocol/death_egg_event.c					\
 				src/gui_protocol/player_connect_to_egg_event.c		\
-
+				src/gui_protocol/ressource_tile_event.c				\
 
 TOOL		=	src/tool/my_str_to_word_array.c 			\
 				src/tool/free_double_char.c		 			\
@@ -67,6 +67,7 @@ TOOL		=	src/tool/my_str_to_word_array.c 			\
 				src/tool/incantation.c 						\
 				src/tool/server_utils.c 					\
 				src/tool/resource_spawn.c 					\
+				src/tool/copy_double_char.c					\
 
 SRC 		= 	main.c 										\
 				src/server.c								\

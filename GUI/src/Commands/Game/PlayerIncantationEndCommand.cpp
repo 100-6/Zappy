@@ -9,6 +9,9 @@ namespace zappy::commands {
     
     void PlayerIncantationEndCommand::execute(interfaces::IGameState& game_state, interfaces::IRenderer& renderer) {
         (void)game_state;
-        renderer.remove_level_up_effect(x_, y_);
+        (void)renderer;
+        printf("DEBUG: PlayerIncantationEndCommand executed at (%d, %d) - keeping effect visible\n", x_, y_);
+        
+        
     }
 } 
