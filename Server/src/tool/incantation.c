@@ -129,7 +129,8 @@ bool start_incantation(server_t *server, player_client_t *player)
     incantation.players = malloc(sizeof(int) * nb_players_on_tile);
     if (!incantation.players)
         return false;
-    collect_incantation_players(server, player, &incantation, nb_players_on_tile);
+    collect_incantation_players(server, player,
+        &incantation, nb_players_on_tile);
     send_gui_incantation_start(server, &incantation);
     free(incantation.players);
     return true;

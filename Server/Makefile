@@ -55,6 +55,7 @@ EVENT		=	src/gui_protocol/broadcast_event.c					\
 				src/gui_protocol/ressource_tile_event.c				\
 
 TOOL		=	src/tool/my_str_to_word_array.c 			\
+				src/tool/str_utils.c						\
 				src/tool/free_double_char.c		 			\
 				src/tool/my_strdup.c			 			\
 				src/tool/get_random.c			 			\
@@ -68,6 +69,8 @@ TOOL		=	src/tool/my_str_to_word_array.c 			\
 				src/tool/server_utils.c 					\
 				src/tool/resource_spawn.c 					\
 				src/tool/copy_double_char.c					\
+				src/tool/response_manager.c					\
+				src/tool/response_utils.c					\
 
 SRC 		= 	main.c 										\
 				src/server.c								\

@@ -5,6 +5,7 @@
 ** response_manager
 */
 
+#include "tool.h"
 #include "response_manager.h"
 #include <stdio.h>
 
@@ -51,6 +52,30 @@ int expand_response_buffer(response_buffer_t *buffer, size_t needed_size)
     return 0;
 }
 
+static int try_first_format(response_buffer_t *buffer, const char *format,
+    va_list args, size_t available_space)
+{
+    int needed_length;
+
+    needed_length = vsnprintf(buffer->data + buffer->size,
+        available_space, format, args);
+    if (needed_length < 0)
+        return -1;
+    return needed_length;
+}
+
+static int retry_format_after_expand(response_buffer_t *buffer,
+    const char *format, va_list args)
+{
+    int needed_length;
+
+    needed_length = vsnprintf(buffer->data + buffer->size,
+        buffer->capacity - buffer->size, format, args);
+    if (needed_length < 0)
+        return -1;
+    return needed_length;
+}
+
 int append_to_response(response_buffer_t *buffer, const char *format, ...)
 {
     va_list args;
@@ -61,61 +86,20 @@ int append_to_response(response_buffer_t *buffer, const char *format, ...)
         return -1;
     available_space = buffer->capacity - buffer->size;
     va_start(args, format);
-    needed_length = vsnprintf(buffer->data + buffer->size,
-        available_space, format, args);
+    needed_length = try_first_format(buffer, format, args, available_space);
     va_end(args);
     if (needed_length < 0)
         return -1;
     if ((size_t)needed_length >= available_space) {
-        if (expand_response_buffer(buffer, buffer->size + needed_length + 1) == -1)
+        if (expand_response_buffer(buffer,
+                buffer->size + needed_length + 1) == -1)
             return -1;
         va_start(args, format);
-        needed_length = vsnprintf(buffer->data + buffer->size,
-            buffer->capacity - buffer->size, format, args);
+        needed_length = retry_format_after_expand(buffer, format, args);
         va_end(args);
         if (needed_length < 0)
             return -1;
     }
     buffer->size += needed_length;
     return needed_length;
-}
-
-int append_string_to_response(response_buffer_t *buffer, const char *str)
-{
-    size_t str_len;
-    size_t needed_size;
-
-    if (!buffer || !str)
-        return -1;
-    str_len = strlen(str);
-    needed_size = buffer->size + str_len + 1;
-    if (needed_size > buffer->capacity) {
-        if (expand_response_buffer(buffer, needed_size) == -1)
-            return -1;
-    }
-    strcpy(buffer->data + buffer->size, str);
-    buffer->size += str_len;
-    return str_len;
-}
-
-void reset_response_buffer(response_buffer_t *buffer)
-{
-    if (!buffer)
-        return;
-    buffer->data[0] = '\0';
-    buffer->size = 0;
-}
-
-char *get_response_data(response_buffer_t *buffer)
-{
-    if (!buffer)
-        return NULL;
-    return buffer->data;
-}
-
-size_t get_response_size(response_buffer_t *buffer)
-{
-    if (!buffer)
-        return 0;
-    return buffer->size;
 }
