@@ -35,10 +35,49 @@ class Client():
         self.selectors = selectors.DefaultSelector()
         self.just_log = 0
         self.logged = 0
-        self.ia = IA(self.team)
+        self.ia = IA(self.team, client_id)
         self.ia.client_num = int(client_id)
         self.client_num = int(client_id)
         self.I = 0
+        self.fork_pending = False
+        self.startup_phase = True
+
+    def handle_fork_request(self):
+        """Gère la demande de fork de l'IA"""
+        if self.ia.should_fork_next and not self.fork_pending:
+            self.fork_pending = True
+            self.ia.should_fork_next = False
+            
+    def handle_fork_response(self, response: str):
+        """Gère la réponse du serveur au fork"""
+        if self.fork_pending:
+            if response == "ok":
+                self.ia.forks_created += 1
+                self.launch_new_process()
+                if self.startup_phase and self.ia.startup_fork_needed:
+                    total_players = 1 + self.ia.forks_created
+                    if total_players < 6:
+                        self.ia.step = -2
+                        self.ia.fork = 1
+                    else:
+                        self.ia.startup_fork_needed = False
+                        self.startup_phase = False
+            else:
+                self.ia.startup_fork_needed = False
+            self.fork_pending = False
+            
+    def launch_new_process(self):
+        """Lance un nouveau processus après fork réussi"""
+        try:
+            subprocess.Popen(["python3", "src/main.py", "-p", self.port, "-n", self.team, "-H", self.hostname, "-i", str(self.client_num + 1)])
+        except Exception as e:
+            print(f"[ERROR] Client {self.client_num}: Error launching new process: {e}")
+            
+    def should_check_slots_for_fork(self) -> bool:
+        """Détermine si on doit vérifier les slots avant de fork"""
+        return (not self.fork_pending and 
+                self.ia.should_request_fork() and
+                self.ia.useless_slot == 0)
 
     def connect_to_server(self):
         """Initialise a socket which connects to the server
@@ -46,28 +85,27 @@ class Client():
         """
         try:
             print(f"Connecting to {self.hostname}:{self.port}...")
-            
             self.socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
             self.socket.setblocking(False)
             result = self.socket.connect_ex((self.hostname, safe_cast(self.port, int)))
             
             if result != 0 and result != errno.EINPROGRESS:
                 if result == errno.ECONNREFUSED:
-                    print(f"❌ Connection refused to {self.hostname}:{self.port}")
+                    print(f"Connection refused to {self.hostname}:{self.port}")
                     print("Server might not be running or wrong address/port")
                     sys.exit(1)
                 else:
-                    print(f"❌ Connection error: {result}")
+                    print(f"Connection error: {result}")
                     sys.exit(1)
             events = selectors.EVENT_READ | selectors.EVENT_WRITE
             self.selectors.register(self.socket, events)
             print(f"✅ Connected to {self.hostname}:{self.port}")
         except socket.gaierror as e:
-            print(f"❌ DNS resolution error: {e}")
+            print(f"DNS resolution error: {e}")
             print(f"Check the hostname: {self.hostname}")
             sys.exit(1)
         except Exception as e:
-            print(f"❌ Unexpected connection error: {e}")
+            print(f"Unexpected connection error: {e}")
             sys.exit(1)
 
     def save_info(self, message, nb):
@@ -86,10 +124,8 @@ class Client():
             self.logged = 1
             self.ia.run = 1
 
-
     def launch_client(self):
-        """Process the init data delivers by the server
-        """
+        """Process the init data delivers by the server"""
         message = ""
 
         while True:
@@ -114,6 +150,8 @@ class Client():
                             if "message" in elem:
                                 continue
                             self.save_info(elem, self.just_log)
+                            if self.just_log == 3:
+                                print(f"[DEBUG] Client {self.client_num}: Initial setup completed, but staying in startup phase for forking")
                         elif  "Elevation underway" in elem:
                             self.ia.step = 8
                         elif "Current level:" in elem:
@@ -141,6 +179,8 @@ class Client():
                             self.ia.parse_broadcast(elem)
                             message = message.split("\n")[-1]
                             continue
+                        elif self.ia.data_to_write == "Fork\n" and elem in ["ok", "ko"]:
+                            self.handle_fork_response(elem)
                         elif "Take" in self.ia.data_to_write and "food" not in self.ia.data_to_write and elem == "ok":
                             self.ia.update_shared_inventory()
                             self.ia.new_object = True
@@ -154,15 +194,23 @@ class Client():
                             self.ia.look = elem
                         elif self.ia.data_to_write == "Connect_nbr\n":
                             self.ia.useless_slot = int(elem)
-                            if self.ia.useless_slot != 0 and self.client_num < 6 and self.ia.fork == 1:
-                                subprocess.Popen(["python3","src/main.py","-p", self.port, "-n", self.team, "-H", self.hostname, "-i", str(self.client_num + 1)])
-                                print("Je fork ", self.ia.client_num)
-                                self.ia.fork = 0
+                            if self.startup_phase and self.client_num == 1:
+                                if self.ia.forks_created < 5:
+                                    if self.ia.step > -1:
+                                        self.ia.step = -1
+                                        self.ia.startup_fork_needed = True
+                                else:
+                                    self.ia.startup_fork_needed = False
+                                    self.startup_phase = False
+                            elif self.startup_phase and self.client_num > 1:
+                                self.ia.startup_fork_needed = False
+                                self.startup_phase = False
                         message = message.split("\n")[-1]
                         self.ia.run = 1
                 if mask & selectors.EVENT_WRITE:
                     if self.logged and self.ia.run == 1:
                         self.ia.algorithm()
+                        self.handle_fork_request()
                     if self.ia.data_to_write and self.ia.run != 0:
                         self.I += 1
                         if self.ia.data_to_write == (self.team + '\n') and self.logged == 0:
