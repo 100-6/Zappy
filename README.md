@@ -4,7 +4,7 @@
 
 ## 📖 Vue d'ensemble
 
-Zappy est un jeu de stratégie multijoueur où des équipes (clans) s'affrontent dans un monde virtuel 2D. Les joueurs collectent des ressources, évoluent en niveau grâce à des incantations et tentent d'atteindre la victoire en ayant 6 joueurs de niveau 8 dans leur équipe.
+Zappy est un jeu de stratégie multijoueur où des équipes (clans) s'affrontent dans un monde virtuel 3D. Les joueurs collectent des ressources, évoluent en niveau grâce à des incantations et tentent d'atteindre la victoire en ayant 6 joueurs de niveau 8 dans leur équipe.
 
 ### 🎯 Objectif du jeu
 - **But principal** : Être la première équipe à avoir 6 joueurs de niveau 8
@@ -74,20 +74,20 @@ python3 --version
 ### 1. Démarrer le serveur
 ```bash
 cd Server/
-./zappy_server -p 4242 -x 20 -y 20 -n team1 team2 team3 -c 2 -f 100
+./zappy_server -p 4242 -x 10 -y 10 -n team1 team2 team3 -c 2 -f 100
 ```
 
 ### 2. Lancer l'interface graphique
 ```bash
 cd GUI/
-./zappy_gui -p 4242 -h localhost
+./zappy_gui -p 4242 -h 127.0.0.1
 ```
 
 ### 3. Connexion des clients IA
 ```bash
 cd AI/
-python3 src/main.py -p 4242 -H localhost -n team1 -i 1
-python3 src/main.py -p 4242 -H localhost -n team2 -i 1
+python3 src/main.py -p 4242 -H 127.0.0.1 -n team1
+python3 src/main.py -p 4242 -H 127.0.0.1 -n team2
 ```
 
 ### 🤖 Paramètres clients IA
@@ -174,6 +174,7 @@ python3 src/main.py -p 4242 -H localhost -n team2 -i 1
 | `Ctrl` | Descendre |
 | `Souris` | Rotation |
 | `F` | Verrouiller/déverrouiller |
+| `V` | Basculer vue 2D/3D |
 
 ### 🖥️ Interface
 | Touche | Action |
