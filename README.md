@@ -95,9 +95,8 @@ python3 src/main.py -p 4242 -H 127.0.0.1 -n team2
 | Option | Description | Exemple |
 |--------|-------------|---------|
 | `-p` | Port du serveur | `-p 4242` |
-| `-H` | Adresse du serveur | `-H localhost` |
+| `-H` | Adresse du serveur | `-H 127.0.0.1` |
 | `-n` | Nom de l'équipe | `-n team1` |
-| `-i` | ID client (unique) | `-i 1` |
 
 ## 🎯 Paramètres du serveur
 
@@ -212,7 +211,7 @@ make debug
 ### GUI
 ```bash
 # Mode debug avec informations
-./zappy_gui -p 4242 -h localhost
+./zappy_gui -p 4242 -h 127.0.0.1
 # Puis appuyer sur Échap > Activer "Infos Debug"
 ```
 
@@ -220,7 +219,7 @@ make debug
 ```bash
 # Logs de debug Python
 cd AI/
-python3 src/main.py -p 4242 -n TeamDebug -H localhost -i 1
+python3 src/main.py -p 4242 -n TeamDebug -H 127.0.0.1
 # Messages de debug dans la console
 ```
 

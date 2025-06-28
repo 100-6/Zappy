@@ -509,7 +509,7 @@ LVLS = {
 
 #### Arguments
 ```bash
-python3 src/main.py -p PORT -n TEAM -H HOST -i CLIENT_ID
+python3 src/main.py -p PORT -n TEAM -H HOST
 ```
 
 #### Fork automatique
@@ -520,7 +520,6 @@ if self.useless_slot != 0 and self.client_num < 6:
         "-p", self.port,
         "-n", self.team,
         "-H", self.hostname,
-        "-i", str(self.client_num + 1)
     ])
 ```
 
@@ -618,7 +617,7 @@ gdb ./zappy_server
 make debug
 
 # Exécution avec logs
-./zappy_gui -p 4242 -h localhost
+./zappy_gui -p 4242 -h 127.0.0.1
 
 # Dans le jeu : Échap > "Infos Debug: ON"
 # Affiche : position caméra, taille carte, time unit
@@ -629,7 +628,7 @@ make debug
 ```bash
 # Exécution avec logs Python
 cd AI/
-python3 src/main.py -p 4242 -n TeamDebug -H localhost -i 1
+python3 src/main.py -p 4242 -n TeamDebug -H 127.0.0.1
 
 # Messages de debug dans la console :
 # - Connexion au serveur

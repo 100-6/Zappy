@@ -36,11 +36,11 @@
 
    # Terminal 2 : Interface graphique
    cd GUI/
-   ./zappy_gui -p 4242 -h localhost
+   ./zappy_gui -p 4242 -h 127.0.0.1
 
    # Terminal 3 : Client IA (optionnel)
    cd AI/
-   python3 src/main.py -p 4242 -n Gryffindor -H localhost -i 1
+   python3 src/main.py -p 4242 -n Gryffindor -H 127.0.0.1
    ```
 
 ### 🎯 Premier lancement
@@ -187,7 +187,7 @@ Les joueurs contrôlés par IA peuvent :
 2. **Lancer une IA** :
    ```bash
    cd AI/
-   python3 src/main.py -p 4242 -n NomEquipe -H localhost -i 1
+   python3 src/main.py -p 4242 -n NomEquipe -H 127.0.0.1
    ```
 
 ### 🎯 Paramètres des IA
@@ -196,8 +196,7 @@ Les joueurs contrôlés par IA peuvent :
 |--------|-------------|---------|
 | `-p` | Port du serveur | `-p 4242` |
 | `-n` | Nom de l'équipe | `-n Gryffindor` |
-| `-H` | Adresse du serveur | `-H localhost` |
-| `-i` | ID du client (unique) | `-i 1` |
+| `-H` | Adresse du serveur | `-H 127.0.0.1` |
 
 ### 🚀 Exemple de lancement complet
 
@@ -208,18 +207,18 @@ cd Server/
 
 # Terminal 2 : Interface graphique
 cd GUI/
-./zappy_gui -p 4242 -h localhost
+./zappy_gui -p 4242 -h 127.0.0.1
 
 # Terminal 3-5 : IA TeamA
 cd AI/
-python3 src/main.py -p 4242 -n TeamA -H localhost -i 1
-python3 src/main.py -p 4242 -n TeamA -H localhost -i 2
-python3 src/main.py -p 4242 -n TeamA -H localhost -i 3
+python3 src/main.py -p 4242 -n TeamA -H 127.0.0.1
+python3 src/main.py -p 4242 -n TeamA -H 127.0.0.1
+python3 src/main.py -p 4242 -n TeamA -H 127.0.0.1
 
 # Terminal 6-8 : IA TeamB
-python3 src/main.py -p 4242 -n TeamB -H localhost -i 1
-python3 src/main.py -p 4242 -n TeamB -H localhost -i 2
-python3 src/main.py -p 4242 -n TeamB -H localhost -i 3
+python3 src/main.py -p 4242 -n TeamB -H 127.0.0.1
+python3 src/main.py -p 4242 -n TeamB -H 127.0.0.1
+python3 src/main.py -p 4242 -n TeamB -H 127.0.0.1
 ```
 
 ### 🧠 Observer le comportement des IA
@@ -381,13 +380,13 @@ cd GUI/ && make clean && make
 
 #### Connexion impossible au serveur
 1. **Vérifier le serveur** : Est-il lancé sur le bon port ?
-2. **Tester la connexion** : `telnet localhost 4242`
+2. **Tester la connexion** : `telnet 127.0.0.1 4242`
 3. **Firewall** : Autoriser le port si nécessaire
 4. **Arguments** : Vérifier `-p` et `-h` de la GUI
 
 #### Les IA ne se connectent pas
 1. **Vérifier Python** : `python3 --version` (minimum 3.7)
-2. **Arguments corrects** : `-p`, `-n`, `-H`, `-i` tous spécifiés
+2. **Arguments corrects** : `-p`, `-n`, `-H`, tous spécifiés
 3. **Serveur plein** : Vérifier nombre de slots disponibles (`-c`)
 4. **Nom d'équipe** : Doit correspondre aux équipes du serveur (`-n`)
 
