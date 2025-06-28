@@ -1,64 +1,16 @@
 /*
-** EPITECH PROJECT, 2023
-** my_strcmp
+** EPITECH PROJECT, 2025
+** B-YEP-400-PAR-4-1-zappy-eric.le-roux
 ** File description:
-** my_strcmp
+** my_str_to_word_array
 */
+
 #include "tool.h"
 
-static int strlen_without_tab(char *str)
+static void count_separator(char c, char separator, int *count)
 {
-    int count = 0;
-
-    for (int i = 0; str[i] != '\0'; i++) {
-        if (str[i] != ' ' && str[i] != '\t' && str[i] != '\0')
-            count++;
-    }
-    return count;
-}
-
-static char *delete_tab(char *str)
-{
-    int len = strlen_without_tab(str);
-    char *good_str = malloc(sizeof(char) * (len + 1));
-    int k = 0;
-
-    for (int i = 0; str[i] != '\0'; i++) {
-        if (str[i] != ' ' && str[i] != '\t') {
-            good_str[k] = str[i];
-            k++;
-        }
-    }
-    good_str[len] = '\0';
-    free(str);
-    return good_str;
-}
-
-static int nbr_str_no_void(char **str)
-{
-    int count = 0;
-
-    for (int i = 0; str[i] != NULL; i++) {
-        if (strlen(str[i]) > 0)
-            count++;
-    }
-    return count;
-}
-
-static char **delete_useless_str(char **str)
-{
-    int len = nbr_str_no_void(str);
-    char **good_str = malloc(sizeof(char *) * (len + 1));
-    int k = 0;
-
-    for (int i = 0; str[i] != NULL; i++) {
-        if (strlen(str[i]) > 0) {
-            good_str[k] = my_strdup(str[i]);
-            k++;
-        }
-    }
-    good_str[len] = NULL;
-    return good_str;
+    if (c == separator)
+        (*count)++;
 }
 
 int measure_str(const char *str, char const separator)
@@ -67,61 +19,92 @@ int measure_str(const char *str, char const separator)
     int len = strlen(str);
 
     for (int i = 0; str[i] != '\0'; i++)
-        if (str[i] == separator)
-            count++;
+        count_separator(str[i], separator, &count);
     if (str[len - 1] != separator)
         count++;
     return count;
 }
 
-char **my_str_to_word_array_2(char const *str, char const separator)
+static void calculate_word_length(const char *str,
+    char separator, length_ctx_t ctx)
+{
+    for (*(ctx.j) = ctx.k; str[*(ctx.j)] !=
+    separator && str[*(ctx.j)] != '\0'; (*(ctx.j))++)
+        (*(ctx.len))++;
+}
+
+static void copy_word_chars(const char *str,
+    char **good_str, int len, copy_ctx_t ctx)
+{
+    for (int j = 0; j < len; j++) {
+        good_str[ctx.i][j] = str[*(ctx.k)];
+        (*(ctx.k))++;
+    }
+}
+
+static bool allocate_and_copy_word(const char *str,
+    char **good_str, int len, copy_ctx_t ctx)
+{
+    good_str[ctx.i] = malloc(sizeof(char) * (len + 1));
+    if (!good_str[ctx.i]) {
+        for (int l = 0; l < ctx.i; l++)
+            free(good_str[l]);
+        free(good_str);
+        return false;
+    }
+    copy_word_chars(str, good_str, len, ctx);
+    good_str[ctx.i][len] = '\0';
+    (*(ctx.k))++;
+    return true;
+}
+
+static bool fill_word(word_array_ctx_t *ctx, int i)
+{
+    length_ctx_t lctx = { .j = ctx->j, .k = *(ctx->k), .len = ctx->len };
+    copy_ctx_t cctx = { .i = i, .k = ctx->k };
+
+    calculate_word_length(ctx->str, ctx->separator, lctx);
+    return allocate_and_copy_word(ctx->str, ctx->dest, *(ctx->len), cctx);
+}
+
+char **my_str_to_word_array_2(const char *str, char separator)
 {
     int nbr_str = measure_str(str, separator);
     char **good_str = malloc(sizeof(char *) * (nbr_str + 1));
-    int len = 0;
     int j = 0;
     int k = 0;
+    int i = 0;
+    int len = 0;
+    word_array_ctx_t ctx = {
+        .dest = good_str, .str = str, .separator = separator,
+        .j = &j, .k = &k, .len = &len
+    };
 
-    for (int i = 0; i < nbr_str; i++) {
-        for (j = k; str[j] != separator && str[j] != '\0'; j++)
-            len++;
-        good_str[i] = malloc(sizeof(char) * (len + 1));
-        for (j = 0; j < len; j++) {
-            good_str[i][j] = str[k];
-            k++;
-        }
-        good_str[i][j] = '\0';
-        k++;
+    if (!good_str)
+        return NULL;
+    for (i = 0; i < nbr_str; i++) {
+        if (!fill_word(&ctx, i))
+            return NULL;
         len = 0;
     }
     good_str[nbr_str] = NULL;
     return good_str;
 }
 
-int no_word(char const *str)
+static bool cleanup_str2_on_failure(char **str2, int i)
 {
-    int out = 0;
-
-    for (int i = 0; str[i] != '\0'; i++) {
-        if (str[i] != ' ') {
-            out = 1;
-            break;
-        }
-    }
-    return out;
+    for (int j = 0; j < i; j++)
+        free(str2[j]);
+    free(str2);
+    return false;
 }
 
-void replace_tabs_with_space(char *str)
+static bool process_str2_element(char **str2, int i)
 {
-    char *src = str;
-
-    if (str == NULL)
-        return;
-    while (*src) {
-        if (*src == '\t')
-            *src = ' ';
-        src++;
-    }
+    str2[i] = delete_tab(str2[i]);
+    if (!str2[i])
+        return cleanup_str2_on_failure(str2, i);
+    return true;
 }
 
 char **my_str_to_word_array(char *str, char const separator,
@@ -134,13 +117,15 @@ char **my_str_to_word_array(char *str, char const separator,
     if (str == NULL || strlen(str) == 0 || no_word(str) == 0)
         return NULL;
     str2 = my_str_to_word_array_2(str, separator);
-    if (handling_space == LEAVE_SPACE) {
+    if (!str2)
+        return NULL;
+    if (handling_space == LEAVE_SPACE)
         return str2;
-    } else {
-        for (int i = 0; str2[i] != NULL; i++)
-            str2[i] = delete_tab(str2[i]);
-        good_str = delete_useless_str(str2);
-        free_double_char(&*str2);
+    for (int i = 0; str2[i] != NULL; i++) {
+        if (!process_str2_element(str2, i))
+            return NULL;
     }
+    good_str = delete_useless_str(str2);
+    free_double_char(str2);
     return good_str;
 }

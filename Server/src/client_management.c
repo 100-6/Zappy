@@ -18,12 +18,15 @@ static void init_player_base(player_client_t *player, player_init_data_t *init)
     player->base.pollfd.revents = 0;
     player->base.type = CLIENT_PLAYER;
     strncpy(player->team_name, init->server->config.teams[init->team_index],
-        MAX_NAME_LEN);
+        MAX_NAME_LEN - 1);
+    player->team_name[MAX_NAME_LEN - 1] = '\0';
     player->team_index = init->team_index;
     player->life_units = 1260;
     player->action_queue = NULL;
     player->level = 1;
     player->is_alive = true;
+    for (int i = 0; i < 7; i++)
+        player->inventory[i] = 0;
     player->inventory[FOOD] = 10;
 }
 
@@ -33,6 +36,7 @@ static void initialize_player_from_egg(player_client_t *player, egg_t *egg,
     init_player_base(player, init);
     player->x = egg->x;
     player->y = egg->y;
+    player->orientation = get_random(3);
     player->is_in_egg = true;
     egg->is_available = false;
     egg->id_player = player->base.id;
@@ -104,11 +108,21 @@ bool setup_player_client(server_t *server, int fd, const char *team_name)
     return true;
 }
 
+static void send_setup_gui(server_t *server)
+{
+    send_map_size_start(server);
+    send_frequency_start(server);
+    send_all_ressource_tile_start(server);
+    send_all_team_start(server);
+}
+
 void setup_gui_client(server_t *server, int fd)
 {
     gui_client_t *gui = calloc(1, sizeof(gui_client_t));
     egg_t *node = server->config.eggs;
 
+    if (!gui)
+        return;
     gui->base.fd = fd;
     gui->base.pollfd.fd = fd;
     gui->base.pollfd.events = POLLIN;
@@ -116,10 +130,7 @@ void setup_gui_client(server_t *server, int fd)
     gui->base.type = CLIENT_GUI;
     server->clients[server->nb_clients] = (client_base_t *)gui;
     server->nb_clients++;
-    send_map_size_start(server);
-    send_frequency_start(server);
-    send_all_ressource_tile_start(server);
-    send_all_team_start(server);
+    send_setup_gui(server);
     while (node) {
         send_eggs_laid_start(server, node);
         node = node->next;

@@ -7,6 +7,13 @@
 
 #include "tool.h"
 
+static void cleanup_partial_copy(char **copy, int count)
+{
+    for (int j = 0; j < count; j++)
+        free(copy[j]);
+    free(copy);
+}
+
 char **copy_double_char(char **args)
 {
     char **copy = NULL;
@@ -17,8 +24,15 @@ char **copy_double_char(char **args)
     while (args[count])
         count++;
     copy = calloc(count + 1, sizeof(char *));
-    for (int i = 0; i < count; i++)
+    if (!copy)
+        return NULL;
+    for (int i = 0; i < count; i++) {
         copy[i] = strdup(args[i]);
+        if (!copy[i]) {
+            cleanup_partial_copy(copy, i);
+            return NULL;
+        }
+    }
     copy[count] = NULL;
     return copy;
 }

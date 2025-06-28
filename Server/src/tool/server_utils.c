@@ -15,7 +15,8 @@ void clear_player_action_queue(player_client_t *player)
 
     while (action) {
         next = action->next;
-        free(action->command);
+        if (action->command)
+            free(action->command);
         if (action->args)
             free_double_char(action->args);
         free(action);
@@ -60,15 +61,16 @@ static void pop_action_queue(server_t *srv, player_client_t *player)
 {
     queued_action_t *done = NULL;
 
-    if (player->action_queue->remaining_ticks <= 0) {
-        player->action_queue->handler(srv, player,
-            player->action_queue->args);
-        done = player->action_queue;
-        player->action_queue = done->next;
+    if (!player->action_queue || player->action_queue->remaining_ticks > 0)
+        return;
+    player->action_queue->handler(srv, player, player->action_queue->args);
+    done = player->action_queue;
+    player->action_queue = done->next;
+    if (done->command)
         free(done->command);
+    if (done->args)
         free_double_char(done->args);
-        free(done);
-    }
+    free(done);
 }
 
 void process_player_actions(server_t *srv)
@@ -81,7 +83,6 @@ void process_player_actions(server_t *srv)
         player = (player_client_t *)srv->clients[i];
         if (!player->is_alive) {
             clear_player_action_queue(player);
-            i--;
             continue;
         }
         if (player->action_queue) {

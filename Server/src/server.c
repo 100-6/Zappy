@@ -57,12 +57,13 @@ static long time_diff_ms(struct timeval *start, struct timeval *end)
 }
 
 static bool handle_tick_if_needed(struct timeval *last_tick,
-    int tick_duration_ms, server_t *server)
+    server_t *server)
 {
     struct timeval now;
 
     gettimeofday(&now, NULL);
-    if (time_diff_ms(last_tick, &now) >= tick_duration_ms) {
+    if (time_diff_ms(last_tick, &now) >=
+        server->config.tick_duration_ms) {
         process_pending_connections(server);
         process_player_actions(server);
         process_player_life_consumption(server);
@@ -76,17 +77,18 @@ static bool handle_tick_if_needed(struct timeval *last_tick,
 }
 
 static int handle_poll_and_tick(server_t *server, struct pollfd *pollfds,
-    struct timeval *last_tick, int tick_duration_ms)
+    struct timeval *last_tick)
 {
     int result;
 
     update_pollfds_with_stdin(server, pollfds);
-    result = poll(pollfds, server->nb_clients + 2, tick_duration_ms);
+    result = poll(pollfds, server->nb_clients + 2,
+        server->config.tick_duration_ms);
     if (result == -1) {
         perror("poll");
         return -1;
     }
-    handle_tick_if_needed(last_tick, tick_duration_ms, server);
+    handle_tick_if_needed(last_tick, server);
     if (pollfds[0].revents & POLLIN && handle_stdin_exit())
         server->game_ended = true;
     if (pollfds[1].revents & POLLIN)
@@ -99,13 +101,13 @@ int run_server(server_t *server)
 {
     struct pollfd pollfds[MAX_CLIENTS + 2];
     struct timeval last_tick;
-    int tick_duration_ms = 1000 / server->config.freq;
     int result = -1;
 
+    server->config.tick_duration_ms = 1000 / server->config.freq;
     gettimeofday(&last_tick, NULL);
     while (!server->game_ended) {
         result = handle_poll_and_tick(server, pollfds,
-            &last_tick, tick_duration_ms);
+            &last_tick);
         if (result == -1)
             return -1;
     }

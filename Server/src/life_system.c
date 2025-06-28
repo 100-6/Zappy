@@ -12,6 +12,7 @@ static void handle_player_death_by_starvation(server_t *server,
     player_client_t *player, int index)
 {
     player->is_alive = false;
+    clear_player_action_queue(player);
     send(player->base.fd, "dead\n", 5, 0);
     send_gui_player_death(server, player->base.id);
     close(player->base.fd);

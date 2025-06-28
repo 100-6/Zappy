@@ -18,18 +18,44 @@ int get_tick_duration(const char *cmd)
     return 0;
 }
 
-static void add_in_queue_player_action(player_client_t *player,
-    char **args, int i)
+static void cleanup_action(queued_action_t *action)
 {
-    queued_action_t *action = NULL;
-    queued_action_t *tmp = NULL;
+    if (!action)
+        return;
+    if (action->command)
+        free(action->command);
+    if (action->args)
+        free_double_char(action->args);
+    free(action);
+}
 
-    action = calloc(1, sizeof(queued_action_t));
+static queued_action_t *create_action(char **args, int i)
+{
+    queued_action_t *action = calloc(1, sizeof(queued_action_t));
+
+    if (!action)
+        return NULL;
     action->command = strdup(args[0]);
+    if (!action->command) {
+        free(action);
+        return NULL;
+    }
     action->args = copy_double_char(args);
+    if (!action->args) {
+        cleanup_action(action);
+        return NULL;
+    }
     action->handler = player_commands[i].handler;
     action->remaining_ticks = get_tick_duration(args[0]);
     action->next = NULL;
+    return action;
+}
+
+static void append_action_to_queue(player_client_t *player,
+    queued_action_t *action)
+{
+    queued_action_t *tmp = NULL;
+
     if (!player->action_queue)
         player->action_queue = action;
     else {
@@ -38,6 +64,16 @@ static void add_in_queue_player_action(player_client_t *player,
             tmp = tmp->next;
         tmp->next = action;
     }
+}
+
+static void add_in_queue_player_action(player_client_t *player,
+    char **args, int i)
+{
+    queued_action_t *action = create_action(args, i);
+
+    if (!action)
+        return;
+    append_action_to_queue(player, action);
 }
 
 void handle_player_command(server_t *srv,
