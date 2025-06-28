@@ -71,6 +71,8 @@ TOOL		=	src/tool/my_str_to_word_array.c 			\
 				src/tool/copy_double_char.c					\
 				src/tool/response_manager.c					\
 				src/tool/response_utils.c					\
+				src/tool/no_word.c							\
+				src/tool/replace_tabs_with_space.c			\
 
 SRC 		= 	main.c 										\
 				src/server.c								\

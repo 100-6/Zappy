@@ -76,30 +76,36 @@ static int retry_format_after_expand(response_buffer_t *buffer,
     return needed_length;
 }
 
-int append_to_response(response_buffer_t *buffer, const char *format, ...)
+static int try_append(response_buffer_t *buffer,
+    const char *format, va_list args)
 {
-    va_list args;
-    int needed_length;
-    size_t available_space;
+    size_t available_space = buffer->capacity - buffer->size;
+    int needed_length = try_first_format(buffer, format,
+        args, available_space);
 
-    if (!buffer || !format)
-        return -1;
-    available_space = buffer->capacity - buffer->size;
-    va_start(args, format);
-    needed_length = try_first_format(buffer, format, args, available_space);
-    va_end(args);
     if (needed_length < 0)
         return -1;
     if ((size_t)needed_length >= available_space) {
         if (expand_response_buffer(buffer,
-                buffer->size + needed_length + 1) == -1)
+            buffer->size + needed_length + 1) == -1)
             return -1;
-        va_start(args, format);
         needed_length = retry_format_after_expand(buffer, format, args);
-        va_end(args);
         if (needed_length < 0)
             return -1;
     }
     buffer->size += needed_length;
     return needed_length;
+}
+
+int append_to_response(response_buffer_t *buffer, const char *format, ...)
+{
+    va_list args;
+    int result;
+
+    if (!buffer || !format)
+        return -1;
+    va_start(args, format);
+    result = try_append(buffer, format, args);
+    va_end(args);
+    return result;
 }

@@ -22,6 +22,7 @@ void cmd_sst(server_t *server, gui_client_t *client, char **args)
         return;
     }
     server->config.freq = new_freq;
+    server->config.tick_duration_ms = 1000 / server->config.freq;
     snprintf(response, sizeof(response), "sgt %d\n", server->config.freq);
     send(client->base.fd, response, strlen(response), 0);
 }

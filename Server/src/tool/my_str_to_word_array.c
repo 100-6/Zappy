@@ -1,9 +1,10 @@
 /*
-** EPITECH PROJECT, 2023
-** my_str_to_word_array
+** EPITECH PROJECT, 2025
+** B-YEP-400-PAR-4-1-zappy-eric.le-roux
 ** File description:
-** Main string to word array conversion functions
+** my_str_to_word_array
 */
+
 #include "tool.h"
 
 static void count_separator(char c, char separator, int *count)
@@ -25,55 +26,64 @@ int measure_str(const char *str, char const separator)
 }
 
 static void calculate_word_length(const char *str,
-    int *j, int k,
-    char separator, int *len)
+    char separator, length_ctx_t ctx)
 {
-    for (*j = k; str[*j] != separator
-        && str[*j] != '\0'; (*j)++)
-        (*len)++;
+    for (*(ctx.j) = ctx.k; str[*(ctx.j)] !=
+    separator && str[*(ctx.j)] != '\0'; (*(ctx.j))++)
+        (*(ctx.len))++;
 }
 
 static void copy_word_chars(const char *str,
-    char **good_str, int i,
-    int len, int *k)
+    char **good_str, int len, copy_ctx_t ctx)
 {
     for (int j = 0; j < len; j++) {
-        good_str[i][j] = str[*k];
-        (*k)++;
+        good_str[ctx.i][j] = str[*(ctx.k)];
+        (*(ctx.k))++;
     }
 }
 
-static bool allocate_and_copy_word(const char *str, char **good_str,
-    int i, int *k, int len)
+static bool allocate_and_copy_word(const char *str,
+    char **good_str, int len, copy_ctx_t ctx)
 {
-    int j;
-
-    good_str[i] = malloc(sizeof(char) * (len + 1));
-    if (!good_str[i]) {
-        for (int l = 0; l < i; l++)
+    good_str[ctx.i] = malloc(sizeof(char) * (len + 1));
+    if (!good_str[ctx.i]) {
+        for (int l = 0; l < ctx.i; l++)
             free(good_str[l]);
         free(good_str);
         return false;
     }
-    copy_word_chars(str, good_str, i, len, k);
-    good_str[i][len] = '\0';
-    (*k)++;
+    copy_word_chars(str, good_str, len, ctx);
+    good_str[ctx.i][len] = '\0';
+    (*(ctx.k))++;
     return true;
 }
 
-char **my_str_to_word_array_2(char const *str, char const separator)
+static bool fill_word(word_array_ctx_t *ctx, int i)
+{
+    length_ctx_t lctx = { .j = ctx->j, .k = *(ctx->k), .len = ctx->len };
+    copy_ctx_t cctx = { .i = i, .k = ctx->k };
+
+    calculate_word_length(ctx->str, ctx->separator, lctx);
+    return allocate_and_copy_word(ctx->str, ctx->dest, *(ctx->len), cctx);
+}
+
+char **my_str_to_word_array_2(const char *str, char separator)
 {
     int nbr_str = measure_str(str, separator);
     char **good_str = malloc(sizeof(char *) * (nbr_str + 1));
-    int len = 0;
     int j = 0;
     int k = 0;
+    int i = 0;
+    int len = 0;
+    word_array_ctx_t ctx = {
+        .dest = good_str, .str = str, .separator = separator,
+        .j = &j, .k = &k, .len = &len
+    };
 
     if (!good_str)
         return NULL;
-    for (int i = 0; i < nbr_str; i++) {
-        calculate_word_length(str, &j, k, separator, &len);
-        if (!allocate_and_copy_word(str, good_str, i, &k, len))
+    for (i = 0; i < nbr_str; i++) {
+        if (!fill_word(&ctx, i))
             return NULL;
         len = 0;
     }

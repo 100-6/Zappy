@@ -102,39 +102,3 @@ char **delete_useless_str(char **str)
     good_str[len] = NULL;
     return good_str;
 }
-
-static void convert_tab_to_space(char *src)
-{
-    if (*src == '\t')
-        *src = ' ';
-}
-
-void replace_tabs_with_space(char *str)
-{
-    char *src = str;
-
-    if (str == NULL)
-        return;
-    while (*src) {
-        convert_tab_to_space(src);
-        src++;
-    }
-}
-
-static void find_non_space_char(const char *str, int *out)
-{
-    if (*str != ' ')
-        *out = 1;
-}
-
-int no_word(char const *str)
-{
-    int out = 0;
-
-    for (int i = 0; str[i] != '\0'; i++) {
-        find_non_space_char(&str[i], &out);
-        if (out == 1)
-            break;
-    }
-    return out;
-}

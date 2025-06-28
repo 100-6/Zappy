@@ -108,6 +108,14 @@ bool setup_player_client(server_t *server, int fd, const char *team_name)
     return true;
 }
 
+static void send_setup_gui(server_t *server)
+{
+    send_map_size_start(server);
+    send_frequency_start(server);
+    send_all_ressource_tile_start(server);
+    send_all_team_start(server);
+}
+
 void setup_gui_client(server_t *server, int fd)
 {
     gui_client_t *gui = calloc(1, sizeof(gui_client_t));
@@ -122,10 +130,7 @@ void setup_gui_client(server_t *server, int fd)
     gui->base.type = CLIENT_GUI;
     server->clients[server->nb_clients] = (client_base_t *)gui;
     server->nb_clients++;
-    send_map_size_start(server);
-    send_frequency_start(server);
-    send_all_ressource_tile_start(server);
-    send_all_team_start(server);
+    send_setup_gui(server);
     while (node) {
         send_eggs_laid_start(server, node);
         node = node->next;

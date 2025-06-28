@@ -80,6 +80,7 @@ typedef struct server_config_s {
     int nb_teams;
     int clients_nb;
     int freq;
+    int tick_duration_ms;
     map_t map;
     egg_t *eggs;
     game_state_t state;
