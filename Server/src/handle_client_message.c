@@ -10,6 +10,7 @@
 #include "gui_cmd.h"
 #include "player_cmd.h"
 #include "gui_protocol.h"
+#include "dynamic_buffer.h"
 
 static int handle_disconnection(server_t *server, int index)
 {
@@ -32,7 +33,7 @@ static int handle_disconnection(server_t *server, int index)
     return -1;
 }
 
-static void clear_buffer(char *buffer)
+static void clean_buffer_content(char *buffer)
 {
     for (int i = 0; buffer[i] != '\0'; ++i) {
         if (buffer[i] == '\n' || buffer[i] == '\r') {
@@ -65,19 +66,33 @@ static void dispatch_client_command(server_t *server,
     }
 }
 
+static int process_received_data(server_t *server, int index,
+    dynamic_buffer_t *buffer)
+{
+    if (buffer->size == 0)
+        return 0;
+    clean_buffer_content(buffer->data);
+    dispatch_client_command(server, server->clients[index], buffer->data);
+    return 0;
+}
+
 int handle_client_message(server_t *server, int index)
 {
     client_base_t *client = server->clients[index];
-    char buffer[BUFFER_SIZE];
+    dynamic_buffer_t *buffer = NULL;
     int bytes;
 
     if (!client)
         return -1;
-    bytes = recv(client->fd, buffer, BUFFER_SIZE - 1, 0);
-    if (bytes <= 0)
+    buffer = create_dynamic_buffer();
+    if (!buffer)
+        return -1;
+    bytes = read_from_socket(client->fd, buffer);
+    if (bytes <= 0) {
+        destroy_dynamic_buffer(buffer);
         return handle_disconnection(server, index);
-    buffer[bytes] = '\0';
-    clear_buffer(buffer);
-    dispatch_client_command(server, client, buffer);
+    }
+    process_received_data(server, index, buffer);
+    destroy_dynamic_buffer(buffer);
     return 0;
 }

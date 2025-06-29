@@ -73,6 +73,7 @@ TOOL		=	src/tool/my_str_to_word_array.c 			\
 				src/tool/response_utils.c					\
 				src/tool/no_word.c							\
 				src/tool/replace_tabs_with_space.c			\
+				src/tool/dynamic_buffer.c 					\
 
 SRC 		= 	main.c 										\
 				src/server.c								\
@@ -99,13 +100,12 @@ all: $(NAME)
 
 $(NAME): $(OBJ)
 	$(CC) $(CFLAGS) -o $(NAME) $(OBJ)
-	mv $(NAME) ../
 
 clean:
 	rm -f $(OBJ)
 
 fclean: clean
-	rm -f ../$(NAME)
+	rm -f $(NAME)
 
 re: fclean all
 
